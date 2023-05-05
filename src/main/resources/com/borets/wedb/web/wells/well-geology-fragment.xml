@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" >
+    <data>
+        <instance id="geologyFluidDc" class="com.borets.wedb.entity.WellGeologyFluid" provided="true">
+            <collection id="casingDetailsDc" property="casingDetails"/>
+            <collection id="tubingDetailsDc" property="tubingDetails"/>
+        </instance>
+    </data>
+    <layout>
+        <scrollBox>
+            <flowBox spacing="true">
+                <groupBox id="geologyGb" spacing="true" caption="msg://geologyGB" width="400px">
+                    <form width="100%" dataContainer="geologyFluidDc">
+                        <column flex="4">
+                            <comboBox property="wellClass" required="true" colspan="2"/>
+                            <comboBox property="applicationType" required="true" colspan="2"/>
+                            <comboBox property="fieldType" required="true" colspan="2"/>
+                            <comboBox property="casingSize" required="true"/>
+                            <comboBox property="casingWeight" required="true"/>
+                            <comboBox property="tubeSize" required="true"/>
+                            <comboBox property="geometry" required="true" colspan="2"/>
+                            <textField id="depthField" property="depth" required="true" colspan="2"/>
+                            <textField id="tvdField" property="tvd" required="true" colspan="2"/>
+                            <textField id="lengthField" property="length" required="true" visible="false" colspan="2"/>
+                            <textField id="topPerfsField" property="topPerfs" required="true" colspan="2"/>
+                            <comboBox property="energySource" required="true" colspan="2"/>
+                            <dateField property="age" colspan="2"/>
+                            <comboBox property="depthGroup" required="true" colspan="2"
+                                         contextHelpText="mainMsg://depthGroupContextHelp"/>
+                        </column>
+                        <column flex="1">
+                            <linkButton id="constructionDetailsBtn" caption="msg://constructionDetailsBtn.caption" rowspan="3"
+                                        height="100%" align="MIDDLE_RIGHT" icon="PLUS_CIRCLE"/>
+                        </column>
+                    </form>
+                </groupBox>
+                <groupBox id="fluidGb" spacing="true" caption="msg://fluidGB" width="400px">
+                    <form width="100%" dataContainer="geologyFluidDc">
+                        <column width="100%">
+                            <textField id="productivityIndexField" property="productivityIndex" required="true"/>
+                            <textField property="solids"/>
+                            <textField property="viscosity"/>
+                            <comboBox contextHelpText="mainMsg://scaleContextHelp" property="scale"/>
+                            <textField id="gasContentField" contextHelpText="mainMsg://gasContentContextHelp" property="gasContent"/>
+                            <textField id="gasOilRatioField" property="gasOilRatio" required="true"/>
+                            <textField id="glrField" property="gasLiquidRatio"/>
+                            <textField id="temperatureField" contextHelpText="mainMsg://temperatureContextHelp" property="temperature"
+                                       required="true"/>
+                            <comboBox contextHelpText="mainMsg://parafinesContextHelp" property="parafines"/>
+                            <comboBox contextHelpText="mainMsg://corrosionContextHelp" property="corrosion"/>
+                            <textField property="h2s"/>
+                            <textField property="co2"/>
+                            <textField property="oilGravity" required="true"/>
+                            <textField property="watercut" required="true"/>
+                            <textField id="bottomPressureField" property="bottomPressure"/>
+                            <textField id="bubblePressureField" property="bubblePressure"/>
+                            <textField id="reservoirPressureField" property="reservoirPressure"/>
+                        </column>
+                    </form>
+                </groupBox>
+            </flowBox>
+        </scrollBox>
+    </layout>
+</fragment>

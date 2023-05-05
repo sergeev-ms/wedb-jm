@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="installPlansTable"
+>
+    <data readOnly="true">
+        <collection id="installPlansDc" class="com.borets.wedb.entity.InstallPlan">
+            <fetchPlan extends="_local" systemProperties="true">
+                <property name="well">
+                    <property name="wellName"/>
+                    <property name="wellID"/>
+                    <property name="area"/>
+                    <property name="oilfield"/>
+                </property>
+                <property name="oilfield"/>
+                <property name="customer"/>
+                <property name="install"/>
+            </fetchPlan>
+            <loader id="installPlansDl">
+                <query>
+                    <![CDATA[select e from wedb_InstallPlan e order by e.startDate desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="installPlansTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="installPlansTable" dataLoader="installPlansDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="installPlansTable" width="100%" dataContainer="installPlansDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+                <action id="excel" type="excelExport"/>
+            </actions>
+            <columns>
+                <column id="customer"/>
+                <column id="oilfield"/>
+                <column id="wellName" caption="msg://wellNameColumn.caption"/>
+                <column id="startDate"/>
+                <column id="endDate"/>
+                <column id="installType"/>
+                <column id="status"/>
+                <column id="hoist"/>
+                <column id="install"/>
+                <column id="createTs"/>
+                <column id="createdBy"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="installPlansTable.create"/>
+                <button id="editBtn" action="installPlansTable.edit"/>
+                <button id="removeBtn" action="installPlansTable.remove"/>
+                <button id="excelBtn" action="installPlansTable.excel"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

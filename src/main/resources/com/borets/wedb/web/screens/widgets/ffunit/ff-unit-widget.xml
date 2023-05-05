@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:chart="http://jmix.io/schema/ui/charts">
+    <layout>
+        <chart:radarChart id="radarChart">
+        </chart:radarChart>
+    </layout>
+</fragment>

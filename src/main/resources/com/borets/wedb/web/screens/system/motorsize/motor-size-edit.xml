@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://editorCaption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="motorSizeDc"
+                  class="com.borets.wedb.entity.system.MotorSize"
+                  fetchPlan="_local">
+            <loader/>
+        </instance>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="editActions" spacing="true">
+        <form id="form" dataContainer="motorSizeDc">
+            <column width="250px">
+                <textField id="titleField" property="title" required="true"/>
+                <textField id="codeField" property="code" required="true"/>
+                <textField id="valueField" property="value" required="true"/>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

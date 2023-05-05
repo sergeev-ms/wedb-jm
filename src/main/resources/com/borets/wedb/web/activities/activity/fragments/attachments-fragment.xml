@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility">
+    <data>
+        <collection id="filesDc" class="com.haulmont.cuba.core.entity.FileDescriptor" provided="true"/>
+    </data>
+    <layout expand="fileGroupBox">
+        <groupBox id="fileGroupBox" caption="msg://Files" expand="dropZone" spacing="true">
+            <vbox id="dropZone" expand="filesTable" spacing="true">
+                <table id="filesTable" dataContainer="filesDc"
+                       stylename="no-horizontal-lines no-vertical-lines no-header small" width="100%">
+                    <actions>
+                        <action id="openFile" caption="msg://filesTable.openFileActionCaption"/>
+                        <action id="create" type="create"/>
+                        <action id="remove" type="remove"/>
+                    </actions>
+                    <columns>
+                        <column id="name"/>
+                        <column id="extension"/>
+                        <column id="createDate"/>
+                    </columns>
+                    <simplePagination/>
+                    <buttonsPanel>
+                        <multiUpload id="filesMultiUpload" dropZone="dropZone" dropZonePrompt="msg://DropFiles"/>
+                        <button action="filesTable.remove"/>
+                    </buttonsPanel>
+                </table>
+            </vbox>
+        </groupBox>
+        <hbox id="dummy"/>
+    </layout>
+</fragment>

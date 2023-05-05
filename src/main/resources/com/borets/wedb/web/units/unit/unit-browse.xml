@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="unitsTable"
+>
+    <data readOnly="true">
+        <collection id="unitsDc"
+                    class="com.borets.wedb.entity.units.Unit"
+                    fetchPlan="unit-browse-view">
+            <loader id="unitsDl">
+                <query><![CDATA[select e from wedb$Unit e order by e.createTs desc]]></query>
+            </loader>
+        </collection>
+    </data>
+    <layout expand="unitsTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="unitsTable"
+                         dataLoader="unitsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="unitsTable"
+                    width="100%"
+                    dataContainer="unitsDc">
+            <actions>
+                <action id="create" type="create" enable="false" visible="false"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+                <action id="usage" trackSelection="true" enable="true" caption="Show Usages"/>
+                <action id="newTrackingAction" trackSelection="true" caption="msg://newTrackingAction"/>
+                <action id="openInInspector" type="openInEntityInspector"/>
+                <action id="attachmentsAction" type="openAttachmentList"/>
+            </actions>
+            <columns>
+                <column id="unitType"/>
+                <column id="serialNumber"/>
+                <column id="partNumber.wtPartNumber"/>
+                <column id="partDescription"/>
+                <column id="status"/>
+                <column id="country" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <popupButton id="createNewBtn"
+                             caption="mainMsg://Unit.createBtn"
+                             icon="ADD_ACTION">
+                    <actions>
+                        <action id="newCableBtn" caption="mainMsg://Unit.newCableBtn"/>
+                        <action id="newMleBtn" caption="mainMsg://Unit.newMleBtn"/>
+                        <action id="newBoltOnDhBtn" caption="mainMsg://Unit.newBoltOnDhBtn"/>
+                        <action id="newPumpBtn" caption="mainMsg://Unit.newPumpBtn"/>
+                        <action id="newGSBtn" caption="mainMsg://Unit.newGSBtn"/>
+                        <action id="newGHBtn" caption="mainMsg://Unit.newGHBtn"/>
+                        <action id="newGCBtn" caption="mainMsg://Unit.newGCBtn"/>
+                        <action id="newBoltOnIntakeBtn" caption="mainMsg://Unit.newBoltOnIntakeBtn"/>
+                        <action id="newMotorSealBtn" caption="mainMsg://Unit.newMotorSealBtn"/>
+                        <action id="newMotorBtn" caption="mainMsg://Unit.newMotorBtn"/>
+                        <action id="newSensorBtn" caption="mainMsg://Unit.newSensorBtn"/>
+                        <action id="newDriveBtn" caption="mainMsg://Unit.newDriveBtn"/>
+                    </actions>
+                </popupButton>
+                <button id="createBtn" action="unitsTable.create"/>
+                <button id="editBtn" action="unitsTable.edit"/>
+                <button id="removeBtn" action="unitsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

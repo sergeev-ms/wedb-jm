@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://representativeSelectorScreen.caption"
+>
+    <data>
+        <instance id="activityDc" class="com.borets.wedb.entity.activities.Activity">
+            <collection id="clientRepresentativesDc" property="clientRepresentatives"/>
+            <loader id="activityDl"/>
+            <fetchPlan>
+                <property name="clientRepresentatives" fetchPlan="_local"/>
+            </fetchPlan>
+        </instance>
+    </data>
+    <dialogMode width="800" height="600"/>
+    <layout expand="clientRepresentativesTable" spacing="true">
+        <table id="clientRepresentativesTable" dataContainer="clientRepresentativesDc" columnControlVisible="false"
+               width="100%" settingsEnabled="false">
+            <actions>
+                <action id="create" icon="ADD_ACTION" caption="msg://create.caption"/>
+                <action id="remove" icon="REMOVE_ACTION" trackSelection="true" caption="msg://remove.caption"/>
+            </actions>
+            <columns>
+                <column id="name" required="true"/>
+                <column id="phone" required="true"/>
+                <column id="removeRow" caption="" width="40"/>
+            </columns>
+            <buttonsPanel>
+                <button id="createBtn" action="clientRepresentativesTable.create" primary="true"/>
+            </buttonsPanel>
+        </table>
+        <buttonsPanel align="MIDDLE_RIGHT">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </buttonsPanel>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

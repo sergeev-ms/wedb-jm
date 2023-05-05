@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        focusComponent="countriesTable"
+        extends="com/borets/addon/country/web/screens/country/country-browse.xml">
+    <data>
+        <collection id="countriesDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="country-with-group"/>
+    </data>
+    <dialogMode/>
+    <layout>
+        <groupTable id="countriesTable">
+            <columns>
+                <column id="latitude"/>
+                <column id="longitude"/>
+            </columns>
+        </groupTable>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

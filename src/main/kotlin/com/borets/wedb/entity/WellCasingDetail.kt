@@ -1,0 +1,60 @@
+package com.borets.wedb.entity
+
+import com.borets.wedb.entity.enums.WellCasingSize
+import com.borets.wedb.entity.enums.WellCasingWeight
+import com.haulmont.cuba.core.entity.StandardEntity
+import java.math.BigDecimal
+import javax.persistence.*
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.annotation.JmixProperty
+
+@JmixEntity
+@Table(name = "WEDB_WELL_CASING_DETAIL")
+@Entity(name = "wedb_WellCasingDetail")
+open class WellCasingDetail : StandardEntity() {
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "WELL_GEOLOGY_FLUID_ID")
+    var wellGeologyFluid: WellGeologyFluid? = null
+
+    @Column(name = "ORDER_")
+    var order: Int? = null
+
+    @Column(name = "CASING_SIZE")
+    private var casingSize: String? = null
+
+    @Column(name = "CASING_WEIGHT")
+    private var casingWeight: String? = null
+
+    @JmixProperty
+    @Column(name = "CASING_LENGTH", precision = 19, scale = 2)
+    var casingLength: BigDecimal? = null
+
+
+    fun getCasingWeight(): WellCasingWeight? = casingWeight?.let { WellCasingWeight.fromId(it) }
+
+    fun setCasingWeight(casingWeight: WellCasingWeight?) {
+        this.casingWeight = casingWeight?.id
+    }
+
+    fun getCasingSize(): WellCasingSize? = casingSize?.let { WellCasingSize.fromId(it) }
+
+    fun setCasingSize(casingSize: WellCasingSize?) {
+        this.casingSize = casingSize?.id
+    }
+
+    fun equalsApplicable(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is WellCasingDetail) return false
+
+        if (order != other.order) return false
+        if (casingSize != other.casingSize) return false
+        if (casingWeight != other.casingWeight) return false
+        if (casingLength != other.casingLength) return false
+
+        return true
+    }
+
+    companion object {
+        private const val serialVersionUID = -6776266072135386406L
+    }
+}

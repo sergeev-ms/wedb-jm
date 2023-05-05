@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="districtsTable"
+>
+    <data readOnly="true">
+        <collection id="districtsDc"
+                    class="com.borets.wedb.entity.District"
+                    fetchPlan="district-view-with-country">
+            <loader id="districtsDl">
+                <query>
+                    <![CDATA[select e from wedb$District e]]>
+                </query>
+            </loader>
+            <loader id="districtCountryDl">
+                <query>
+                    <![CDATA[select e from wedb$District e where e.country = :country]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="districtsTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="districtsTable"
+                         dataLoader="districtsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="districtsTable"
+                    width="100%"
+                    dataContainer="districtsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="name"/>
+                <column id="country"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="districtsTable.create"/>
+                <button id="editBtn" action="districtsTable.edit"/>
+                <button id="removeBtn" action="districtsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

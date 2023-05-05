@@ -1,0 +1,89 @@
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://proliftProjectBrowse.caption"
+        focusComponent="projectTable"
+>
+    <data readOnly="true">
+        <collection id="proliftProjectsDc" class="com.borets.wedb.entity.prolift.ProliftProject" fetchPlan="_local">
+            <loader id="proliftProjectsDl"/>
+        </collection>
+        <collection id="proliftCasesDc" class="com.borets.wedb.entity.prolift.ProliftCase">
+            <loader id="proliftCasesDl"/>
+        </collection>
+        <collection id="equipmentDc" class="com.borets.wedb.entity.prolift.ProliftEquipment">
+            <loader id="equipmentDl"/>
+        </collection>
+    </data>
+    <actions>
+        <action id="save" icon="icons/ok.png" caption="mainMsg://actions.Ok" shortcut="CTRL-ENTER"/>
+        <action id="cancel" icon="icons/cancel.png" caption="mainMsg://actions.Cancel" description="Esc"/>
+    </actions>
+    <dialogMode height="600" width="800"/>
+    <layout>
+        <split id="split" height="100%" orientation="horizontal" reversePosition="true" width="100%">
+            <vbox id="lookupBox" expand="projectTable" height="100%" margin="false,true,false,false" spacing="true">
+                <groupTable id="projectTable" width="100%" dataContainer="proliftProjectsDc">
+                    <actions>
+                        <action id="refresh" type="refresh"/>
+                    </actions>
+                    <columns>
+                        <column id="name"/>
+                        <column id="countryName"/>
+                        <column id="client"/>
+                        <column id="field"/>
+                        <column id="pad"/>
+                        <column id="well"/>
+                        <column id="creator"/>
+                    </columns>
+                    <simplePagination/>
+                    <buttonsPanel id="buttonsPanel" alwaysVisible="true" height="42px">
+                        <label value="Projects" stylename="h1 bold" align="TOP_LEFT"/>
+                        <button id="refreshBtn" action="projectTable.refresh" stylename="icon-only borderless"/>
+                    </buttonsPanel>
+                </groupTable>
+                <hbox id="lookupActions" spacing="true" visible="false">
+                    <button action="lookupSelectAction"/>
+                    <button action="lookupCancelAction"/>
+                </hbox>
+            </vbox>
+            <vbox id="casesBox" height="100%" margin="false,false,false,true" expand="caseTable" spacing="true">
+                <groupTable id="caseTable" width="100%" dataContainer="proliftCasesDc">
+                    <actions>
+                        <action id="showEquipment" icon="EYE" trackSelection="true"/>
+                    </actions>
+                    <columns>
+                        <column id="name"/>
+                        <column id="createTs"/>
+                        <column id="updateTs"/>
+                    </columns>
+                    <simplePagination/>
+                    <buttonsPanel id="caseTableButtonsPanel" alwaysVisible="true" height="42px">
+                        <label value="Cases" stylename="h1 bold"/>
+                    </buttonsPanel>
+                </groupTable>
+            </vbox>
+        </split>
+        <vbox id="equipmentBox" height="100%" expand="equipmentTable" spacing="true">
+            <groupTable id="equipmentTable" width="100%" dataContainer="equipmentDc">
+                <actions>
+                </actions>
+                <columns>
+                    <column id="number"/>
+                    <column id="description"/>
+                    <column id="partNumber"/>
+                    <column id="qty"/>
+                    <column id="length"/>
+                    <column id="od"/>
+                    <column id="mass"/>
+                </columns>
+                <simplePagination/>
+                <buttonsPanel id="equipmentTableButtonsPanel" alwaysVisible="true" height="42px">
+                    <label value="Equipment" stylename="h1 bold"/>
+                </buttonsPanel>
+            </groupTable>
+        </vbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

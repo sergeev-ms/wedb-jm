@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://browseCaption"
+        focusComponent="serviceFacilitiesTable"
+>
+    <data readOnly="true">
+        <collection id="serviceFacilitiesDc"
+                    class="com.borets.wedb.entity.ServiceFacility"
+                    fetchPlan="serviceFacility-with-country">
+            <loader id="serviceFacilitiesDl">
+                <query>
+                    <![CDATA[select e from wedb$ServiceFacility e]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :country</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="serviceFacilitiesTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="serviceFacilitiesTable"
+                         dataLoader="serviceFacilitiesDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="serviceFacilitiesTable"
+                    width="100%"
+                    dataContainer="serviceFacilitiesDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="name"/>
+                <column id="country"/>
+                <column id="coordinateLatitude" collapsed="true"/>
+                <column id="coordinateLongitude" collapsed="true"/>
+                <column id="showOnMap"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="serviceFacilitiesTable.create"/>
+                <button id="editBtn" action="serviceFacilitiesTable.edit"/>
+                <button id="removeBtn" action="serviceFacilitiesTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

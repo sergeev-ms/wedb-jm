@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://trackerEdit.caption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="trackerDc" class="com.borets.wedb.entity.newtech.Tracker">
+            <fetchPlan extends="_local">
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="techType" fetchPlan="_minimal"/>
+                <property name="part" fetchPlan="_minimal"/>
+                <property name="unit" fetchPlan="_minimal"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="techTypeOptionsDc" class="com.borets.wedb.entity.newtech.TechType" fetchPlan="_minimal">
+            <loader>
+                <query>select e from wedb_TechType e</query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="scrollBox" spacing="true" width="80%">
+        <label id="windowCaption" stylename="bold h3"/>
+        <scrollBox id="scrollBox" spacing="true">
+            <groupBox id="generalGb" caption="msg://generalGb.caption" width="100%" spacing="true">
+                <form id="form" dataContainer="trackerDc" width="100%" childrenCaptionWidth="180px">
+                    <column width="100%">
+                        <textField id="numberField" property="number" editable="false" stylename="borderless"/>
+                        <entityPicker id="countryField" property="country" required="true">
+                            <actions>
+                                <action id="lookup" type="entity_lookup"/>
+                                <action id="clear" type="entity_clear"/>
+                            </actions>
+                        </entityPicker>
+                        <comboBox id="techTypeField" property="techType" required="true"
+                                  optionsContainer="techTypeOptionsDc"/>
+                        <textField id="statusField" property="status" editable="false" stylename="borderless"/>
+                    </column>
+                    <column width="100%">
+                        <textField id="rfqNumberField" property="rfqNumber" required="true"/>
+                        <entitySuggestionField id="partNumberField" minSearchStringLength="5" property="part"
+                                               width="100%" required="true">
+                            <actions>
+                                <action id="lookup" type="entity_lookup"/>
+                                <action id="open" type="entity_open"/>
+                                <action id="clear" type="entity_clear"/>
+                            </actions>
+                        </entitySuggestionField>
+                        <entitySuggestionField id="unitField" property="unit" minSearchStringLength="5"
+                                               captionProperty="serialNumber"
+                                               contextHelpText="msg://unitField.contextHelpText">
+                            <actions>
+                                <action id="clear" type="entity_clear"/>
+                            </actions>
+                        </entitySuggestionField>
+                        <textField id="wellIdField" property="wellId"/>
+                    </column>
+                </form>
+            </groupBox>
+            <groupBox id="manufacturingGb" caption="msg://manufacturingGb.caption" width="100%">
+                <form id="manufacturingForm" dataContainer="trackerDc" width="100%" childrenCaptionWidth="180px">
+                    <column width="100%">
+                        <dateField id="poDateField" property="poDate" required="true"/>
+                    </column>
+                    <column width="100%">
+                        <dateField id="exwPlannedDateField" property="exwPlannedDate" editable="true"/>
+                        <dateField id="exwActualDateField" property="exwActualDate" editable="true"/>
+                    </column>
+                    <column width="100%">
+                        <textField id="manufacturedDaysField" property="manufacturedDays" editable="false"
+                                   stylename="borderless"/>
+                        <textField id="discrepancyField" property="discrepancy" editable="false" stylename="borderless"
+                                   contextHelpText="msg://discrepancyField.contextHelpText"/>
+                    </column>
+                </form>
+            </groupBox>
+            <groupBox id="shippingGb" caption="msg://shipping.caption" width="100%">
+                <form id="shippingForm" dataContainer="trackerDc" width="100%" childrenCaptionWidth="180px">
+                    <column width="100%">
+                        <dateField id="estimatedShipDateField" property="estimatedShipDate" editable="true"/>
+                        <dateField id="confirmedShipDateField" property="confirmedShipDate" editable="true"/>
+                    </column>
+                    <column width="100%">
+                        <dateField id="estimatedArrivalDateField" property="estimatedArrivalDate" editable="true"/>
+                        <dateField id="actualArrivalField" property="actualArrival" editable="true"/>
+                    </column>
+                    <column width="100%">
+                        <textField id="shipmentDaysField" property="shipmentDays" editable="false"
+                                   stylename="borderless"/>
+                        <textField id="shipmentDiscrepancyField" property="shipmentDiscrepancy" editable="false"
+                                   stylename="borderless"
+                                   contextHelpText="msg://shipmentDiscrepancyField.contextHelpText"/>
+                    </column>
+                </form>
+            </groupBox>
+            <groupBox id="installGb" caption="msg://installGb.caption" width="100%">
+                <form id="installForm" dataContainer="trackerDc" width="100%" childrenCaptionWidth="180px">
+                    <column width="100%">
+                        <dateField id="estimateInstallDateField" property="estimateInstallDate" editable="true"/>
+                    </column>
+                    <column width="100%">
+                        <dateField id="actualInstallDateField" property="actualInstallDate" editable="true"/>
+                    </column>
+                    <column width="100%">
+                        <textField id="shelfLifeField" property="shelfLife" editable="false" stylename="borderless"
+                                   contextHelpText="msg://shelfLifeField.contextHelpText"/>
+                    </column>
+                </form>
+            </groupBox>
+            <fragment screen="attachments_AttachmentsFragment"/>
+        </scrollBox>
+        <hbox id="editActions" spacing="true" width="100%" expand="noUpdatesBox">
+            <button action="windowCommitAndClose" caption="msg://button.caption"/>
+            <button id="setShippingStatusBtn" caption="msg://setShippingStatusBtn.caption" stylename="friendly"
+                    description="msg://setShippingStatusBtn.description" icon="ARROW_UP"/>
+            <button id="setStockStatusBtn" caption="msg://setStockStatusBtn.caption" stylename="friendly"
+                    description="msg://setShippingStatusBtn.description" icon="ARROW_UP"/>
+            <button id="setInstalledStatusBtn" caption="msg://setInstalledStatusBtn.caption" stylename="friendly"
+                    description="msg://setShippingStatusBtn.description" icon="ARROW_UP"/>
+            <button action="windowClose"/>
+            <hbox id="noUpdatesBox">
+                <button id="noUpdatesBtn" caption="msg://noUpdatesBtn.caption" stylename="danger" align="MIDDLE_RIGHT"
+                        icon="CLOCK_O"/>
+            </hbox>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

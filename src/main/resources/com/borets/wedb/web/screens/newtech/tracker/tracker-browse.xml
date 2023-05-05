@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://trackerBrowse.caption"
+        focusComponent="trackersTable"
+>
+    <data readOnly="true">
+        <collection id="trackersDc" class="com.borets.wedb.entity.newtech.Tracker">
+            <fetchPlan extends="_local">
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="techType" fetchPlan="_minimal"/>
+                <property name="part" fetchPlan="_minimal"/>
+                <property name="unit" fetchPlan="_minimal"/>
+                <property name="author" fetchPlan="_minimal"/>
+            </fetchPlan>
+            <loader id="trackersDl">
+                <query>
+                    <![CDATA[select e from wedb_Tracker e]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :country</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="trackersTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="trackersTable" dataLoader="trackersDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="trackersTable" width="100%" dataContainer="trackersDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+                <action id="excel" type="excelExport"/>
+            </actions>
+            <columns>
+                <column id="number"/>
+                <column id="country"/>
+                <column id="techType"/>
+                <column id="part.wtPartNumber"/>
+                <column id="unit"/>
+                <column id="rfqNumber"/>
+                <column id="status"/>
+                <column id="wellId"/>
+                <column id="poDate"/>
+                <column id="exwPlannedDate"/>
+                <column id="exwActualDate"/>
+                <column id="manufacturedDays"/>
+                <column id="discrepancy"/>
+                <column id="estimatedShipDate"/>
+                <column id="confirmedShipDate"/>
+                <column id="estimatedArrivalDate"/>
+                <column id="actualArrival"/>
+                <column id="shipmentDays"/>
+                <column id="shipmentDiscrepancy"/>
+                <column id="estimateInstallDate"/>
+                <column id="actualInstallDate"/>
+                <column id="shelfLife"/>
+                <column id="infoUpdatedDays" collapsed="true"/>
+                <column id="author" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <button id="createBtn" action="trackersTable.create"/>
+                <button id="createHistoricalBtn" caption="msg://createHistoricalBtn.caption" icon="HISTORY"/>
+                <button id="editBtn" action="trackersTable.edit"/>
+                <button id="removeBtn" action="trackersTable.remove"/>
+                <button id="excelBtn" action="trackersTable.excel"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

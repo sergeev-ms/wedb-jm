@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://editorCaption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="contractDc"
+                  class="com.borets.wedb.entity.Contract"
+                  fetchPlan="contract-view-edit">
+            <loader/>
+        </instance>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="editActions" spacing="true">
+        <form id="form" dataContainer="contractDc">
+            <column width="250px">
+                <textField id="contractNumberField" property="contractNumber" required="true"/>
+                <dateField id="contractDateField" property="contractDate"/>
+                <comboBox id="contractTypeField" property="contractType"/>
+                <entityPicker id="customerField" property="customer" required="true">
+                    <actions>
+                        <action id="lookup" type="entity_lookup"/>
+                        <action id="clear" type="entity_clear"/>
+                    </actions>
+                </entityPicker>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

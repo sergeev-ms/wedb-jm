@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://fieldTrialEdit.caption" focusComponent="form"
+>
+    <data>
+        <instance id="fieldTrialDc" class="com.borets.wedb.entity.ft.FieldTrial">
+            <fetchPlan extends="_local">
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="customer" fetchPlan="_minimal"/>
+                <property name="well" fetchPlan="_minimal"/>
+                <property name="technologyType" fetchPlan="_minimal"/>
+                <property name="trackers" fetchPlan="_local">
+                    <property name="part"/>
+                    <property name="unit"/>
+                </property>
+                <property name="system" fetchPlan="_local">
+                    <property name="install"/>
+                    <property name="commissioning"/>
+                    <property name="failure"/>
+                    <property name="pull"/>
+                </property>
+            </fetchPlan>
+            <loader/>
+            <instance id="systemDc" property="system"/>
+            <collection id="trackersDc" property="trackers"/>
+        </instance>
+        <collection id="countriesOptionsDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_minimal">
+            <loader id="countriesOptionsDl">
+                <query>select e from wedb$Country e order by e.name</query>
+            </loader>
+        </collection>
+        <collection id="customersOptionsDc" class="com.borets.wedb.entity.Customer" fetchPlan="_minimal">
+            <loader id="customersOptionsDl">
+                <query>
+                    <![CDATA[select e from wedb$Customer e order by e.name]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :component_countryField</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+        <collection id="wellsOptionsDc" class="com.borets.wedb.entity.Well" fetchPlan="_minimal">
+            <loader id="wellsOptionsDl">
+                <query>
+                    <![CDATA[select e from wedb$Well e order by e.wellName]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :component_countryField</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+        <collection id="techTypeOptionsDc" class="com.borets.wedb.entity.newtech.TechType" fetchPlan="_minimal">
+            <loader id="techTypeOptionsDl">
+                <query><![CDATA[select e from wedb_TechType e order by e.name]]></query>
+            </loader>
+        </collection>
+        <collection id="successCriterionTypeOptionsDc" class="com.borets.wedb.entity.ft.SuccessCriterionType"
+                    fetchPlan="_local">
+            <loader id="successCriteriaTypeOptionsDl">
+                <query><![CDATA[select e from wedb_SuccessCriterionType e order by e.order]]></query>
+            </loader>
+        </collection>
+        <collection id="successCriteriaDc" class="com.borets.wedb.entity.ft.SuccessCriterion">
+            <fetchPlan extends="_local">
+                <property name="type"/>
+            </fetchPlan>
+            <loader id="successCriteriaDl">
+                <query>select e from wedb_SuccessCriterion e where e.fieldTrial = :container_fieldTrialDc order by
+                    e.type.order
+                </query>
+            </loader>
+        </collection>
+        <collection id="trialResultsDc" class="com.borets.wedb.entity.ft.TrialResultDetail">
+            <fetchPlan extends="_local">
+                <property name="criteriaType" fetchPlan="_local"/>
+            </fetchPlan>
+            <loader id="trialResultsDl">
+                <query>select e from wedb_TrialResultDetail e where e.fieldTrial = :container_fieldTrialDc order by
+                    e.criteriaType.order
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <dynattr:dynamicAttributes/>
+    </facets>
+    <layout expand="editActions" spacing="true" width="80%">
+        <label id="windowCaption" stylename="bold h3"/>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab" caption="msg://mainTab" margin="true,false,false,false" spacing="true" icon="INFO_CIRCLE">
+                <hbox width="100%" spacing="true">
+                    <vbox id="left" spacing="true">
+                        <groupBox id="generalBox" caption="msg://generalBox.caption" width="100%">
+                            <form id="form" dataContainer="fieldTrialDc" width="100%" childrenCaptionWidth="110px">
+                                <column width="100%">
+                                    <textField id="numberField" property="number" editable="false" required="true"
+                                               stylename="borderless"/>
+                                    <comboBox id="countryField" property="country" optionsContainer="countriesOptionsDc"
+                                              required="true"/>
+                                    <comboBox id="customerField" property="customer"
+                                              optionsContainer="customersOptionsDc"
+                                              required="true"/>
+                                    <comboBox id="wellField" property="well" optionsContainer="wellsOptionsDc"/>
+                                </column>
+                            </form>
+                        </groupBox>
+                        <groupBox id="successCriteriaBox"
+                                  caption="msg://com.borets.wedb.entity.ft/FieldTrial.successCriteria" spacing="true"
+                                  width="100%">
+                            <comboBox id="successCriterionOptionsField" optionsContainer="successCriterionTypeOptionsDc"
+                                      inputPrompt="msg://successCriterionOptionsField.inputPrompt"/>
+                            <dataGrid id="successCriteriaTable" dataContainer="successCriteriaDc" width="100%"
+                                      height="126px"
+                                      stylename="success-criteria no-header"
+                                      emptyStateMessage="msg://successCriteriaTable.emptyStateMessage"
+                                      sortable="false" reorderingAllowed="false" columnsCollapsingAllowed="false">
+                                <actions>
+                                    <action id="remove" type="remove"/>
+                                    <action id="setPrimary" trackSelection="true"
+                                            caption="msg://successCriteriaTable.setPrimaryActionCaption"/>
+                                </actions>
+                                <columns>
+                                    <column property="type"/>
+                                    <column id="primaryColumn" caption="msg://primaryColumn.caption">
+                                        <componentRenderer/>
+                                    </column>
+                                    <column id="clarificationColumn" caption="msg://clarificationColumn.caption">
+                                        <componentRenderer/>
+                                    </column>
+                                </columns>
+                            </dataGrid>
+                        </groupBox>
+                    </vbox>
+                    <vbox id="right" spacing="true">
+                        <groupBox id="trialDataBox" width="100%" spacing="true" caption="msg://trialDataBox.caption">
+                            <form width="100%" dataContainer="fieldTrialDc" childrenCaptionWidth="110px">
+                                <column width="100%">
+                                    <comboBox id="typeField" property="type" required="true"/>
+                                    <comboBox id="technologyTypeField" property="technologyType"
+                                              optionsContainer="techTypeOptionsDc" required="true" visible="false"/>
+                                    <textField id="npdNumberField" property="npdNumber"/>
+                                    <textField id="durationField" property="duration"/>
+                                </column>
+                            </form>
+                        </groupBox>
+                        <groupBox id="relatedObjectsBox" width="100%" spacing="true"
+                                  caption="msg://relatedObjectsBox.caption">
+                            <form width="100%" dataContainer="fieldTrialDc" childrenCaptionWidth="110px">
+                                <column width="100%">
+                                    <entityPicker id="systemField" property="system">
+                                        <actions>
+                                            <action id="lookup" type="entity_lookup"/>
+                                            <action id="open" type="entity_open"/>
+                                            <action id="clear" type="entity_clear"/>
+                                        </actions>
+                                    </entityPicker>
+                                </column>
+                            </form>
+                            <hbox width="100%" expand="linksContainer">
+                                <vbox id="labelsContainer" width="115px" spacing="true">
+                                    <label value="msg://installLink.caption"/>
+                                    <label value="msg://commissioningLink.caption"/>
+                                    <label value="msg://failureLink.caption"/>
+                                    <label value="msg://pullLink.caption"/>
+                                </vbox>
+                                <vbox id="linksContainer" spacing="true">
+                                    <linkButton id="installLink"/>
+                                    <linkButton id="commissioningLink"/>
+                                    <linkButton id="failureLink"/>
+                                    <linkButton id="pullLink"/>
+                                </vbox>
+                            </hbox>
+                        </groupBox>
+                    </vbox>
+                </hbox>
+            </tab>
+            <tab id="trackersTab" caption="msg://trackersTab" margin="true,false,false,false" spacing="true"
+                 icon="CALENDAR">
+                <groupBox id="trackersBox">
+                    <table id="trackersTable" dataContainer="trackersDc" width="100%"
+                           emptyStateMessage="msg://trackersTable.emptyStateMessage" height="500px">
+                        <actions>
+                            <action id="add" type="add"/>
+                            <action id="create" type="create"/>
+                            <action id="exclude" type="exclude"/>
+                            <action id="edit" type="edit"/>
+                        </actions>
+                        <columns>
+                            <column id="number"/>
+                            <column id="rfqNumber"/>
+                            <column id="part"/>
+                            <column id="unit"/>
+                            <column id="status"/>
+                            <column id="infoUpdated"/>
+                        </columns>
+                        <rows/>
+                        <buttonsPanel>
+                            <button action="trackersTable.create"/>
+                            <button action="trackersTable.add"/>
+                            <button action="trackersTable.exclude"/>
+                        </buttonsPanel>
+                    </table>
+                </groupBox>
+            </tab>
+            <tab id="resultsTab" caption="msg://resultsTab" margin="true,false,false,false" spacing="true"
+                 icon="LIST_ALT">
+                <groupBox id="trialResultsBox" caption="msg://com.borets.wedb.entity.ft/FieldTrial.trialResults"
+                          spacing="true">
+                    <dataGrid id="trialResultsTable" dataContainer="trialResultsDc" width="100%" height="470px"
+                              stylename="trial-results" bodyRowHeight="85px" htmlSanitizerEnabled="false"
+                              reorderingAllowed="false"
+                              sortable="false" columnsCollapsingAllowed="false">
+                        <columns>
+                            <column id="criteriaType" property="criteriaType.description" editable="false"
+                                    width="${button_width}">
+                                <htmlRenderer/>
+                            </column>
+                            <column id="isSucceedColumn" generatedType="com.haulmont.cuba.gui.components.Component"
+                                    caption="msg://isSucceedColumn.caption" width="75px">
+                                <componentRenderer/>
+                            </column>
+                            <column id="commentArea" generatedType="com.haulmont.cuba.gui.components.Component"
+                                    caption="msg://commentArea.caption" width="600px">
+                                <componentRenderer/>
+                            </column>
+                        </columns>
+                    </dataGrid>
+                    <form id="resultForm" dataContainer="fieldTrialDc">
+                        <column width="250px">
+                            <comboBox id="trialResultField" property="trialResult"
+                                      optionsEnum="com.borets.wedb.entity.enums.UnitTestingResult"/>
+                        </column>
+                    </form>
+                </groupBox>
+            </tab>
+            <tab id="attachTab" caption="msg://attachTab" margin="true,false,false,false" spacing="true"
+                 expand="attachFragment" icon="PAPERCLIP">
+                <fragment id="attachFragment" screen="attachments_AttachmentsFragment" width="60%"/>
+                <cssLayout id="attachDummy"/>
+            </tab>
+        </tabSheet>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+    <assign name="button_width" value="60px"/>
+</window>

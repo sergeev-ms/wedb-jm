@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://caption"
+        xmlns:chart="http://jmix.io/schema/ui/charts">
+    <data>
+        <collection id="activitiesDc" class="com.borets.wedb.entity.activities.Activity"
+                    fetchPlan="activity-pivot-count-view">
+            <loader id="activitiesDl">
+                <query>
+                    <![CDATA[select e from wedb$Activity e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <layout expand="pivot">
+        <buttonsPanel>
+            <button id="excelAction" caption="mainMsg://actions.Excel" icon="EXCEL_ACTION"/>
+        </buttonsPanel>
+        <chart:pivotTable id="pivot" width="100%" dataContainer="activitiesDc" editable="true">
+            <chart:properties>
+                <chart:property name="country"/>
+                <chart:property name="customer"/>
+                <chart:property name="contract"/>
+                <chart:property name="typeAct"/>
+                <chart:property name="dateAct"/>
+                <chart:property name="well.geologyFluid.applicationType"/>
+            </chart:properties>
+            <chart:rows>
+                <chart:row value="country"/>
+                <chart:row value="customer"/>
+                <chart:row value="contract"/>
+            </chart:rows>
+            <chart:columns>
+                <chart:column value="typeAct"/>
+                <chart:column value="Year"/>
+            </chart:columns>
+            <chart:sortersFunction>
+                function(attr){
+                if(attr=="Type"){
+                return
+                $.pivotUtilities.sortAs(["Install","Commissioning","Failure","Pull","Testing","DIFA","Well-Out"]);
+                }
+                }
+            </chart:sortersFunction>
+            <chart:derivedProperties>
+                <chart:derivedProperty caption="Year">
+                    <chart:function>
+                        <![CDATA[
+                            function(record){
+                                var pattern = /(\d{2})\.(\d{2})\.(\d{4})/;
+                                var date = new Date(record.Date.replace(pattern,'$3-$2-$1'));
+                                return date.getUTCFullYear();
+                            }
+                        ]]>
+                    </chart:function>
+                </chart:derivedProperty>
+                <chart:derivedProperty caption="Month">
+                    <chart:function>
+                        <![CDATA[
+                            function(record){
+                                var pattern = /(\d{2})\.(\d{2})\.(\d{4})/;
+                                var date = new Date(record.Date.replace(pattern,'$3-$2-$1'));
+                                return date.getUTCFullYear() + '-' + (date.getUTCMonth() + 1);
+                            }
+                        ]]>
+                    </chart:function>
+                </chart:derivedProperty>
+            </chart:derivedProperties>
+            <chart:aggregations default="COUNT" selected="COUNT">
+                <chart:aggregation mode="COUNT"/>
+            </chart:aggregations>
+            <chart:hiddenProperties>
+                <chart:property name="dateAct"/>
+                <chart:property name="$k"/>
+            </chart:hiddenProperties>
+        </chart:pivotTable>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

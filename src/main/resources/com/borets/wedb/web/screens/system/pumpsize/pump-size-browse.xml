@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="pumpSizesTable"
+>
+    <data readOnly="true">
+        <collection id="pumpSizesDc"
+                    class="com.borets.wedb.entity.system.PumpSize"
+                    fetchPlan="_local">
+            <loader id="pumpSizesDl">
+                <query>
+                    <![CDATA[select e from wedb_PumpSize e order by e.value]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="pumpSizesTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="pumpSizesTable"
+                         dataLoader="pumpSizesDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="pumpSizesTable"
+                    width="100%"
+                    dataContainer="pumpSizesDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="title"/>
+                <column id="code"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="pumpSizesTable.create"/>
+                <button id="editBtn" action="pumpSizesTable.edit"/>
+                <button id="removeBtn" action="pumpSizesTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

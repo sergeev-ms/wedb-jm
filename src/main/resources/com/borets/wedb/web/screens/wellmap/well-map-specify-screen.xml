@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://captionPick"
+        focusComponent="mapViewer">
+    <dialogMode width="800" height="600"/>
+    <layout expand="mapViewer" spacing="true">
+        <mapViewer id="mapViewer" width="100%" mapType="terrain"/>
+        <buttonsPanel>
+            <button id="okBtn" caption="msg://okBtn" stylename="friendly"/>
+            <button id="cancelBtn" caption="msg://cancelBtn"/>
+        </buttonsPanel>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

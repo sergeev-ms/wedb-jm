@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://editorCaption"
+        xmlns:ext="http://jmix.io/schema/ui/window-ext"
+        extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
+>
+    <data>
+        <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityInstall"
+                  fetchPlan="activity-edit-view">
+            <instance id="geologyFluidDc" property="geologyFluid">
+                <collection id="casingDetailsDc" property="casingDetails"/>
+                <collection id="tubingDetailsDc" property="tubingDetails"/>
+            </instance>
+            <collection id="crewDc" property="crew"/>
+            <collection id="clientRepresentativesDc" property="clientRepresentatives"/>
+        </instance>
+        <collection id="employeesDc" class="com.borets.wedb.entity.Employee" fetchPlan="employee-with-country">
+            <loader id="employeesDl">
+                <query><![CDATA[select e from wedb$Employee e order by e.name]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :country</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab" caption="msg://mainTab">
+                <hbox>
+                    <vbox id="leftContainer">
+                        <groupBox id="detailsGb" caption="msg://detailsGB" spacing="true" box.expandRatio="3.0">
+                            <cssLayout responsive="true" stylename="responsive-container-two-column" width="100%">
+                                <cssLayout stylename="group-panel margin">
+                                    <form dataContainer="activityDc" width="100%">
+                                        <column childrenCaptionWidth="115px" width="100%">
+                                            <comboBox property="completion" required="true"/>
+                                            <textField property="targetRunLife" required="true">
+                                                <validators>
+                                                    <positive/>
+                                                </validators>
+                                            </textField>
+                                            <textField id="settingDepthField" property="settingDepth" required="true"/>
+                                            <textField property="deviationSettingDepth"/>
+                                        </column>
+                                    </form>
+                                </cssLayout>
+                                <cssLayout stylename="group-panel margin">
+                                    <form dataContainer="activityDc" childrenCaptionWidth="115px" width="100%">
+                                        <column flex="3">
+                                            <entityComboBox id="appEngineerLPF" optionsContainer="employeesDc"
+                                                            property="appEngineer" required="true" colspan="2">
+                                                <actions>
+                                                    <action id="lookup" type="entity_lookup"/>
+                                                    <action id="open" type="entity_open"/>
+                                                </actions>
+                                            </entityComboBox>
+                                            <entityComboBox id="fsTechnicianLPF" optionsContainer="employeesDc"
+                                                            property="fsTechnician" required="true">
+                                                <actions>
+                                                    <action id="lookup" type="entity_lookup"/>
+                                                    <action id="open" type="entity_open"/>
+                                                </actions>
+                                            </entityComboBox>
+                                            <comboBox id="installTypeField" property="installType" required="true"/>
+                                            <textField id="nptField" property="npt"/>
+                                            <checkBox dataContainer="systemDc" property="testWell" width="40"
+                                                      contextHelpText="msg://testWell.contextHelpText"/>
+                                        </column>
+                                        <column flex="1">
+                                            <linkButton id="addCrewMemberBtn" icon="PLUS_CIRCLE" width="100%"/>
+                                        </column>
+                                    </form>
+                                </cssLayout>
+                            </cssLayout>
+                        </groupBox>
+                        <groupBox id="summaryGb" caption="msg://fgUnitsSummary" spacing="true" box.expandRatio="3.0">
+                            <cssLayout responsive="true" stylename="responsive-container-two-column" width="100%">
+                                <cssLayout stylename="group-panel margin">
+                                    <form dataContainer="systemDc" width="100%">
+                                        <column childrenCaptionWidth="115px" width="100%">
+                                            <textField property="type" editable="false"/>
+                                        </column>
+                                        <column childrenCaptionWidth="115px" width="100%">
+                                            <textField editable="false" property="pumpSeries"/>
+                                            <textField editable="false" property="pumpFlowrate"/>
+                                            <textField editable="false" property="stageQnty"/>
+                                            <textField editable="false" property="pumpSeriesTaper" visible="false"/>
+                                            <textField editable="false" property="pumpFlowrateTapper" visible="false"/>
+                                        </column>
+                                    </form>
+                                </cssLayout>
+                                <cssLayout stylename="group-panel margin">
+                                    <form dataContainer="systemDc" width="100%">
+                                        <column childrenCaptionWidth="115px" width="100%">
+                                            <textField editable="false" property="motorSeries"/>
+                                            <textField editable="false" property="motorType"/>
+                                            <textField editable="false" property="totalMotorPower"/>
+                                        </column>
+                                        <column childrenCaptionWidth="115px" width="100%">
+                                            <textField editable="false" property="totalSeparatorCount"/>
+                                            <textField editable="false" property="totalSealCount"/>
+                                            <textField editable="false" property="cableNumSplices"/>
+                                        </column>
+                                    </form>
+                                </cssLayout>
+                            </cssLayout>
+                        </groupBox>
+                    </vbox>
+
+                </hbox>
+            </tab>
+            <tab ext:index="1" id="wellDeatails" caption="msg://wellDeatails" margin="true,false,false,false"
+                 spacing="true" icon="TINT">
+                <fragment id="geologyFluidFragment" screen="wedb_WellGeologyFragment"/>
+            </tab>
+        </tabSheet>
+        <hbox id="editActions">
+            <button id="printActivityBtn" icon="PRINT"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

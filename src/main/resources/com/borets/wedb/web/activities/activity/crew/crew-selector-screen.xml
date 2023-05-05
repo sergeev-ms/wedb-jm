@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://crewSelectorScreen.caption"
+>
+    <data>
+        <instance id="activityDc" class="com.borets.wedb.entity.activities.Activity">
+        </instance>
+        <collection id="employeesDc" class="com.borets.wedb.entity.Employee" fetchPlan="_minimal">
+            <loader id="employeeDl">
+                <query>select e from wedb$Employee e order by e.name</query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode width="800" height="600"/>
+    <layout expand="employeeTc" spacing="true">
+        <twinColumn id="employeeTc" optionsContainer="employeesDc" dataContainer="activityDc" property="crew"
+                    width="100%" leftColumnCaption="msg://employeeTc.leftCaption"
+                    rightColumnCaption="msg://employeeTc.rightCaption"/>
+        <buttonsPanel align="MIDDLE_RIGHT">
+            <button id="okBtn" caption="OK"/>
+        </buttonsPanel>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

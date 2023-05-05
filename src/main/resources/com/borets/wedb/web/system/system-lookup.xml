@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://systemLookup.caption"
+        focusComponent="systemsTable">
+    <data readOnly="true">
+        <collection id="systemsDc" class="com.borets.wedb.entity.system.System">
+            <fetchPlan extends="_minimal">
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="status"/>
+                <property name="dateInstall"/>
+                <property name="dateCommissioning"/>
+                <property name="dateFailure"/>
+                <property name="datePull"/>
+                <property name="well" fetchPlan="_minimal"/>
+                <property name="crl"/>
+                <property name="failReason"/>
+                <property name="pullReason"/>
+            </fetchPlan>
+            <loader id="systemsDl">
+                <query>
+                    <![CDATA[select e from wedb_System e]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :country</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.well = :well</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="systemsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="systemsTable" dataLoader="systemsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="systemsTable" width="100%" dataContainer="systemsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="title"/>
+                <column id="country"/>
+                <column id="well"/>
+                <column id="dateInstall"/>
+                <column id="dateCommissioning"/>
+                <column id="dateFailure"/>
+                <column id="datePull"/>
+                <column id="crl"/>
+                <column id="pullReason"/>
+                <column id="failReason" collapsed="true"/>
+                <column id="status" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <button id="createBtn" action="systemsTable.create"/>
+                <button id="editBtn" action="systemsTable.edit"/>
+                <button id="removeBtn" action="systemsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

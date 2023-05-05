@@ -1,0 +1,674 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fetchPlans xmlns="http://jmix.io/schema/core/fetch-plans">
+    <fetchPlan class="com.borets.wedb.entity.ServiceFacility" extends="_local" name="serviceFacility-with-country">
+        <property name="country" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Well" extends="_local" name="well-with-lookups">
+        <property name="country" fetchPlan="_local"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="area" fetchPlan="_instance_name"/>
+        <property name="district" fetchPlan="_instance_name"/>
+        <property name="basin" fetchPlan="_instance_name"/>
+        <property name="oilfield" fetchPlan="_instance_name"/>
+        <property name="reservoir" fetchPlan="_instance_name"/>
+        <property name="pad" fetchPlan="_instance_name"/>
+        <property name="geologyFluid" fetchPlan="_local"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Well" extends="_instance_name" name="well-forMap-info">
+        <property name="wellCoordinateLatitude"/>
+        <property name="wellCoordinateLongitude"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="oilfield" fetchPlan="_instance_name"/>
+        <property name="status"/>
+        <property name="geologyFluid" fetchPlan="_local"/>
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+        </property>
+        <property name="serviceFacility" fetchPlan="_local"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-browse-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="typeAct"/>
+        <property name="well" fetchPlan="_instance_name">
+            <property name="oilfield" fetchPlan="_instance_name"/>
+        </property>
+        <property name="prevActivity" fetchPlan="_instance_name"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="_instance_name"/>
+        <property name="state"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="createTs"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-pivot-count-view">
+        <property name="typeAct"/>
+        <property name="prevActivity" fetchPlan="_instance_name"/>
+        <property name="well" fetchPlan="_instance_name">
+            <property name="geologyFluid" fetchPlan="_instance_name">
+                <property name="applicationType"/>
+            </property>
+        </property>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="state"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="_instance_name"/>
+        <property name="createTs"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-prevActivity-view">
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contractType"/>
+        <property name="contract" fetchPlan="_instance_name"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="system-with-units-view"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-to-get-first">
+        <property name="prevActivity" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityInstall" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name">
+            <property name="contractType"/>
+        </property>
+        <property name="well" fetchPlan="well-with-country-view">
+            <property name="status"/>
+        </property>
+        <property name="geologyFluid" fetchPlan="_local">
+            <property name="casingDetails" fetchPlan="_local"/>
+            <property name="tubingDetails" fetchPlan="_local"/>
+        </property>
+        <property name="system" fetchPlan="system-with-units-view">
+            <property name="country" fetchPlan="_instance_name"/>
+        </property>
+        <property name="prevActivity" fetchPlan="_instance_name"/>
+        <property name="fsTechnician" fetchPlan="employee-with-country"/>
+        <property name="spoolerTechnician" fetchPlan="employee-with-country"/>
+        <property name="appEngineer" fetchPlan="employee-with-country"/>
+        <property name="serviceFacility" fetchPlan="serviceFacility-with-country"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="crew" fetchPlan="_instance_name"/>
+        <property name="clientRepresentatives" fetchPlan="_local"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityCommissioning" extends="_local" name="activity-edit-view">
+        <property name="prevActivity" fetchPlan="_instance_name">
+            <property name="system" fetchPlan="system-with-units-view"/>
+        </property>
+        <property name="well" fetchPlan="well-with-country-view"/>
+        <property name="country" fetchPlan="_local"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name">
+            <property name="contractType"/>
+        </property>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="system-with-units-view"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityFailure" extends="_local" name="activity-edit-view">
+        <property name="fsTechnician" fetchPlan="employee-with-country"/>
+        <property name="prevActivity" fetchPlan="_instance_name">
+            <property name="system" fetchPlan="system-with-units-view"/>
+        </property>
+        <property name="well" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name">
+        </property>
+        <property name="system" fetchPlan="system-with-units-view"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityPull" extends="_local" name="activity-edit-view">
+        <property name="fsTechnician" fetchPlan="employee-with-country"/>
+        <property name="prevActivity" fetchPlan="_instance_name">
+            <property name="system" fetchPlan="system-with-units-view"/>
+        </property>
+        <property name="well" fetchPlan="well-with-country-view"/>
+        <property name="country" fetchPlan="_local"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name">
+            <property name="contractType"/>
+        </property>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name">
+        </property>
+        <property name="system" fetchPlan="system-with-units-view"/>
+        <property name="crew" fetchPlan="_instance_name"/>
+        <property name="clientRepresentatives" fetchPlan="_local"/>
+    </fetchPlan>
+
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityTesting" extends="_local" name="activity-edit-view">
+        <property name="prevActivity" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_local"/>
+        <property name="well" fetchPlan="well-with-country-view"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name">
+            <property name="contractType"/>
+        </property>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="system-with-units-view"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+    </fetchPlan>
+
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityDIFA" extends="_local" name="activity-edit-view">
+        <property name="prevActivity" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_local"/>
+        <property name="well" fetchPlan="_instance_name">
+            <property name="country" fetchPlan="_instance_name"/>
+        </property>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name">
+            <property name="contractType"/>
+        </property>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="ffUnit" fetchPlan="_instance_name"/>
+        <property name="failureGroup" fetchPlan="_instance_name"/>
+        <property name="immediateCause" fetchPlan="_instance_name"/>
+        <property name="rootCause" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="system-with-units-view"/>
+    </fetchPlan>
+
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityOut" extends="_local" name="activity-edit-view">
+        <property name="prevActivity" fetchPlan="_instance_name">
+            <property name="system" fetchPlan="system-with-units-view">
+                <property name="country" fetchPlan="_instance_name"/>
+            </property>
+        </property>
+        <property name="well" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="contract" fetchPlan="_instance_name"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="files" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="rootActivity" fetchPlan="_instance_name">
+        </property>
+        <property name="system" fetchPlan="system-with-units-view"/>
+    </fetchPlan>
+
+    <fetchPlan class="com.borets.wedb.entity.ActivityLog" extends="_local" name="activityLog-with-lookups">
+        <property name="activity" fetchPlan="_instance_name"/>
+        <property name="unit" fetchPlan="unit-browse-view"/>
+        <property name="well" fetchPlan="_instance_name"/>
+        <property name="initialActivity" fetchPlan="_instance_name"/>
+    </fetchPlan>
+
+    <fetchPlan class="com.borets.wedb.entity.RequestWell" extends="_local" name="wellRequest-lookups">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="author" fetchPlan="_instance_name"/>
+        <property name="area" fetchPlan="_instance_name"/>
+        <property name="district" fetchPlan="_instance_name"/>
+        <property name="oilfield" fetchPlan="_instance_name"/>
+        <property name="createTs"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Employee" extends="_local" name="employee-with-user">
+        <property name="user" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name"/>
+    </fetchPlan>
+
+    <fetchPlan class="com.borets.wedb.entity.CompletionTool" extends="_local" name="completionTool-browse" systemProperties="true">
+        <property name="type" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="_local"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Customer"
+          extends="_local"
+          name="customer-edit">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Contract" extends="_local" name="contract-view-edit">
+        <property name="customer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.Unit" extends="_local" name="unit-browse-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.Unit" extends="_local" name="unit-browse-activity-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="additionalType" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitMotor" extends="_local" name="unit-edit-view">
+        <property name="unitSize" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitCable" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitDrive" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitPump" extends="_local" name="unit-edit-view">
+        <property name="unitSize" fetchPlan="_instance_name"/>
+        <property name="flowrate" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitGS" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitGH" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitGC" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitMotorSeal" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitMLE" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitSensor" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitBoltIntake" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.units.UnitBoltDischargeHead" extends="_local" name="unit-edit-view">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="partNumber" fetchPlan="_instance_name"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="systemUnits">
+            <property name="system" fetchPlan="_instance_name">
+                <property name="crl"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Employee"
+          extends="_local"
+          name="employee-with-country">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.CountryExt"
+          extends="_local"
+          name="country-with-group">
+        <property name="picture"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Area"
+          extends="_local"
+          name="area-view-with-country">
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+        </property>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Basin"
+          extends="_local"
+          name="basin-view-with-country">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.District"
+          extends="_local"
+          name="district-view-with-country">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Pad"
+          extends="_local"
+          name="pad-view-with-country">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Oilfield"
+          extends="_local"
+          name="oilfield-view-with-country">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Reservoir"
+          extends="_local"
+          name="reservoir-view-with-country">
+        <property name="country"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.Well"
+          extends="_instance_name"
+          name="well-with-activities">
+        <property name="installs"
+                  fetchPlan="_instance_name">
+            <property name="prevActivity"
+                      fetchPlan="_instance_name">
+                <property name="prevActivity"
+                          fetchPlan="_instance_name"/>
+            </property>
+        </property>
+        <property name="serviceFacility"
+                  fetchPlan="_instance_name"/>
+        <property name="customer"
+                  fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.activities.ActivityInstall"
+          extends="_instance_name"
+          name="activityInstall-cTools">
+    </fetchPlan>
+    <fetchPlan class="com.borets.wedb.entity.WellGeologyFluid"
+          extends="_local"
+          name="wellGeologyFluid-view"/>
+    <fetchPlan entity="wedb$ActivityPull" name="activityPull-dash" extends="_instance_name">
+        <property name="pullReason"/>
+        <property name="well" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb_Tracking" name="with-lookups" extends="_local" systemProperties="true">
+        <property name="role" fetchPlan="_instance_name">
+            <property name="users" fetchPlan="_instance_name">
+                <property name="email"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb_TrackingPart" name="with-lookups" extends="_local">
+        <property name="part" fetchPlan="_instance_name"/>
+        <property name="role" fetchPlan="_instance_name">
+            <property name="users" fetchPlan="_instance_name">
+                <property name="email"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb_TrackingUnit" name="with-lookups" extends="_local">
+        <property name="unit" fetchPlan="_instance_name">
+            <property name="partNumber" fetchPlan="_instance_name">
+            </property>
+        </property>
+        <property name="role" fetchPlan="_instance_name">
+            <property name="users" fetchPlan="_instance_name">
+                <property name="email"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitBoltDischargeHead" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitBoltIntake" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitCable" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitPump" name="unitChangedListener-view" extends="_local">
+        <property name="unitSize" fetchPlan="_local"/>
+        <property name="flowrate" fetchPlan="_local"/>
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitDrive" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitGC" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitGH" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitGS" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitMLE" name="unitMLE-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitMotor" name="unitChangedListener-view" extends="_local">
+        <property name="unitSize" fetchPlan="_local"/>
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitMotorSeal" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitSensor" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitMLE" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$UnitOther" name="unitChangedListener-view" extends="_local">
+        <property name="partNumber" fetchPlan="_local"/>
+        <property name="manufacturer" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$Activity" name="activity-changed-listener-view" extends="_instance_name">
+        <property name="well" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="state"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="_instance_name"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="_instance_name">
+            <property name="country" fetchPlan="_instance_name"/>
+            <property name="systemUnits" fetchPlan="_instance_name">
+                <property name="unit" fetchPlan="_instance_name"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb$ActivityInstall" name="activity-changed-listener-view" extends="_instance_name">
+        <property name="geologyFluid" fetchPlan="_local"/>
+        <property name="well" fetchPlan="_instance_name">
+            <property name="serviceFacility" fetchPlan="_instance_name"/>
+            <property name="customer" fetchPlan="_instance_name"/>
+            <property name="geologyFluid" fetchPlan="_instance_name"/>
+        </property>
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="state"/>
+        <property name="customer" fetchPlan="_instance_name"/>
+        <property name="serviceFacility" fetchPlan="_instance_name"/>
+        <property name="activityLog" fetchPlan="_instance_name"/>
+        <property name="rootActivity" fetchPlan="_instance_name"/>
+        <property name="system" fetchPlan="_instance_name">
+            <property name="country" fetchPlan="_instance_name"/>
+            <property name="systemUnits" fetchPlan="_instance_name">
+                <property name="unit" fetchPlan="_instance_name"/>
+            </property>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb_ProcessRole" name="with-users" extends="_local">
+        <property name="users" fetchPlan="_instance_name">
+            <property name="email"/>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb_System" name="system-with-units-view" extends="_local">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="systemUnits" fetchPlan="systemUnit-with-unit-view">
+            <property name="unit" fetchPlan="unit-browse-activity-view"/>
+        </property>
+        <property name="completionTools" fetchPlan="completionTool-browse"/>
+        <property name="motorSeries"/>
+        <property name="pumpSeries"/>
+        <property name="pumpSeriesTaper"/>
+        <property name="pumpFlowrate"/>
+        <property name="pumpFlowrateTapper"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb_System" name="system-browse-view" extends="_local">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="well" fetchPlan="_instance_name"/>
+        <property name="motorSeries" fetchPlan="_instance_name"/>
+        <property name="pumpSeries" fetchPlan="_instance_name"/>
+        <property name="pumpFlowrate" fetchPlan="_instance_name"/>
+        <property name="crl"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb_System" name="system-report-rl-view" extends="_local">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="well" fetchPlan="_instance_name">
+            <property name="customer" fetchPlan="_instance_name"/>
+            <property name="oilfield" fetchPlan="_instance_name"/>
+            <property name="geologyFluid" fetchPlan="_instance_name">
+                <property name="applicationType"/>
+            </property>
+        </property>
+        <property name="install" fetchPlan="_instance_name">
+            <property name="contract" fetchPlan="_instance_name"/>
+        </property>
+        <property name="crl"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb_System" name="system-edit" extends="_local">
+        <property name="country" fetchPlan="_instance_name"/>
+        <property name="systemUnits" fetchPlan="_instance_name">
+            <property name="unit" fetchPlan="unit-browse-view"/>
+        </property>
+        <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+        <property name="pumpSeries" fetchPlan="_instance_name"/>
+        <property name="pumpFlowrate" fetchPlan="_instance_name"/>
+        <property name="pumpSeriesTaper" fetchPlan="_instance_name"/>
+        <property name="pumpFlowrateTapper" fetchPlan="_instance_name"/>
+        <property name="motorSeries" fetchPlan="_instance_name"/>
+        <property name="well" fetchPlan="well-system-edit-view"/>
+        <property name="install" fetchPlan="_instance_name">
+            <property name="well" fetchPlan="_instance_name"/>
+        </property>
+        <property name="commissioning" fetchPlan="_instance_name"/>
+        <property name="failure" fetchPlan="_instance_name"/>
+        <property name="pull" fetchPlan="_instance_name"/>
+        <property name="out" fetchPlan="_instance_name"/>
+        <property name="crl"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb_System" name="changed-listener" extends="_instance_name">
+        <property name="systemUnits" fetchPlan="_local">
+            <property name="unit" fetchPlan="_local">
+                <property name="partNumber" fetchPlan="_instance_name"/>
+            </property>
+        </property>
+        <property name="well" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$Well" name="well-with-country-view" extends="_instance_name">
+        <property name="country" fetchPlan="_instance_name"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb_System" name="system-with-activities-view" extends="_local">
+        <property name="activities" fetchPlan="activity-browse-view"/>
+    </fetchPlan>
+    <fetchPlan entity="wedb$Well" name="well-system-edit-view" extends="_instance_name">
+        <property name="oilfield" fetchPlan="_instance_name"/>
+        <property name="geologyFluid" fetchPlan="_instance_name">
+            <property name="applicationType"/>
+        </property>
+    </fetchPlan>
+    <fetchPlan entity="wedb_SystemUnit" name="systemUnit-with-unit-view" extends="_local">
+        <property name="unit" fetchPlan="_instance_name"/>
+    </fetchPlan>
+</fetchPlans>

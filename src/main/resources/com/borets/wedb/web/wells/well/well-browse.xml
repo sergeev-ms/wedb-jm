@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://browseCaption"
+        focusComponent="wellsTable"
+>
+    <data readOnly="true">
+        <collection id="wellsDc"
+                    class="com.borets.wedb.entity.Well"
+                    fetchPlan="well-with-lookups">
+            <loader id="wellsDl">
+                <query>
+                    <![CDATA[select e from wedb$Well e]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country = :country</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="wellsTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="wellsTable"
+                         dataLoader="wellsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="wellsTable"
+                    width="100%"
+                    dataContainer="wellsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+                <action id="excel" type="excelExport"/>
+                <action id="openInInspector" type="openInEntityInspector"/>
+                <action id="copyUrlAction" type="copyUrlAction"/>
+            </actions>
+            <columns>
+                <column id="country"/>
+                <column id="wellID"/>
+                <column id="wellName"/>
+                <column id="area"/>
+                <column id="district"/>
+                <column id="oilfield"/>
+                <column id="customer"/>
+                <column id="status"/>
+                <column id="serviceFacility" collapsed="true"/>
+                <column id="geologyFluid.wellClass" collapsed="true"/>
+                <column id="geologyFluid.applicationType" collapsed="true"/>
+                <column id="geologyFluid.casingSize" collapsed="true"/>
+                <column id="geologyFluid.tubeSize" collapsed="true"/>
+                <column id="geologyFluid.geometry" collapsed="true"/>
+                <column id="geologyFluid.tvd" collapsed="true"/>
+                <column id="geologyFluid.depth" collapsed="true"/>
+                <column id="geologyFluid.length" collapsed="true"/>
+                <column id="geologyFluid.topPerfs" collapsed="true"/>
+                <column id="geologyFluid.reservoirPressure" collapsed="true"/>
+                <column id="geologyFluid.productivityIndex" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="wellsTable.create"/>
+                <button id="editBtn" action="wellsTable.edit"/>
+                <button id="removeBtn" action="wellsTable.remove"/>
+                <button id="excelBtn" action="wellsTable.excel"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

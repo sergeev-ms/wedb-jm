@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility">
+    <data>
+        <instance id="wellDc" class="com.borets.wedb.entity.WellSC" fetchPlan="_local" provided="true">
+            <instance id="geologyFluidDc" property="geologyFluid"/>
+        </instance>
+        <collection id="areasDc" class="com.borets.wedb.entity.Area" fetchPlan="area-view-with-country">
+            <loader id="areasDl">
+                <query><![CDATA[select e from wedb$Area e where e.country = :country]]></query>
+            </loader>
+        </collection>
+        <collection id="districtsDc" class="com.borets.wedb.entity.District" fetchPlan="district-view-with-country">
+            <loader id="districtsDl">
+                <query><![CDATA[select e from wedb$District e where e.country = :country]]></query>
+            </loader>
+        </collection>
+        <collection id="basinsDc" class="com.borets.wedb.entity.Basin" fetchPlan="basin-view-with-country">
+            <loader id="basinsDl">
+                <query><![CDATA[select e from wedb$Basin e where e.country = :country]]></query>
+            </loader>
+        </collection>
+        <collection id="reservoirsDc" class="com.borets.wedb.entity.Reservoir" fetchPlan="reservoir-view-with-country">
+            <loader id="reservoirsDl">
+                <query><![CDATA[select e from wedb$Reservoir e where e.country = :country]]></query>
+            </loader>
+        </collection>
+        <collection id="oilfieldsDc" class="com.borets.wedb.entity.Oilfield" fetchPlan="oilfield-view-with-country">
+            <loader id="oilfieldsDl">
+                <query><![CDATA[select e from wedb$Oilfield e where e.country = :country]]></query>
+            </loader>
+        </collection>
+        <collection id="padsDc" class="com.borets.wedb.entity.Pad" fetchPlan="pad-view-with-country">
+            <loader id="padsDl">
+                <query><![CDATA[select e from wedb$Pad e where e.country = :country]]></query>
+            </loader>
+        </collection>
+    </data>
+    <layout>
+        <scrollBox>
+            <flowBox spacing="true" width="100%">
+                <groupBox id="generalGb" caption="msg://generalGb" spacing="true" width="400px">
+                    <form dataContainer="wellDc" width="100%">
+                        <column width="100%">
+                            <textField id="wellIdTextField" property="wellID" required="true" width="100%"/>
+                            <maskedField id="wellIdMaskedField" mask="##-###-#####-####" property="wellID"
+                                         required="true" visible="false" width="100%" valueMode="masked"/>
+                            <entityPicker id="countryField" property="country" required="true" width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="clear" type="entity_clear"/>
+                                </actions>
+                            </entityPicker>
+                            <entityPicker id="customerField" property="customer" required="true" width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="clear" type="entity_clear"/>
+                                </actions>
+                            </entityPicker>
+                            <entityPicker id="serviceFacilityField" property="serviceFacility" required="true"
+                                         width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="clear" type="entity_clear"/>
+                                </actions>
+                            </entityPicker>
+                            <entityComboBox id="areaField" property="area" optionsContainer="areasDc" required="true"
+                                               width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="open" type="entity_open"/>
+                                </actions>
+                            </entityComboBox>
+                            <entityComboBox id="districtField" property="district" optionsContainer="districtsDc"
+                                               width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="open" type="entity_open"/>
+                                </actions>
+                            </entityComboBox>
+                            <entityComboBox id="basinField" property="basin" optionsContainer="basinsDc"
+                                               width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="open" type="entity_open"/>
+                                </actions>
+                            </entityComboBox>
+                            <entityComboBox id="reservoirField" property="reservoir" optionsContainer="reservoirsDc"
+                                               width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="open" type="entity_open"/>
+                                </actions>
+                            </entityComboBox>
+                            <entityComboBox id="oilfieldField" property="oilfield" optionsContainer="oilfieldsDc"
+                                               required="true" width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="open" type="entity_open"/>
+                                </actions>
+                            </entityComboBox>
+                            <entityComboBox id="padField" property="pad" optionsContainer="padsDc" width="100%">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="open" type="entity_open"/>
+                                </actions>
+                            </entityComboBox>
+                            <textField property="wellName" width="100%" required="true"/>
+                            <textField id="wellCoordinateLatitudeField" property="wellCoordinateLatitude" required="true" width="100%"/>
+                            <textField id="wellCoordinateLongitudeField" property="wellCoordinateLongitude" required="true" width="100%"/>
+                            <hbox expand="isGeoApproxField" caption="msg://isGeoApprox" margin="0 0 0 0">
+                                <checkBox id="isGeoApproxField" dataContainer="wellDc" property="isGeoApprox" align="MIDDLE_LEFT"/>
+                                <linkButton id="setOnMapBtn" caption="msg://setOnMapBtn" visible="false"/>
+                            </hbox>
+                        </column>
+                    </form>
+                </groupBox>
+                <fragment id="geologyFragment" screen="wedb_WellGeologyFragment" width="AUTO"/>
+            </flowBox>
+        </scrollBox>
+    </layout>
+</fragment>

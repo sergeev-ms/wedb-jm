@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://editorCaption" focusComponent="editActions"
+>
+    <!--xmlns:swr="http://strangeway.org/xsd/responsive/sw-responsive.xsd"-->
+    <data>
+        <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityStop"
+                  fetchPlan="activityStop-edit-form">
+            <loader/>
+            <collection id="filesDc" property="files"/>
+            <collection id="activityLogDc" property="activityLog"/>
+        </instance>
+    </data>
+    <layout expand="editActions">
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

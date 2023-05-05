@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="systemUnitsTable"
+>
+    <data readOnly="true">
+        <collection id="systemUnitsDc"
+                    class="com.borets.wedb.entity.system.SystemUnit">
+            <fetchPlan extends="_local">
+                <property name="unit" fetchPlan="_local">
+                    <property name="partNumber" fetchPlan="_minimal"/>
+                </property>
+            </fetchPlan>
+            <loader id="systemUnitsDl">
+                <query>
+                    <![CDATA[select e from wedb_SystemUnit e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="systemUnitsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="systemUnitsTable" dataLoader="systemUnitsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="systemUnitsTable"
+                    width="100%"
+                    dataContainer="systemUnitsDc"
+                    multiselect="true">
+            <actions>
+            </actions>
+            <columns>
+                <column id="unit.unitType"/>
+                <column id="unit.serialNumber"/>
+                <column id="unit.partNumber.wtPartNumber"/>
+                <column id="unit.partDescription"/>
+                <column id="owner"/>
+                <column id="condition"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

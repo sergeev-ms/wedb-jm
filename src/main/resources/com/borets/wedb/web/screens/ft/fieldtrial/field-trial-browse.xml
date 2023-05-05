@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://fieldTrialBrowse.caption" focusComponent="fieldTrialsTable"
+>
+    <data readOnly="true">
+        <collection id="fieldTrialsDc" class="com.borets.wedb.entity.ft.FieldTrial">
+            <fetchPlan extends="_local">
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="customer" fetchPlan="_minimal"/>
+                <property name="well" fetchPlan="_minimal"/>
+                <property name="technologyType" fetchPlan="_minimal"/>
+                <property name="createTs"/>
+                <property name="createdBy"/>
+            </fetchPlan>
+            <loader id="fieldTrialsDl">
+                <query>
+                    <![CDATA[select e from wedb_FieldTrial e order by e.createTs desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="fieldTrialsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="fieldTrialsTable" dataLoader="fieldTrialsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="fieldTrialsTable" width="100%" dataContainer="fieldTrialsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="country"/>
+                <column id="number"/>
+                <column id="customer"/>
+                <column id="well"/>
+                <column id="technologyType"/>
+                <column id="type"/>
+                <column id="npdNumber"/>
+                <column id="trialResult"/>
+                <column id="createTs"/>
+                <column id="createdBy" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <button id="createBtn" action="fieldTrialsTable.create"/>
+                <button id="editBtn" action="fieldTrialsTable.edit"/>
+                <button id="removeBtn" action="fieldTrialsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

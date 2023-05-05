@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        >
+    <data>
+        <collection id="activitiesDc" class="com.borets.wedb.entity.activities.Activity" fetchPlan="activity-browse-view">
+            <loader id="activitiesDl">
+                <query>
+                    <![CDATA[select e from wedb$Activity e order by e.dateAct desc]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country in :countries</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.state in :states</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout>
+        <table dataContainer="activitiesDc" height="100%" width="100%" showSelection="false"
+               reorderingAllowed="false" sortable="false" columnHeaderVisible="false" stylename="color-table">
+            <columns>
+                <column id="dateAct">
+                    <formatter class="com.haulmont.cuba.gui.components.formatters.DateFormatter" format="dd.MM"/>
+                </column>
+                <column id="typeAct"/>
+                <column id="well.wellName" link="true"/>
+            </columns>
+        </table>
+    </layout>
+</fragment>

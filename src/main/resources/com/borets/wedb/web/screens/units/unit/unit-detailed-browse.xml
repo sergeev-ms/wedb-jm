@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://unitDetailedBrowse.caption"
+        focusComponent="unitsTable"
+>
+    <data readOnly="true">
+        <collection id="unitsDc" class="com.borets.wedb.entity.system.SystemUnit">
+            <fetchPlan extends="_local">
+                <property name="system" fetchPlan="_minimal">
+                    <property name="country"/>
+                    <property name="well"/>
+                    <property name="install">
+                        <property name="customer"/>
+                    </property>
+                    <property name="dateInstall"/>
+                    <property name="dateCommissioning"/>
+                    <property name="dateFailure"/>
+                    <property name="datePull"/>
+                    <property name="dateOut"/>
+                    <property name="crl"/>
+                    <property name="failReason"/>
+                    <property name="pullReason"/>
+                </property>
+                <property name="unit">
+                    <property name="partNumber" fetchPlan="_minimal"/>
+                    <property name="serialNumber"/>
+                </property>
+            </fetchPlan>
+            <loader id="unitsDl">
+                <query>
+                    <![CDATA[select e from wedb_SystemUnit e order by e.system.title, e.system.dateInstall]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="unitsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="unitsTable" dataLoader="unitsDl" columnsCount="4">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="unitsTable" width="100%" dataContainer="unitsDc">
+            <actions>
+                <action id="excel" type="excelExport"/>
+            </actions>
+            <columns>
+                <column id="system.country" collapsed="true"/>
+                <column id="system.install.customer" collapsed="true"/>
+                <column id="unit" link="true"/>
+                <column id="unit.partNumber" link="true"/>
+                <column id="unit.partNumber.name" collapsed="true"/>
+                <column id="system.well" link="true"/>
+                <column id="system.dateInstall"/>
+                <column id="system.dateCommissioning"/>
+                <column id="system.dateFailure"/>
+                <column id="system.datePull"/>
+                <column id="system.crl" caption="msg://UnitDetailedBrowse.crl"/>
+                <column id="system.failReason"/>
+                <column id="system.pullReason" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <button action="unitsTable.excel"/>
+                <button id="showPivot" caption="Pivot"/>
+            </buttonsPanel>
+        </groupTable>
+
+        <hbox id="lookupActions" spacing="true">
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

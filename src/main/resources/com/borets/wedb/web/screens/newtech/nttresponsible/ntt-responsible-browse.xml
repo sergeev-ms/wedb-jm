@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://NTTResponsibleBrowse.caption"
+        focusComponent="nTTResponsiblesTable"
+>
+    <data readOnly="true">
+        <collection id="nTTResponsiblesDc" class="com.borets.wedb.entity.newtech.NTTResponsible">
+            <fetchPlan extends="_local">
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="user" fetchPlan="_minimal"/>
+            </fetchPlan>
+            <loader id="nTTResponsiblesDl">
+                <query>
+                    <![CDATA[select e from wedb_NTTResponsible e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="nTTResponsiblesTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="nTTResponsiblesTable" dataLoader="nTTResponsiblesDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="nTTResponsiblesTable" width="100%" dataContainer="nTTResponsiblesDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="country"/>
+                <column id="user"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <button id="createBtn" action="nTTResponsiblesTable.create"/>
+                <button id="editBtn" action="nTTResponsiblesTable.edit"/>
+                <button id="removeBtn" action="nTTResponsiblesTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

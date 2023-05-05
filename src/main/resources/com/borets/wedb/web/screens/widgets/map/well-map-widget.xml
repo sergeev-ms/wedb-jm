@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        >
+    <layout>
+        <mapViewer id="map" width="100%" height="100%" mapType="terrain"/>
+    </layout>
+</fragment>

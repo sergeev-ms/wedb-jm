@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://caption"
+        xmlns:chart="http://jmix.io/schema/ui/charts">
+    <data>
+        <collection id="wellsDc" class="com.borets.wedb.entity.Well" fetchPlan="well-forMap-info">
+            <loader id="wellsDl">
+                <query><![CDATA[select e from wedb$Well e
+where e.wellCoordinateLatitude is not null
+and e.wellCoordinateLongitude is not null]]></query>
+            </loader>
+        </collection>
+        <collection id="serviceFacilitiesDc" class="com.borets.wedb.entity.ServiceFacility" fetchPlan="_local">
+            <loader id="serviceFacilitiesDl">
+                <query><![CDATA[select e from wedb$ServiceFacility e
+where e.showOnMap = true and e.coordinateLatitude is not null
+and e.coordinateLongitude is not null]]></query>
+            </loader>
+        </collection>
+    </data>
+    <layout expand="mapGb">
+        <cuba:cubaFilter id="filter" dataLoader="wellsDl" useMaxResults="false">
+            <custom caption="Oilfield" name="oilfield" paramClass="com.borets.wedb.entity.Oilfield"
+                    paramWhere="{E}.country = :component$filter.country80075">
+                <![CDATA[({E}.oilfield = ?)]]></custom>
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupBox id="mapGb" spacing="true">
+            <chart:mapViewer id="wellsMap" mapType="terrain" height="100%" width="100%"/>
+        </groupBox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        focusComponent="form"
+        extends="com/borets/addon/country/web/screens/country/country-edit.xml">
+    <data>
+        <instance id="countryDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="country-with-group">
+            <loader/>
+        </instance>
+    </data>
+    <dialogMode/>
+    <layout>
+        <form id="form">
+            <column width="250px">
+                <textField id="latitudeField" property="latitude"/>
+                <textField id="longitudeField" property="longitude"/>
+            </column>
+        </form>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

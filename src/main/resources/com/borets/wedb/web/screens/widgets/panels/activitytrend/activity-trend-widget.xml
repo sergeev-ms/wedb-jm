@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility">
+    <layout expand="wrapper" stylename="no-padding">
+        <cssLayout id="wrapper" width="100%" stylename="tile">
+            <label id="caption" stylename="widget-caption"/>
+            <cssLayout stylename="widget-value">
+                <label id="value" description="msg://widgetDescription"/>
+                <label id="icon"/>
+            </cssLayout>
+        </cssLayout>
+    </layout>
+</fragment>

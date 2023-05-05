@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://editorCaption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="wellDc" class="com.borets.wedb.entity.RequestNewWell">
+            <fetchPlan extends="_local">
+                <property name="country" fetchPlan="_minimal">
+                    <property name="code"/>
+                </property>
+                <property name="serviceFacility" fetchPlan="_minimal"/>
+                <property name="customer" fetchPlan="_minimal"/>
+                <property name="author" fetchPlan="_minimal"/>
+                <property name="area" fetchPlan="area-view-with-country"/>
+                <property name="district" fetchPlan="_minimal"/>
+                <property name="basin" fetchPlan="_minimal"/>
+                <property name="oilfield" fetchPlan="_minimal"/>
+                <property name="reservoir" fetchPlan="_minimal"/>
+                <property name="pad" fetchPlan="_minimal"/>
+                <property name="geologyFluid" fetchPlan="_local">
+                    <property name="casingDetails" fetchPlan="_local"/>
+                    <property name="tubingDetails" fetchPlan="_local"/>
+                </property>
+            </fetchPlan>
+            <loader id="wellDl"/>
+            <instance id="geologyFluidDc" property="geologyFluid"/>
+        </instance>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="scrollBox" spacing="true">
+        <scrollBox id="scrollBox" spacing="true">
+            <flowBox spacing="true" width="100%">
+                <groupBox spacing="true" caption="msg://Request" width="400px">
+                    <form id="form" dataContainer="wellDc" width="100%">
+                        <column width="100%">
+                            <comboBox id="requestStatusField" property="requestStatus" editable="false"/>
+                            <entityPicker id="authorField" property="author" editable="false">
+                                <actions>
+                                    <action id="lookup" type="entity_lookup"/>
+                                    <action id="clear" type="entity_clear"/>
+                                </actions>
+                            </entityPicker>
+                        </column>
+                    </form>
+                </groupBox>
+                <groupBox caption="mainMsg://procGB" spacing="true" width="400px">
+                    <fragment id="procActionsFragment" screen="bpm_ProcActionsFragment" width="AUTO"/>
+                </groupBox>
+            </flowBox>
+            <fragment id="commonFragment" screen="wedb_WellCommonFragment"/>
+        </scrollBox>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

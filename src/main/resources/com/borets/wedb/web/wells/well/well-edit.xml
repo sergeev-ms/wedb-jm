@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://editorCaption"
+        focusComponent="form"
+        xmlns:chart="http://jmix.io/schema/ui/charts">
+    <data>
+        <instance id="wellDc" class="com.borets.wedb.entity.Well">
+            <fetchPlan extends="_local">
+                <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
+                <property name="country" fetchPlan="_minimal"/>
+                <property name="serviceFacility" fetchPlan="_minimal"/>
+                <property name="customer" fetchPlan="_minimal"/>
+                <property name="area" fetchPlan="area-view-with-country"/>
+                <property name="district" fetchPlan="_minimal"/>
+                <property name="basin" fetchPlan="_minimal"/>
+                <property name="oilfield" fetchPlan="_minimal"/>
+                <property name="reservoir" fetchPlan="_minimal"/>
+                <property name="pad" fetchPlan="_minimal"/>
+                <property name="geologyFluid" fetchPlan="_local">
+                    <property name="casingDetails" fetchPlan="_local"/>
+                    <property name="tubingDetails" fetchPlan="_local"/>
+                </property>
+            </fetchPlan>
+            <instance id="geologyFluidDc" property="geologyFluid"/>
+            <collection id="activityLogsDc" property="activityLog"/>
+            <loader id="wellDl"/>
+        </instance>
+    </data>
+    <layout expand="tabSheet" spacing="true">
+        <tabSheet id="tabSheet">
+            <tab id="generalTab" caption="msg://GeneralTab" expand="scrollBox" margin="true,false,false,false"
+                 spacing="true" icon="INFO_CIRCLE">
+                <hbox spacing="true">
+                    <popupButton id="newActivityBtn" caption="mainMsg://Activity.addActivityBtn" icon="ADD_ACTION"
+                                 closePopupOnOutsideClick="true">
+                        <actions>
+                            <action id="newInstallActivity" caption="Install"/>
+                            <action id="newCommissioningActivity" caption="mainMsg://newCommissioningActivity"/>
+                            <action id="newStopActivity" caption="mainMsg://newStopActivity" enable="false"
+                                    visible="false"/>
+                            <action id="newRestartActivity" caption="mainMsg://newRestartActivity" enable="false"
+                                    visible="false"/>
+                            <action id="newFailureActivity" caption="mainMsg://newFailureActivity"/>
+                            <action id="newPullActivity" caption="mainMsg://newPullActivity"/>
+                            <action id="newTestingActivity" caption="mainMsg://newTestingActivity"/>
+                            <action id="newDifaActivity" caption="mainMsg://newDifaActivity"/>
+                            <action id="newOutActivity" caption="mainMsg://newOutActivity"/>
+                        </actions>
+                    </popupButton>
+                    <button id="editRequestBtn" caption="msg://editRequestBtn" icon="EDIT_ACTION"/>
+                </hbox>
+                <flowBox spacing="true">
+                    <groupBox id="statusGb" spacing="true" width="400px">
+                        <form id="form" dataContainer="wellDc" width="100%">
+                            <column width="100%">
+                                <comboBox id="statusField" property="status" editable="false"/>
+                            </column>
+                        </form>
+                    </groupBox>
+                    <groupBox id="detailsGb" spacing="true" width="400px">
+                        <form id="detailsForm" dataContainer="wellDc" width="100%">
+                            <column width="100%">
+                                <dateField id="installDateField" property="installDate" editable="false"/>
+                                <dateField id="removalDateField" property="removalDate" editable="false"
+                                           visible="false"/>
+                                <comboBox id="removalReasonField" property="removalReason" editable="false"
+                                          visible="false"/>
+                            </column>
+                        </form>
+                    </groupBox>
+                </flowBox>
+                <scrollBox id="scrollBox" spacing="true">
+                    <fragment id="commonFragment" screen="wedb_WellCommonFragment"/>
+                </scrollBox>
+            </tab>
+            <tab id="alTab" caption="msg://alTab" margin="true,false,false,false" spacing="true" expand="alScroll"
+                 icon="HISTORY">
+                <scrollBox id="alScroll" spacing="true">
+                    <fragment id="alFragment" screen="wedb_ActivityLogFragment"/>
+                </scrollBox>
+            </tab>
+            <tab id="mapTab" caption="msg://mapTab" margin="true,false,false,false" spacing="true" expand="map"
+                 icon="MAP_MARKER">
+                <chart:mapViewer id="map" width="100%" mapType="terrain"/>
+            </tab>
+        </tabSheet>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/ui/menu">
+
+    <menu id="application" caption="msg://com.borets.wedb/menu.application" insertBefore="administration">
+        <item screen="sec$User.browse" caption="msg://com.borets.wedb.screen.user/UserBrowse.caption"/>
+        <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption"/>
+    </menu>
+    <item screen="wedb_PivotActivitiesCount" insertBefore="report$Report.browse"/>
+    <menu id="application-wedb" insertBefore="administration">
+        <item screen="wedb$Activity.browse"/>
+        <item screen="wedb_ActivitySetBrowse"/>
+        <item screen="wedb_InstallPlanScreen"/>
+        <item screen="wedb$Well.browse"/>
+        <item screen="wedb_WellMapScreen"/>
+        <item screen="wedb$WellRequest.browse"/>
+        <item screen="wedb$Unit.browse"/>
+        <item screen="wedb$UnitDetailed.browse" caption="msg://com.borets.wedb.web/menu_config.wedb$UnitDetailed.browse"/>
+        <item screen="wedb_Tracking.browse"/>
+        <item screen="wedb_System.browse"/>
+        <menu id="newTechnology" caption="msg://com.borets.wedb.web/menu_config.newTechnology">
+            <item screen="wedb_Tracker.browse" caption="mainMsg://menu_config.wedb_Tracker.browse"/>
+            <item screen="wedb_FieldTrial.browse" caption="mainMsg://menu_config.wedb_FieldTrial.browse"/>
+        </menu>
+        <item screen="wedb_ProliftProject.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_ProliftProject.browse"/>
+    </menu>
+    <menu id="app-settings" insertBefore="administration">
+        <menu id="locations">
+            <item screen="wedb$Country.browse"/>
+            <item screen="wedb$Area.browse"/>
+            <item screen="wedb$District.browse"/>
+            <item screen="wedb$Basin.browse"/>
+            <item screen="wedb$Reservoir.browse"/>
+            <item screen="wedb$Oilfield.browse"/>
+            <item screen="wedb$Pad.browse"/>
+        </menu>
+        <item screen="wedb$Customer.browse"/>
+        <item screen="wedb$Contract.browse"/>
+        <item screen="wedb$Manufacturer.browse"/>
+        <item screen="wedb$ServiceFacility.browse"/>
+        <item screen="wedb$Employee.browse"/>
+        <menu id="difa">
+            <item screen="wedb$DifaFailureGroup.browse"/>
+            <item screen="wedb$DifaFfUnit.browse"/>
+            <item screen="wedb$DifaImmediateCause.browse"/>
+            <item screen="wedb$DifaRootCause.browse"/>
+        </menu>
+        <menu id="completions">
+            <item screen="wedb$CompletionToolType.browse"/>
+            <item screen="wedb$CompletionTool.browse"/>
+        </menu>
+        <item screen="wedb_ProcessRole.browse"/>
+        <item screen="wedb_PumpSize.browse"/>
+        <item screen="wedb_PumpFlowrate.browse"/>
+        <item screen="wedb_MotorSize.browse"/>
+        <item screen="wedb_TechType.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_TechType.browse"/>
+        <item screen="wedb_NTTResponsible.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_NTTResponsible.browse"/>
+        <item screen="wedb_SuccessCriterionType.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_SuccessCriterionType.browse"/>
+    </menu>
+    <menu id="exp" insertBefore="administration"/>
+    <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual" caption="msg://com.borets.wedb.web/menu_config.nt-userManual"
+          insertBefore="aboutWindow"/>
+    <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual" caption="msg://com.borets.wedb.web/menu_config.kpi-manual"
+          insertAfter="nt-user-manual"/>
+    <item screen="wedb_DashboardScreen" id="equipmentDashboardScreen"
+          caption="msg://com.borets.wedb.web/menu-config.wedb_EquipmentDashboardScreen"
+          insertBefore="dashboard$PersistentDashboard.browse" openType="NEW_TAB">
+        <param name="code" value="equipment-dashboard"/>
+        <param name="windowCaption" value="equipmentDashboardWindowCaption"/>
+    </item>
+    <item screen="wedb_DashboardScreen" id="qualityDashboardScreen"
+          caption="msg://com.borets.wedb.web/menu-config.wedb_QualityDashboardScreen" insertAfter="equipmentDashboardScreen"
+          openType="NEW_TAB">
+        <param name="code" value="quality-dashboard"/>
+        <param name="windowCaption" value="qualityDashboardWindowCaption"/>
+    </item>
+
+</menu-config>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
+        caption="msg://editorCaption"
+>
+    <data>
+        <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityTesting"
+                  fetchPlan="activity-edit-view"/>
+    </data>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab">
+                <hbox>
+                    <vbox id="leftContainer">
+                        <groupBox id="unitsGB" caption="msg://unitsGB" expand="unitsTable">
+                            <table id="unitsTable" dataContainer="systemUnitsDc" columnControlVisible="false"
+                                   editable="true" multiselect="true" width="100%">
+                                <actions>
+                                    <action id="exclude" type="exclude"/>
+                                    <action id="add" type="add"/>
+                                </actions>
+                                <columns>
+                                    <column id="unit.unitType"/>
+                                    <column id="unit.serialNumber"/>
+                                    <column id="unit.partNumber.wtPartNumber"/>
+                                    <column id="unit.partDescription"/>
+                                    <column id="owner"/>
+                                    <column id="condition"/>
+                                </columns>
+                                <simplePagination/>
+                                <buttonsPanel>
+                                    <button id="addBtn" action="unitsTable.add"/>
+                                    <button id="excludeBtn" action="unitsTable.exclude"/>
+                                </buttonsPanel>
+                            </table>
+                        </groupBox>
+                    </vbox>
+                </hbox>
+            </tab>
+        </tabSheet>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

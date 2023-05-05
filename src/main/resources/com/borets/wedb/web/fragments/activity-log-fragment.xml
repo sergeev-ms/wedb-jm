@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility">
+    <data>
+        <collection id="activityLogsDc" class="com.borets.wedb.entity.ActivityLog" fetchPlan="activityLog-with-lookups"
+                    provided="true">
+            <loader>
+                <query><![CDATA[select e from wedb$ActivityLog e]]></query>
+            </loader>
+        </collection>
+    </data>
+    <layout expand="dummy">
+        <groupBox id="alGb" caption="msg://activityLog" spacing="true">
+            <groupTable id="logTable" dataContainer="activityLogsDc" fixedGrouping="true" width="100%"
+                        responsive="true">
+                <columns>
+                    <group>
+                        <column id="activity"/>
+                    </group>
+                    <column id="well" link="true"/>
+                    <column id="unit.unitType"/>
+                    <column id="unit" link="true"/>
+                    <column id="unit.partDescription"/>
+                    <column id="unitCondition"/>
+                </columns>
+            </groupTable>
+        </groupBox>
+        <hbox id="dummy"/>
+    </layout>
+</fragment>

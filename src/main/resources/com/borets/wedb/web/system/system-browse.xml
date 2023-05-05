@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption" focusComponent="systemsTable"
+>
+    <data readOnly="true">
+        <collection id="systemsDc" class="com.borets.wedb.entity.system.System" fetchPlan="system-browse-view">
+            <loader id="systemsDl">
+                <query>
+                    <![CDATA[select e from wedb_System e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="systemsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="systemsTable" dataLoader="systemsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="systemsTable" width="100%" dataContainer="systemsDc">
+            <actions>
+                <action id="view" type="view"/>
+                <action id="excel" type="excelExport"/>
+                <action id="entityInspector" type="openInEntityInspector"/>
+            </actions>
+            <columns>
+                <column id="title" collapsed="true"/>
+                <column id="country"/>
+                <column id="well"/>
+                <column id="status" collapsed="true"/>
+                <column id="dateInstall"/>
+                <column id="dateCommissioning"/>
+                <column id="dateFailure"/>
+                <column id="datePull"/>
+                <column id="dateOut"/>
+                <column id="id" collapsed="true"/>
+                <column id="type" collapsed="true"/>
+                <column id="pumpSeries" collapsed="true"/>
+                <column id="pumpFlowrate" collapsed="true"/>
+                <column id="motorSeries" collapsed="true"/>
+                <column id="motorType" collapsed="true"/>
+                <column id="totalMotorPower" collapsed="true"/>
+                <column id="failReason" collapsed="true"/>
+                <column id="pullReason" collapsed="true"/>
+                <column id="crl"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <button id="viewBtn" action="systemsTable.view"/>
+                <button id="excelBtn" action="systemsTable.excel"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

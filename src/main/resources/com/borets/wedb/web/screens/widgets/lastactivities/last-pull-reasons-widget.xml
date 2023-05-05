@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://schemas.haulmont.com/cuba/window.xsd" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        class="com.borets.wedb.web.screens.widgets.lastactivities.LastPullReasonsWidget"
+        >
+    <dsContext>
+        <collectionDatasource id="pullDs" class="com.borets.wedb.entity.activities.ActivityPull" fetchPlan="activityPull-dash"
+                              maxResults="10" refreshMode="ALWAYS">
+            <query>
+                <![CDATA[select e
+                from wedb$ActivityPull e
+                order by e.dateAct desc, e.createTs desc]]>
+                <cuba:cubaFilter>
+                    <and>
+                        <c>e.country in :custom$countries</c>
+                        <c>e.state = :custom$state</c>
+                    </and>
+                </cuba:cubaFilter>
+            </query>
+        </collectionDatasource>
+    </dsContext>
+    <dialogMode height="600"
+                width="800"/>
+    <layout>
+        <table height="100%" width="100%" showSelection="false" reorderingAllowed="false" sortable="false"
+               columnHeaderVisible="false" stylename="color-table">
+            <columns>
+                <column id="dateAct"/>
+                <column id="well.wellName" link="true"/>
+                <column id="pullReason"/>
+            </columns>
+            <rows datasource="pullDs"/>
+        </table>
+    </layout>
+</window>

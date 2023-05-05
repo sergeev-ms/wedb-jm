@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="areasTable"
+>
+    <data readOnly="true">
+        <collection id="areaDc"
+                    class="com.borets.wedb.entity.Area"
+                    fetchPlan="area-view-with-country">
+            <loader id="areaDl">
+                <query>
+                    <![CDATA[select e from wedb$Area e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="areasTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="areasTable"
+                         dataLoader="areaDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="areasTable"
+                    width="100%"
+                    dataContainer="areaDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="name"/>
+                <column id="country"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <button id="createBtn" action="areasTable.create"/>
+                <button id="editBtn" action="areasTable.edit"/>
+                <button id="removeBtn" action="areasTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

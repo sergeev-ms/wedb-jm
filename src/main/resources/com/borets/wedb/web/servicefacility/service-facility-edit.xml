@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://editorCaption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="serviceFacilityDc"
+                  class="com.borets.wedb.entity.ServiceFacility"
+                  fetchPlan="serviceFacility-with-country">
+            <loader/>
+        </instance>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="editActions" spacing="true">
+        <form id="form" dataContainer="serviceFacilityDc">
+            <column width="250px">
+                <textField id="nameField" property="name" required="true"/>
+                <entityPicker id="countryField" property="country" required="true">
+                    <actions>
+                        <action id="lookup" type="entity_lookup"/>
+                        <action id="clear" type="entity_clear"/>
+                    </actions>
+                </entityPicker>
+                <textField id="coordinateLatitudeField" property="coordinateLatitude"/>
+                <textField id="coordinateLongitudeField" property="coordinateLongitude"/>
+                <checkBox id="showOnMapField" property="showOnMap"/>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://editorCaption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="installPlanDc" class="com.borets.wedb.entity.InstallPlan">
+            <fetchPlan extends="_local">
+                <property name="well" fetchPlan="_minimal">
+                    <property name="area" fetchPlan="_minimal"/>
+                    <property name="oilfield" fetchPlan="_minimal"/>
+                </property>
+                <property name="oilfield" fetchPlan="_minimal"/>
+                <property name="customer" fetchPlan="_minimal"/>
+                <property name="install" fetchPlan="_minimal"/>
+            </fetchPlan>
+            <loader/>
+        </instance>
+        <collection id="wellsDc" class="com.borets.wedb.entity.Well" fetchPlan="well-with-lookups">
+            <loader>
+                <query><![CDATA[select e from wedb$Well e]]></query>
+            </loader>
+        </collection>
+        <collection id="customersDc" class="com.borets.wedb.entity.Customer" fetchPlan="_minimal">
+            <loader>
+                <query><![CDATA[select e from wedb$Customer e]]></query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="800" width="1100"/>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <dynattr:dynamicAttributes/>
+    </facets>
+    <layout expand="editActions" spacing="true">
+        <form id="form" dataContainer="installPlanDc">
+            <column width="350px">
+                <textField property="name" visible="false"/>
+                <entityComboBox id="wellField" property="well" required="false" optionsContainer="wellsDc">
+                    <actions>
+                        <action id="lookup" type="entity_lookup"/>
+                        <action id="clear" type="entity_clear"/>
+                    </actions>
+                </entityComboBox>
+                <comboBox id="customerField" property="customer" optionsContainer="customersDc"/>
+                <entityPicker property="oilfield" id="oilfieldField" caption="msg://oilfieldName"/>
+                <textField property="wellName" id="wellNameField" caption="msg://wellName" editable="true"/>
+                <dateField id="startDateField" property="startDate" required="true"/>
+                <dateField id="endDateField" property="endDate" required="true"/>
+                <checkBox property="isAllDay" visible="false"/>
+                <hbox spacing="true" caption="msg://installType" expand="installTypeField">
+                    <comboBox id="installTypeField" dataContainer="installPlanDc" property="installType"
+                              required="true"/>
+                    <radioButtonGroup id="driveTypeField" dataContainer="installPlanDc" property="driveType"
+                                      orientation="horizontal" required="true"/>
+                </hbox>
+                <comboBox id="statusField" property="status" required="true"/>
+                <textField property="styleName" visible="false"/>
+                <textField property="hoist"/>
+                <entityPicker id="installField" property="install" required="true">
+                    <actions>
+                        <action id="lookupAction" type="entity_lookup"/>
+                        <action id="openAction" type="entity_open"/>
+                    </actions>
+                </entityPicker>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

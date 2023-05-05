@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://editorCaption"
+        focusComponent="form"
+>
+    <data>
+        <instance id="systemDc"
+                  class="com.borets.wedb.entity.system.System"
+                  fetchPlan="system-edit">
+            <loader/>
+            <collection id="unitsDc" property="systemUnits"/>
+            <collection id="activityLogsDc" property="activityLog"/>
+        </instance>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="editActions" spacing="true">
+        <tabSheet id="tabSheet">
+            <tab id="mainTab" caption="msg://mainTab" spacing="true">
+                <groupBox width="100%">
+                    <form id="form" dataContainer="systemDc" width="100%">
+                        <column flex="1">
+                            <textField property="title"/>
+                            <entityPicker id="countryField" property="country"/>
+                            <entityPicker property="well" editable="false">
+                                <actions>
+                                    <action id="openAction" type="entity_open"/>
+                                </actions>
+                            </entityPicker>
+                            <textField property="status" editable="false"/>
+                            <checkBox property="testWell"/>
+                        </column>
+                        <column flex="1">
+                            <dateField property="dateInstall" editable="false"/>
+                            <dateField property="dateCommissioning" editable="false"/>
+                            <dateField property="dateFailure" editable="false"/>
+                            <dateField property="datePull" editable="false"/>
+                            <dateField property="dateOut" editable="false"/>
+                            <textField property="crl" editable="false"/>
+                        </column>
+                        <column flex="1">
+                            <entityPicker property="install" editable="false">
+                                <actions>
+                                    <action id="openAction" type="entity_open"/>
+                                </actions>
+                            </entityPicker>
+                            <entityPicker property="commissioning" editable="false">
+                                <actions>
+                                    <action id="openAction" type="entity_open"/>
+                                </actions>
+                            </entityPicker>
+                            <entityPicker property="failure" editable="false">
+                                <actions>
+                                    <action id="openAction" type="entity_open"/>
+                                </actions>
+                            </entityPicker>
+                            <entityPicker property="pull" editable="false">
+                                <actions>
+                                    <action id="openAction" type="entity_open"/>
+                                </actions>
+                            </entityPicker>
+                        </column>
+                        <column flex="1">
+                            <field property="failReason" editable="false"/>
+                            <field property="pullReason" editable="false"/>
+                        </column>
+                    </form>
+                </groupBox>
+                <groupBox id="unitsBox" caption="msg://com.borets.wedb.entity.system/System.systemUnits"
+                          expand="unitsTable">
+                    <table id="unitsTable" dataContainer="unitsDc" width="100%">
+                        <actions>
+                            <action id="add" type="add" visible="false"/>
+                            <action id="exclude" type="exclude" visible="false"/>
+                            <action id="edit" type="edit"/>
+                        </actions>
+                        <columns>
+                            <column id="unit.unitType"/>
+                            <column id="unit.serialNumber"/>
+                            <column id="unit.partNumber.wtPartNumber"/>
+                            <column id="unit.partNumber.name"/>
+                            <column id="owner"/>
+                            <column id="condition"/>
+                        </columns>
+                        <buttonsPanel>
+                            <button action="unitsTable.add"/>
+                            <button action="unitsTable.exclude"/>
+                            <button action="unitsTable.edit"/>
+                        </buttonsPanel>
+                        <simplePagination/>
+                    </table>
+                </groupBox>
+                <hbox width="100%" spacing="true">
+                    <groupBox id="summaryGb" caption="msg://fgUnitsSummary" spacing="true" box.expandRatio="3.0">
+                        <cssLayout responsive="true" stylename="responsive-container-two-column" width="100%">
+                            <cssLayout stylename="group-panel margin">
+                                <form dataContainer="systemDc" width="100%">
+                                    <column childrenCaptionWidth="115px" width="100%">
+                                        <textField property="type" editable="false"/>
+                                    </column>
+                                    <column childrenCaptionWidth="115px" width="100%">
+                                        <textField editable="false" property="pumpSeries"/>
+                                        <textField editable="false" property="pumpFlowrate"/>
+                                        <textField editable="false" property="stageQnty"/>
+                                        <textField editable="false" property="pumpSeriesTaper" visible="false"/>
+                                        <textField editable="false" property="pumpFlowrateTapper" visible="false"/>
+                                    </column>
+                                </form>
+                            </cssLayout>
+
+                            <cssLayout stylename="group-panel margin">
+                                <form dataContainer="systemDc" width="100%">
+                                    <column childrenCaptionWidth="115px" width="100%">
+                                        <textField editable="false" property="motorSeries"/>
+                                        <textField editable="false" property="motorType"/>
+                                        <textField editable="false" property="totalMotorPower"/>
+                                    </column>
+                                    <column childrenCaptionWidth="115px" width="100%">
+                                        <textField editable="false" property="totalSeparatorCount"/>
+                                        <textField editable="false" property="totalSealCount"/>
+                                        <textField editable="false" property="cableNumSplices"/>
+                                    </column>
+                                </form>
+                            </cssLayout>
+                        </cssLayout>
+                    </groupBox>
+                    <vbox box.expandRatio="1.0"/>
+                </hbox>
+            </tab>
+            <tab id="logTab" caption="msg://logTab" spacing="true">
+                <fragment id="alFragment" screen="wedb_ActivityLogFragment"/>
+            </tab>
+        </tabSheet>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

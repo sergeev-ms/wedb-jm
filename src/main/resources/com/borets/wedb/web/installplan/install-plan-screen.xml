@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://caption"
+>
+    <data>
+        <collection id="installPlanDc" class="com.borets.wedb.entity.InstallPlan">
+            <fetchPlan extends="_local">
+                <property name="well" fetchPlan="_minimal"/>
+            </fetchPlan>
+            <loader id="installPlanDl">
+                <query><![CDATA[select e from wedb_InstallPlan e order by e.startDate desc]]></query>
+            </loader>
+        </collection>
+    </data>
+    <layout spacing="true" expand="calContainer">
+        <cuba:cubaFilter id="filter" dataLoader="installPlanDl" columnsCount="4" useMaxResults="false"
+                         windowCaptionUpdateEnabled="false">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <vbox id="calContainer" expand="calendar1">
+            <gridLayout width="100%">
+                <columns count="3"/>
+                <rows>
+                    <row>
+                        <cssLayout/>
+                        <hbox id="calendarControlsContainer1" align="MIDDLE_CENTER"/>
+                        <button id="showBrowserScreenBtn" icon="LIST" align="MIDDLE_RIGHT"
+                                caption="msg://showBrowserScreenBtn.caption"/>
+                    </row>
+                </rows>
+            </gridLayout>
+            <calendar id="calendar1" dataContainer="installPlanDc" navigationButtonsVisible="true"
+                      startDateProperty="startDate" endDateProperty="endDate" captionProperty="name"
+                      isAllDayProperty="isAllDay" responsive="true" width="100%" stylenameProperty="styleName"
+                      contextHelpText="msg://contextHelpText" contextHelpTextHtmlEnabled="true"
+                      stylename="table-bordered"/>
+        </vbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

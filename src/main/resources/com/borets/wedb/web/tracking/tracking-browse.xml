@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="trackingsTable"
+>
+    <data readOnly="true">
+        <collection id="trackingsDc"
+                    class="com.borets.wedb.entity.Tracking"
+                    fetchPlan="with-lookups">
+            <loader id="trackingsDl">
+                <query>
+                    <![CDATA[select e from wedb_Tracking e order by e.createTs desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="trackingsTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="trackingsTable"
+                         dataLoader="trackingsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="trackingsTable"
+                    width="100%"
+                    dataContainer="trackingsDc">
+            <actions>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="name"/>
+                <column id="dateStart"/>
+                <column id="dateEnd"/>
+                <column id="role"/>
+                <column id="comment" maxTextLength="40"/>
+                <column id="createTs"/>
+                <column id="createdBy"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <popupButton id="createTrace" caption="msg://createTrace" stylename="friendly">
+                    <actions>
+                        <action id="unitBtn" caption="msg://createTraceUnit"/>
+                        <action id="partBtn" caption="msg://createTracePart"/>
+                    </actions>
+                </popupButton>
+                <button id="editBtn" action="trackingsTable.edit"/>
+                <button id="removeBtn" action="trackingsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://caption"
+        xmlns:chart="http://jmix.io/schema/ui/charts">
+    <data readOnly="true">
+        <collection id="systemsDc" class="com.borets.wedb.entity.system.System" fetchPlan="_local">
+            <loader id="systemsDl">
+                <query>select e from wedb_System e</query>
+            </loader>
+        </collection>
+        <keyValueCollection id="mtbfDc">
+            <properties>
+                <property name="date" datatype="date"/>
+                <property name="value" datatype="decimal"/>
+            </properties>
+        </keyValueCollection>
+    </data>
+    <layout spacing="true" expand="container" height="100%">
+        <cuba:cubaFilter id="filter" applyImmediately="true" columnsCount="4" dataLoader="systemsDl"
+                         useMaxResults="false" windowCaptionUpdateEnabled="false">
+            <properties include=".*"/>
+            <custom name="pumpFr" caption="pumpFr" paramClass="java.util.List" inExpr="true"/>
+        </cuba:cubaFilter>
+        <hbox id="container" width="100%">
+            <chart:serialChart id="runlifeChart" width="100%"/>
+            <chart:serialChart id="mtbfChart" width="100%"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

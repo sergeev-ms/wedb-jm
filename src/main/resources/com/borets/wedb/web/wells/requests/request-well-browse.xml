@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="requestWellsTable"
+>
+    <data readOnly="true">
+        <collection id="requestWellsDc"
+                    class="com.borets.wedb.entity.RequestWell"
+                    fetchPlan="wellRequest-lookups">
+            <loader id="requestWellsDl">
+                <query>
+                    <![CDATA[select e from wedb$WellRequest e order by e.createTs desc]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600"
+                width="800"/>
+    <layout expand="requestWellsTable"
+            spacing="true">
+        <cuba:cubaFilter id="filter"
+                         applyTo="requestWellsTable"
+                         dataLoader="requestWellsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="requestWellsTable"
+                    width="100%"
+                    dataContainer="requestWellsDc">
+            <actions>
+                <action id="create" type="create"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+            </actions>
+            <columns>
+                <column id="country"/>
+                <column id="requestClass" generator="requestClassColumn" caption="msg://requestClassColumnCaption"/>
+                <column id="wellID"/>
+                <column id="wellName"/>
+                <column id="requestStatus"/>
+                <column id="area"/>
+                <column id="district"/>
+                <column id="oilfield"/>
+                <column id="customer"/>
+                <column id="author"/>
+                <column id="createTs"
+                        caption="msg://createTs"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel"
+                          alwaysVisible="true">
+                <popupButton id="newRequestPopBtn"
+                             caption="msg://newRequestPopBtn"
+                             stylename="friendly">
+                    <actions>
+                        <action id="newRequestBtn" caption="msg://newRequestBtn"/>
+                        <action id="editRequestBtn" caption="msg://editRequestBtn"/>
+                    </actions>
+                </popupButton>
+                <button id="editBtn" action="requestWellsTable.edit"/>
+                <button id="removeBtn" action="requestWellsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

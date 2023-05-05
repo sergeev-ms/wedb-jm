@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition" caption="msg://browseCaption"
+>
+    <data readOnly="true">
+        <keyValueCollection id="activitySetDc">
+            <loader id="activitySetDl">
+                <query><![CDATA[select system, system.id, system.country, system.install.customer, system.install.contract,
+                                    system.install.contractType, system.well,
+                                    system.install, system.commissioning, system.failure, system.pull,
+                                    system.install.targetRunLife, system.install.installType
+                                from wedb_System system
+                                order by system.install.customer.name, system.well.wellName, system.install.dateAct]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>system.country = :country</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>system.well.oilfield = :oilfield</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>system.well = :well</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[system.dateInstall >= :instDateFrom]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[system.dateInstall <= :instDateTo]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[system.dateCommissioning >= :commDateFrom]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[system.dateCommissioning <= :commDateTo]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[system.dateFailure >= :failDateFrom]]></c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where><![CDATA[system.dateFailure <= :failDateTo]]></c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+            <properties>
+                <property name="system" class="com.borets.wedb.entity.system.System"/>
+                <property datatype="uuid" name="id"/>
+                <property name="country" class="com.borets.wedb.entity.CountryExt"/>
+                <property name="customer" class="com.borets.wedb.entity.Customer"/>
+                <property name="contract" class="com.borets.wedb.entity.Contract"/>
+                <property name="contractType" class="com.borets.wedb.entity.enums.ContractType"/>
+                <property name="well" class="com.borets.wedb.entity.Well"/>
+                <property name="activityInstall" class="com.borets.wedb.entity.activities.ActivityInstall"/>
+                <property name="activityCommissioning" class="com.borets.wedb.entity.activities.ActivityCommissioning"/>
+                <property name="activityFailure" class="com.borets.wedb.entity.activities.ActivityFailure"/>
+                <property name="activityPull" class="com.borets.wedb.entity.activities.ActivityPull"/>
+                <property name="targetRunLife" datatype="int"/>
+                <property name="installType" class="com.borets.wedb.entity.enums.InstallType"/>
+                <property name="currentRunlife" datatype="int"/>
+                <property name="ratio" datatype="decimal"/>
+            </properties>
+        </keyValueCollection>
+        <collection id="countryDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_minimal">
+            <loader id="countryDl">
+                <query><![CDATA[select e from wedb$Country e order by e.name]]></query>
+            </loader>
+        </collection>
+        <collection id="oilfieldDc" class="com.borets.wedb.entity.Oilfield" fetchPlan="_minimal">
+            <loader id="oilfieldDl">
+                <query><![CDATA[select e from wedb$Oilfield e order by e.name]]></query>
+            </loader>
+        </collection>
+        <collection id="wellDc" class="com.borets.wedb.entity.Well" fetchPlan="_minimal">
+            <loader id="wellDl">
+                <query><![CDATA[select e from wedb$Well e order by e.wellName]]></query>
+            </loader>
+        </collection>
+    </data>
+    <layout expand="activitySetsTable" spacing="true">
+        <groupBox id="groupBoxLayout" caption="mainMsg://filter.groupBoxCaption" orientation="vertical"
+                  stylename="c-generic-filter" collapsable="true" spacing="true">
+            <cssLayout id="conditionsLayout" width="100%" stylename="filter-conditions conditions-grid">
+                <gridLayout spacing="true" width="100%">
+                    <columns count="3"/>
+                    <rows>
+                        <row>
+                            <hbox spacing="true" expand="countryField" width="100%">
+                                <label value="msg://country" align="MIDDLE_LEFT" width="82px"/>
+                                <entityComboBox id="countryField" optionsContainer="countryDc">
+                                    <actions>
+                                        <action id="clear" type="entity_clear"/>
+                                    </actions>
+                                </entityComboBox>
+                            </hbox>
+                            <hbox spacing="true" expand="oilfieldField" width="100%">
+                                <label value="msg://oilfield" align="MIDDLE_CENTER" width="82px"/>
+                                <entityComboBox id="oilfieldField" optionsContainer="oilfieldDc">
+                                    <actions>
+                                        <action id="clear" type="entity_clear"/>
+                                    </actions>
+                                </entityComboBox>
+                            </hbox>
+                            <hbox spacing="true" expand="wellField" width="100%">
+                                <label value="msg://well" align="MIDDLE_CENTER" width="75px"/>
+                                <entityComboBox id="wellField" optionsContainer="wellDc">
+                                    <actions>
+                                        <action id="clear" type="entity_clear"/>
+                                    </actions>
+                                </entityComboBox>
+                            </hbox>
+                        </row>
+                        <row>
+                            <hbox spacing="true">
+                                <hbox spacing="true">
+                                    <label value="msg://instDateFrom" align="MIDDLE_CENTER" width="82px"/>
+                                    <dateField id="instDateFrom" resolution="DAY"/>
+                                </hbox>
+                                <hbox spacing="true">
+                                    <dateField id="instDateTo" resolution="DAY"/>
+                                </hbox>
+                            </hbox>
+                            <hbox spacing="true">
+                                <hbox spacing="true">
+                                    <label value="msg://commDateFrom" align="MIDDLE_CENTER" width="82px"/>
+                                    <dateField id="commDateFrom" resolution="DAY"/>
+                                </hbox>
+                                <hbox spacing="true">
+                                    <dateField id="commDateTo" resolution="DAY"/>
+                                </hbox>
+                            </hbox>
+                            <hbox spacing="true">
+                                <hbox spacing="true">
+                                    <label value="msg://failDateFrom" align="MIDDLE_CENTER" width="75px"/>
+                                    <dateField id="failDateFrom" resolution="DAY"/>
+                                </hbox>
+                                <hbox spacing="true">
+                                    <dateField id="failDateTo" resolution="DAY"/>
+                                </hbox>
+                            </hbox>
+                        </row>
+                    </rows>
+                </gridLayout>
+            </cssLayout>
+            <hbox id="controlsLayout" width="100%" spacing="true" stylename="filter-control-with-top-border">
+                <cssLayout id="filtersPopupBox" stylename="v-component-group filter-search-button-layout">
+                    <button id="searchBtn" stylename="filter-search-button" caption="mainMsg://filter.search"
+                            icon="icons/search.png"
+                            description="mainMsg://filter.searchBtn.description" shortcut="${FILTER_APPLY_SHORTCUT}"/>
+                    <popupButton id="filtersPopupButton" stylename="icon-only"/>
+                </cssLayout>
+            </hbox>
+        </groupBox>
+        <groupTable id="activitySetsTable" sortable="false" width="100%" dataContainer="activitySetDc"
+                    contextHelpText="msg://activityInstallsTable.legend" contextHelpTextHtmlEnabled="true">
+            <actions>
+                <action id="create"/>
+                <action id="edit"/>
+                <action id="remove"/>
+                <action id="expand" description="msg://expandAll"/>
+                <action id="collapse" description="msg://collapseAll"/>
+                <action id="newInstall" caption="msg://newInstall" description="msg://newInstall" icon="ADD_ACTION"/>
+            </actions>
+            <columns>
+                <group>
+                    <column id="well" caption="msg://well"/>
+                </group>
+                <column id="install" caption="msg://install" generator="generateInstallCell"/>
+                <column id="customer" caption="msg://customer" collapsed="true"/>
+                <column id="commissioning" caption="msg://commissioning" generator="generateCommissioningCell"/>
+                <column id="failure" caption="msg://failure" generator="generateFailureCell"/>
+                <column id="pull" caption="msg://pull" generator="generatePullCell"/>
+                <column id="targetRunLife" caption="msg://targetRunLife">
+                    <formatter class="com.haulmont.cuba.gui.components.formatters.NumberFormatter" format="########"/>
+                </column>
+                <column id="currentRunlife" caption="msg://currentRunlife">
+                    <formatter class="com.haulmont.cuba.gui.components.formatters.NumberFormatter" format="########"/>
+                </column>
+                <column id="ratio" caption="msg://percent"/>
+                <column id="installType" caption="msg://installType" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel>
+                <button id="newInstallBtn" action="activitySetsTable.newInstall" stylename="small friendly icon-only"/>
+                <button id="expandAllBtn" action="activitySetsTable.expand" icon="EXPAND" stylename="icon-only small"/>
+                <button id="collapseAllBtn" action="activitySetsTable.collapse" icon="COMPRESS"
+                        stylename="icon-only small"/>
+                <button id="refreshBtn" description="msg://refreshBtn" icon="REFRESH" stylename="icon-only small"/>
+            </buttonsPanel>
+        </groupTable>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>

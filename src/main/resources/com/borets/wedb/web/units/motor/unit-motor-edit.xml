@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        extends="com/borets/wedb/web/units/unit/unit-edit.xml"
+>
+    <data>
+        <instance id="unitDc" class="com.borets.wedb.entity.units.UnitMotor"
+                  fetchPlan="unit-edit-view">
+        </instance>
+        <collection id="sizesDc" class="com.borets.wedb.entity.system.MotorSize" fetchPlan="_minimal">
+            <loader id="sizesDl">
+                <query>select e from wedb_MotorSize e</query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode/>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab">
+                <scrollBox id="scrollBox">
+                    <flowBox>
+                        <groupBox id="commonGb">
+                            <scrollBox>
+                                <form id="form">
+                                    <column>
+                                        <optionsGroup id="frequencyOG"
+                                                      optionsEnum="com.borets.wedb.entity.enums.UnitMotorFrequency"
+                                                      orientation="horizontal" property="frequency" required="true"/>
+                                    </column>
+                                </form>
+                            </scrollBox>
+                        </groupBox>
+                        <groupBox id="paramsGb">
+                            <form>
+                                <column width="100%">
+                                    <comboBox id="systemTypeField" property="systemType"/>
+                                    <comboBox id="unitSizeField" property="unitSize" optionsContainer="sizesDc"
+                                              required="true"/>
+                                    <textField id="unitPowerField" property="unitPower" required="true"/>
+                                    <textField id="voltageField" property="voltage" required="true"/>
+                                    <textField id="materialSpecField" property="materialSpec"/>
+                                    <textField id="mleTypeField" property="mleType"/>
+                                    <textField id="rubberTypeField" property="rubberType"/>
+                                    <textField id="tempResistanceField" property="tempResistance" required="true"/>
+                                    <textField id="unitCurrentField" property="unitCurrent" required="true"/>
+                                    <comboBox id="motorTypeField" property="motorType" required="true"/>
+                                </column>
+                            </form>
+                        </groupBox>
+                    </flowBox>
+                </scrollBox>
+            </tab>
+        </tabSheet>
+    </layout>
+    <facets>
+        <dynattr:dynamicAttributes/>
+    </facets>
+</window>
