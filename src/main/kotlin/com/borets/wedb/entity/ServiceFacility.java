@@ -1,6 +1,5 @@
 package com.borets.wedb.entity;
 
-import com.haulmont.chile.core.annotations.NamePattern;
 import com.haulmont.cuba.core.entity.BaseUuidEntity;
 import com.haulmont.cuba.core.entity.Creatable;
 import com.haulmont.cuba.core.entity.SoftDelete;
@@ -24,6 +23,7 @@ import java.util.Date;
 @Entity(name = "wedb$ServiceFacility")
 public class ServiceFacility extends BaseUuidEntity implements SoftDelete, Creatable, HasGeoCoordinates {
     private static final long serialVersionUID = 104333885381295269L;
+
     public static final String GEO_MARKER_PATH = "VAADIN/images/spanner2.png";
 
     @InstanceName

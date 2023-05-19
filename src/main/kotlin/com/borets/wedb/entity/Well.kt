@@ -1,192 +1,97 @@
-package com.borets.wedb.entity;
+package com.borets.wedb.entity
 
-import com.borets.wedb.entity.activities.ActivityInstall;
-import com.borets.wedb.entity.enums.WellStatus;
-import com.haulmont.cuba.core.entity.SoftDelete;
-import com.haulmont.cuba.core.entity.Updatable;
-import com.haulmont.cuba.core.entity.Versioned;
-import io.jmix.core.annotation.DeletedBy;
-import io.jmix.core.annotation.DeletedDate;
-import io.jmix.core.metamodel.annotation.DependsOnProperties;
-import io.jmix.core.metamodel.annotation.InstanceName;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.annotation.LastModifiedDate;
-
-import javax.annotation.PostConstruct;
-import javax.persistence.*;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
+import com.borets.wedb.entity.activities.ActivityInstall
+import com.borets.wedb.entity.enums.WellStatus
+import io.jmix.core.annotation.DeletedBy
+import io.jmix.core.annotation.DeletedDate
+import io.jmix.core.metamodel.annotation.DependsOnProperties
+import io.jmix.core.metamodel.annotation.InstanceName
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.data.impl.lazyloading.NotInstantiatedList
+import org.springframework.data.annotation.LastModifiedBy
+import org.springframework.data.annotation.LastModifiedDate
+import java.util.*
+import javax.annotation.PostConstruct
+import javax.persistence.*
 
 @JmixEntity
-@Table(name = "WEDB_WELL", indexes = {
-        @Index(name = "IDX_WEDB_WELL_COUNTRY", columnList = "COUNTRY_ID"),
-        @Index(name = "IDX_WEDB_WELL_CUSTOMER", columnList = "CUSTOMER_ID"),
-        @Index(name = "IDX_WEDB_WELL_ON_AREA", columnList = "AREA_ID"),
-        @Index(name = "IDX_WEDB_WELL_ON_BASIN", columnList = "BASIN_ID"),
-        @Index(name = "IDX_WEDB_WELL_ON_DISTRICT", columnList = "DISTRICT_ID"),
-        @Index(name = "IDX_WEDB_WELL_ON_OILFIELD", columnList = "OILFIELD_ID"),
-        @Index(name = "IDX_WEDB_WELL_ON_PAD", columnList = "PAD_ID"),
-        @Index(name = "IDX_WEDB_WELL_ON_RESERVOIR", columnList = "RESERVOIR_ID"),
-        @Index(name = "IDX_WEDB_WELL_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID"),
-})
-@Entity(name = "wedb$Well")
-public class Well extends WellSC implements Versioned, SoftDelete, Updatable {
-    private static final long serialVersionUID = -8502437265782840040L;
-
-    private static final Map<WellStatus, String> wellStatusMarkerMap = Map.of(
-            WellStatus.READY, "VAADIN/images/marker-dot-grey-25.png",
-            WellStatus.INSTALLED, "VAADIN/images/marker-dot-yellow-25.png",
-            WellStatus.RUNNING, "VAADIN/images/marker-dot-green-25.png",
-            WellStatus.OUT, "VAADIN/images/marker-dot-purple-25.png");
+@Table(name = "WEDB_WELL", indexes = [
+    Index(name = "IDX_WEDB_WELL_COUNTRY", columnList = "COUNTRY_ID"),
+    Index(name = "IDX_WEDB_WELL_CUSTOMER", columnList = "CUSTOMER_ID"),
+    Index(name = "IDX_WEDB_WELL_ON_AREA", columnList = "AREA_ID"),
+    Index(name = "IDX_WEDB_WELL_ON_BASIN", columnList = "BASIN_ID"),
+    Index(name = "IDX_WEDB_WELL_ON_DISTRICT", columnList = "DISTRICT_ID"),
+    Index(name = "IDX_WEDB_WELL_ON_OILFIELD", columnList = "OILFIELD_ID"),
+    Index(name = "IDX_WEDB_WELL_ON_PAD", columnList = "PAD_ID"),
+    Index(name = "IDX_WEDB_WELL_ON_RESERVOIR", columnList = "RESERVOIR_ID"),
+    Index(name = "IDX_WEDB_WELL_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID")
+])
+@Entity(name = "wedb\$Well")
+open class Well : WellSC() {
 
     @OrderBy("activityDate DESC, createTs DESC")
     @OneToMany(mappedBy = "well")
-    protected List<ActivityLog> activityLog;
+    var activityLog: MutableList<ActivityLog>? = NotInstantiatedList()
 
     @OneToMany(mappedBy = "well")
-    protected List<ActivityInstall> installs;
+    var installs: MutableList<ActivityInstall>? = NotInstantiatedList()
 
     @Column(name = "STATUS")
-    protected Integer status;
-
+    var status: Int? = null
 
     @Column(name = "EXTERNAL_ID")
-    protected String externalId;
+    var externalId: String? = null
 
     @Version
     @Column(name = "VERSION", nullable = false)
-    protected Integer version;
+    var version: Int? = null
 
     @LastModifiedDate
     @Column(name = "UPDATE_TS")
-    protected Date updateTs;
+    var updateTs: Date? = null
 
     @LastModifiedBy
     @Column(name = "UPDATED_BY", length = 50)
-    protected String updatedBy;
+    var updatedBy: String? = null
 
     @DeletedDate
     @Column(name = "DELETE_TS")
-    protected Date deleteTs;
+    var deleteTs: Date? = null
 
     @DeletedBy
     @Column(name = "DELETED_BY", length = 50)
-    protected String deletedBy;
+    var deletedBy: String? = null
 
-    public String getExternalId() {
-        return externalId;
-    }
-
-    public void setExternalId(String externalId) {
-        this.externalId = externalId;
-    }
-
-
-    public void setInstalls(List<ActivityInstall> installs) {
-        this.installs = installs;
-    }
-
-    public List<ActivityInstall> getInstalls() {
-        return installs;
-    }
-
-
-    @Override
-    public Boolean isDeleted() {
-        return deleteTs != null;
-    }
-
-
-    @Override
-    public void setVersion(Integer version) {
-        this.version = version;
-    }
-
-    @Override
-    public Integer getVersion() {
-        return version;
-    }
-
-    @Override
-    public void setUpdateTs(Date updateTs) {
-        this.updateTs = updateTs;
-    }
-
-    @Override
-    public Date getUpdateTs() {
-        return updateTs;
-    }
-
-    @Override
-    public void setUpdatedBy(String updatedBy) {
-        this.updatedBy = updatedBy;
-    }
-
-    @Override
-    public String getUpdatedBy() {
-        return updatedBy;
-    }
-
-    @Override
-    public void setDeleteTs(Date deleteTs) {
-        this.deleteTs = deleteTs;
-    }
-
-    @Override
-    public Date getDeleteTs() {
-        return deleteTs;
-    }
-
-    @Override
-    public void setDeletedBy(String deletedBy) {
-        this.deletedBy = deletedBy;
-    }
-
-    @Override
-    public String getDeletedBy() {
-        return deletedBy;
-    }
-
-
-    public void setStatus(WellStatus status) {
-        this.status = status == null ? null : status.getId();
-    }
-
-    public WellStatus getStatus() {
-        return status == null ? null : WellStatus.fromId(status);
-    }
-
-
-    public void setActivityLog(List<ActivityLog> activityLog) {
-        this.activityLog = activityLog;
-    }
-
-    public List<ActivityLog> getActivityLog() {
-        return activityLog;
-    }
+    @get:InstanceName
+    @get:DependsOnProperties("wellName", "wellID")
+    val instanceName: String
+        get() = String.format("%s (%s)", wellName, wellID)
 
     @PostConstruct
-    protected void init() {
-        setStatus(WellStatus.READY);
+    protected fun init() {
+        setStatus(WellStatus.READY)
     }
 
-    @Override
-    public String getGeoMarkerPath() {
-        return wellStatusMarkerMap.get(this.getStatus());
+    override fun getGeoMarkerPath(): String {
+        return wellStatusMarkerMap[getStatus()]!!
     }
 
-
-    public static List<String> getAttributeNamesToCopy() {
-        return List.of("wellID", "country", "customer", "serviceFacility", "area", "district",
-                "basin", "oilfield", "reservoir", "pad", "wellName", "wellCoordinateLatitude",
-                "wellCoordinateLongitude", "isGeoApprox", "removalDate", "removalReason");
+    fun setStatus(status: WellStatus?) {
+        this.status = status?.id
     }
 
-    @DependsOnProperties({"wellName", "wellID"})
-    @InstanceName
-    public String getInstanceName() {
-        return String.format("%s (%s)", wellName, wellID);
+    fun getStatus(): WellStatus? = status?.let { WellStatus.fromId(it) }
+
+    companion object {
+        private const val serialVersionUID = -8502437265782840040L
+        private val wellStatusMarkerMap = mapOf(
+                WellStatus.READY to "VAADIN/images/marker-dot-grey-25.png",
+                WellStatus.INSTALLED to "VAADIN/images/marker-dot-yellow-25.png",
+                WellStatus.RUNNING to "VAADIN/images/marker-dot-green-25.png",
+                WellStatus.OUT to "VAADIN/images/marker-dot-purple-25.png")
+        val attributeNamesToCopy: List<String>
+            get() = listOf("wellID", "country", "customer", "serviceFacility", "area", "district",
+                    "basin", "oilfield", "reservoir", "pad", "wellName", "wellCoordinateLatitude",
+                    "wellCoordinateLongitude", "isGeoApprox", "removalDate", "removalReason")
     }
 }

@@ -2,9 +2,8 @@ package com.borets.wedb.listeners
 
 import com.borets.wedb.entity.*
 import com.borets.wedb.entity.enums.WellRequestStatus
-import com.haulmont.cuba.core.global.View
-import com.haulmont.cuba.core.global.ViewBuilder
 import io.jmix.core.FetchPlan
+import io.jmix.core.FetchPlanBuilder
 import io.jmix.core.entity.EntityValues
 import org.springframework.context.event.EventListener
 import org.springframework.stereotype.Component
@@ -20,22 +19,11 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
             .one()
         if (request.requestStatus != WellRequestStatus.APPROVED) return
 
-        val view = ViewBuilder.of(WellSC::class.java)
-            .addView(View.LOCAL)
-            .addAll(
-                "country", "customer", "serviceFacility", "area",
-                "district", "basin", "oilfield", "reservoir", "pad"
-            )
-            .add("geologyFluid") { gfVb ->
-                gfVb.addFetchPlan(FetchPlan.LOCAL)
-                    .add("casingDetails", FetchPlan.LOCAL)
-                    .add("tubingDetails", FetchPlan.LOCAL)
-            }.build()
 
         when (request) {
             is RequestNewWell -> {
                 request = dataManager.load(event.entityId)
-                    .fetchPlan { it.addFetchPlan(view) }
+                    .fetchPlan { getFetchPlan(it) }
                     .one()
 
                 setupWellAttributesFromRequest(request, dataManager.create(Well::class.java))
@@ -44,10 +32,8 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
             is RequestEditWell -> {
                 request = dataManager.load(event.entityId)
                     .fetchPlan {
-                        it.addFetchPlan(view)
-                            .add("wellToEdit") { wteVb ->
-                                wteVb.addFetchPlan(view)
-                            }
+                        getFetchPlan(it)
+                            .add("wellToEdit") { wteVb -> getFetchPlan(wteVb) }
                     }
                     .one()
                 if ((request as RequestEditWell).wellToEdit == null) return
@@ -56,8 +42,19 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
         }
     }
 
+    private fun getFetchPlan(fetchPlanBuilder: FetchPlanBuilder): FetchPlanBuilder {
+        return fetchPlanBuilder.addFetchPlan(FetchPlan.LOCAL)
+                .addAll("country", "customer", "serviceFacility", "area",
+                        "district", "basin", "oilfield", "reservoir", "pad")
+                .add("geologyFluid") { gfFp ->
+                    gfFp.addFetchPlan(FetchPlan.LOCAL)
+                            .add("casingDetails", FetchPlan.LOCAL)
+                            .add("tubingDetails", FetchPlan.LOCAL)
+                    }
+    }
+
     private fun setupWellAttributesFromRequest(wellRequest: RequestWell, wellToEdit: Well) {
-        Well.getAttributeNamesToCopy().forEach {
+        Well.attributeNamesToCopy.forEach {
             EntityValues.setValue(wellToEdit, it, EntityValues.getValue(wellRequest, it), true)
         }
 
@@ -74,9 +71,9 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
 
     private fun syncCasingDetails(request: RequestWell, well: Well) {
         //casings to remove
-        well.geologyFluid.casingDetails
+        well.geologyFluid?.casingDetails
             ?.filter { wellCasingDetail ->
-                request.geologyFluid.casingDetails
+                request.geologyFluid?.casingDetails
                     ?.none { requestCasingDetail ->
                         requestCasingDetail.equalsApplicable(wellCasingDetail)
                     } ?: true
@@ -84,9 +81,9 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
             ?.forEach { dataManager.remove(it) }
 
         //casings to create
-        request.geologyFluid.casingDetails
+        request.geologyFluid?.casingDetails
             ?.filter { installCasingDetail ->
-                well.geologyFluid.casingDetails
+                well.geologyFluid?.casingDetails
                     ?.none { wellCasingDetail ->
                         wellCasingDetail.equalsApplicable(installCasingDetail)
                     } ?: true
@@ -104,9 +101,9 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
 
     private fun syncTubingDetails(requestWell: RequestWell, well: Well) {
         //tubing to remove
-        well.geologyFluid.tubingDetails
+        well.geologyFluid?.tubingDetails
             ?.filter { wellTubingDetail ->
-                requestWell.geologyFluid.tubingDetails
+                requestWell.geologyFluid?.tubingDetails
                     ?.none { installTubingDetail ->
                         installTubingDetail.equalsApplicable(wellTubingDetail)
                     } ?: true
@@ -114,9 +111,9 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
             ?.forEach { dataManager.remove(it) }
 
         //tubing to create
-        requestWell.geologyFluid.tubingDetails
+        requestWell.geologyFluid?.tubingDetails
             ?.filter { installTubingDetail ->
-                well.geologyFluid.tubingDetails
+                well.geologyFluid?.tubingDetails
                     ?.none { wellTubingDetail ->
                         wellTubingDetail.equalsApplicable(installTubingDetail)
                     } ?: true
