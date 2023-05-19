@@ -4,6 +4,7 @@ import com.borets.wedb.entity.CountryExt;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.PersistenceHelper;
 import com.haulmont.cuba.core.global.View;
+import io.jmix.core.FetchPlan;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
@@ -48,7 +49,7 @@ public class WellMapWidget extends ScreenFragment {
             CountryExt country = countries.get(0);
             final boolean isGeoLoaded = PersistenceHelper.isLoaded(country, "latitude");
             if (!isGeoLoaded) {
-                country = dataManager.reload(country, View.LOCAL);
+//                country = dataManager.reload(country, FetchPlan.LOCAL);
             }
             if (country.getLatitude() != null && country.getLongitude() != null) {
                 latitude = country.getLatitude().doubleValue();

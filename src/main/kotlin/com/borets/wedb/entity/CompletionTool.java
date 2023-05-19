@@ -23,7 +23,7 @@ import java.util.Date;
 public class CompletionTool extends BaseUuidEntity implements SoftDelete, Creatable {
     private static final long serialVersionUID = 983570941328658281L;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @DeletedDate
     @Column(name = "DELETE_TS")
     protected Date deleteTs;

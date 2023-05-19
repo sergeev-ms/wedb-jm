@@ -42,11 +42,11 @@ public class InstallPlan extends StandardEntity {
     @JoinColumn(name = "CUSTOMER_ID")
     private Customer customer;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "START_DATE")
     protected Date startDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "END_DATE")
     protected Date endDate;
 

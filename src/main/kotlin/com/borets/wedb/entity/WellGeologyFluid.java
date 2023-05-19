@@ -60,7 +60,7 @@ public class WellGeologyFluid extends StandardEntity {
     @Column(name = "ENERGY_SOURCE")
     protected Integer energySource;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "AGE")
     protected Date age;
 

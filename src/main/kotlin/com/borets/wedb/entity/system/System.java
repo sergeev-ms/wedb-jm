@@ -49,23 +49,23 @@ public class System extends StandardEntity {
     @Column(name = "STATUS")
     protected Integer status;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_INSTALL")
     protected Date dateInstall;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_COMMISSIONING")
     protected Date dateCommissioning;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_FAILURE")
     protected Date dateFailure;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_PULL")
     protected Date datePull;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_OUT")
     protected Date dateOut;
 

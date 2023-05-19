@@ -32,12 +32,13 @@ public class ActivityLog extends StandardEntity {
     @JoinColumn(name = "ACTIVITY_ID")
     protected Activity activity;
 
+    @Column(name = "ACTIVITY_DATE")
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date activityDate;
+
     @Column(name = "ACTIVITY_TYPE", length = 50)
     protected String activityType;
 
-    @Temporal(TemporalType.DATE)
-    @Column(name = "ACTIVITY_DATE")
-    protected Date activityDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "INITIAL_ACTIVITY_ID")
@@ -58,6 +59,14 @@ public class ActivityLog extends StandardEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "SYSTEM_ID")
     protected System system;
+
+    public Date getActivityDate() {
+        return activityDate;
+    }
+
+    public void setActivityDate(Date activityDate) {
+        this.activityDate = activityDate;
+    }
 
     public System getSystem() {
         return system;
@@ -119,15 +128,6 @@ public class ActivityLog extends StandardEntity {
 
     public Unit getUnit() {
         return unit;
-    }
-
-
-    public void setActivityDate(Date activityDate) {
-        this.activityDate = activityDate;
-    }
-
-    public Date getActivityDate() {
-        return activityDate;
     }
 
 

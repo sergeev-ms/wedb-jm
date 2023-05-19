@@ -55,7 +55,7 @@ public abstract class Activity extends StandardEntity {
     @Column(name = "NUMBER_ACT", unique = true)
     protected String numberAct;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_ACT", nullable = false)
     protected Date dateAct;
 

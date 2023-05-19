@@ -28,7 +28,7 @@ import java.util.UUID;
 public class Tracking extends BaseIntegerIdEntity implements SoftDelete, Updatable, Creatable, HasUuid {
     private static final long serialVersionUID = -2613248720674443793L;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @CreatedDate
     @Column(name = "CREATE_TS")
     protected Date createTs;
@@ -59,11 +59,11 @@ public class Tracking extends BaseIntegerIdEntity implements SoftDelete, Updatab
     @Column(name = "NAME")
     protected String name;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_START")
     protected Date dateStart;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_END")
     protected Date dateEnd;
 

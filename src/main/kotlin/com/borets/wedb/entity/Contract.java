@@ -22,7 +22,7 @@ import java.util.Date;
 public class Contract extends BaseIntegerIdEntity implements SoftDelete, Creatable {
     private static final long serialVersionUID = -1386864046624053739L;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @CreatedDate
     @Column(name = "CREATE_TS")
     protected Date createTs;
@@ -31,6 +31,7 @@ public class Contract extends BaseIntegerIdEntity implements SoftDelete, Creatab
     @Column(name = "CREATED_BY", length = 50)
     protected String createdBy;
 
+    @Temporal(TemporalType.TIMESTAMP)
     @DeletedDate
     @Column(name = "DELETE_TS")
     protected Date deleteTs;
@@ -43,7 +44,7 @@ public class Contract extends BaseIntegerIdEntity implements SoftDelete, Creatab
     @Column(name = "CONTRACT_NUMBER")
     protected String contractNumber;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "CONTRACT_DATE")
     protected Date contractDate;
 

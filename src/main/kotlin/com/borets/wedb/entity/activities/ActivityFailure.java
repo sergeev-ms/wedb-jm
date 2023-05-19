@@ -24,7 +24,7 @@ public class ActivityFailure extends Activity {
     @Column(name = "REASON")
     protected Integer reason;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "SENSOR_STOP_DATE")
     protected Date sensorStopDate;
 

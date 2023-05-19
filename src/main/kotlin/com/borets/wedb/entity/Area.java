@@ -10,9 +10,8 @@ import javax.persistence.*;
 @JmixEntity
 @Table(name = "WEDB_AREA", indexes = {
         @Index(name = "IDX_WEDB_AREA_COUNTRY", columnList = "COUNTRY_ID"),
-        @Index(name = "IDX_WEDB_AREA_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID")
-}, uniqueConstraints = {
-        @UniqueConstraint(name = "IDX_WEDB_AREA_UNQ", columnNames = {"NAME"})
+        @Index(name = "IDX_WEDB_AREA_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID"),
+        @Index(name = "IDX_WEDB_AREA_UNQ", columnList = "NAME", unique = true)
 })
 @Entity(name = "wedb$Area")
 public class Area extends BaseIntegerIdEntity {

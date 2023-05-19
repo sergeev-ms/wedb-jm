@@ -70,39 +70,39 @@ public class Tracker extends StandardEntity {
     @Column(name = "WELL_ID")
     private String wellId;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "PO_DATE")
     private Date poDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "EXW_PLANNED_DATE")
     private Date exwPlannedDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "EXW_ACTUAL_DATE")
     private Date exwActualDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ESTIMATED_SHIP_DATE")
     private Date estimatedShipDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "CONFIRMED_SHIP_DATE")
     private Date confirmedShipDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ESTIMATED_ARRIVAL_DATE")
     private Date estimatedArrivalDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ACTUAL_ARRIVAL")
     private Date actualArrival;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ESTIMATE_INSTALL_DATE")
     private Date estimateInstallDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ACTUAL_INSTALL_DATE")
     private Date actualInstallDate;
 

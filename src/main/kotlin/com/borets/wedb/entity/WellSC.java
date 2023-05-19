@@ -89,11 +89,11 @@ public class WellSC extends BaseUuidEntity implements Creatable, HasGeoCoordinat
     @Composition
     protected WellGeologyFluid geologyFluid;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "INSTALL_DATE")
     protected Date installDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "REMOVAL_DATE")
     protected Date removalDate;
 

@@ -6,7 +6,6 @@ import com.borets.wedb.entity.WellTubingDetail;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.service.report.dto.DataFooter;
 import com.borets.wedb.service.report.dto.DataHeader;
-import com.haulmont.chile.core.datatypes.Datatype;
 import com.haulmont.chile.core.datatypes.DatatypeRegistry;
 import com.haulmont.cuba.core.global.AppBeans;
 import io.jmix.core.metamodel.datatype.Datatype;

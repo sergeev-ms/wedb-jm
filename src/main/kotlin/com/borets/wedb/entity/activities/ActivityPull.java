@@ -20,11 +20,11 @@ import java.util.Date;
 public class ActivityPull extends Activity {
     private static final long serialVersionUID = -6927610320567392281L;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "SENSOR_STOP_DATE")
     protected Date sensorStopDate;
 
-    @Temporal(TemporalType.DATE)
+    @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "FAILURE_DATE")
     protected Date failureDate;
 
