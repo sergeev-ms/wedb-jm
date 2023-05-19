@@ -2,25 +2,21 @@ package com.borets.wedb.listeners
 
 import com.borets.wedb.entity.*
 import com.borets.wedb.entity.enums.WellRequestStatus
-import com.haulmont.cuba.core.TransactionalDataManager
-import com.haulmont.cuba.core.app.events.EntityChangedEvent
 import com.haulmont.cuba.core.global.View
 import com.haulmont.cuba.core.global.ViewBuilder
+import io.jmix.core.FetchPlan
 import io.jmix.core.entity.EntityValues
 import org.springframework.context.event.EventListener
 import org.springframework.stereotype.Component
 import java.util.*
-import javax.inject.Inject
 
 @Component("wedb_RequestWellChangedListener")
-open class RequestWellChangedListener {
-    @Inject
-    private lateinit var transactionalDataManager: TransactionalDataManager
+open class RequestWellChangedListener(private val dataManager: io.jmix.core.DataManager) {
 
     @EventListener
-    open fun <T : RequestWell> beforeCommit(event: EntityChangedEvent<T, UUID>) {
-        var request = transactionalDataManager.load(event.entityId)
-            .view { it.add("requestStatus") }
+    open fun <T : RequestWell> beforeCommit(event: io.jmix.core.event.EntityChangedEvent<T>) {
+        var request = dataManager.load(event.entityId)
+            .fetchPlan { it.add("requestStatus") }
             .one()
         if (request.requestStatus != WellRequestStatus.APPROVED) return
 
@@ -31,25 +27,23 @@ open class RequestWellChangedListener {
                 "district", "basin", "oilfield", "reservoir", "pad"
             )
             .add("geologyFluid") { gfVb ->
-                gfVb.addFetchPlan(View.LOCAL)
-                    .add("casingDetails", View.LOCAL)
-                    .add("tubingDetails", View.LOCAL)
+                gfVb.addFetchPlan(FetchPlan.LOCAL)
+                    .add("casingDetails", FetchPlan.LOCAL)
+                    .add("tubingDetails", FetchPlan.LOCAL)
             }.build()
 
         when (request) {
             is RequestNewWell -> {
-                request = transactionalDataManager.load(event.entityId)
-                    .view { it.addFetchPlan(view) }
+                request = dataManager.load(event.entityId)
+                    .fetchPlan { it.addFetchPlan(view) }
                     .one()
 
-                transactionalDataManager.create(Well::class.java).let {
-                    setupWellAttributesFromRequest(request, it)
-                }
+                setupWellAttributesFromRequest(request, dataManager.create(Well::class.java))
             }
 
             is RequestEditWell -> {
-                request = transactionalDataManager.load(event.entityId)
-                    .view {
+                request = dataManager.load(event.entityId)
+                    .fetchPlan {
                         it.addFetchPlan(view)
                             .add("wellToEdit") { wteVb ->
                                 wteVb.addFetchPlan(view)
@@ -67,11 +61,11 @@ open class RequestWellChangedListener {
             EntityValues.setValue(wellToEdit, it, EntityValues.getValue(wellRequest, it), true)
         }
 
-        WellGeologyFluid.getPropertiesList().forEach { property ->
+        WellGeologyFluid.propertiesList.forEach { property ->
             EntityValues.setValue(wellToEdit.geologyFluid, property, EntityValues.getValue(wellRequest.geologyFluid, property), true)
         }
 
-        transactionalDataManager.save(wellToEdit.geologyFluid, wellToEdit)
+        dataManager.save(wellToEdit.geologyFluid, wellToEdit)
 
         syncCasingDetails(wellRequest, wellToEdit)
         syncTubingDetails(wellRequest, wellToEdit)
@@ -87,7 +81,7 @@ open class RequestWellChangedListener {
                         requestCasingDetail.equalsApplicable(wellCasingDetail)
                     } ?: true
             }
-            ?.forEach { transactionalDataManager.remove(it) }
+            ?.forEach { dataManager.remove(it) }
 
         //casings to create
         request.geologyFluid.casingDetails
@@ -98,13 +92,13 @@ open class RequestWellChangedListener {
                     } ?: true
             }
             ?.forEach { createFrom ->
-                transactionalDataManager.create(WellCasingDetail::class.java).apply {
+                dataManager.create(WellCasingDetail::class.java).apply {
                     wellGeologyFluid = well.geologyFluid
                     order = createFrom.order
                     setCasingSize(createFrom.getCasingSize())
                     setCasingWeight(createFrom.getCasingWeight())
                     casingLength = createFrom.casingLength
-                }.let { transactionalDataManager.save(it) }
+                }.let { dataManager.save(it) }
             }
     }
 
@@ -117,7 +111,7 @@ open class RequestWellChangedListener {
                         installTubingDetail.equalsApplicable(wellTubingDetail)
                     } ?: true
             }
-            ?.forEach { transactionalDataManager.remove(it) }
+            ?.forEach { dataManager.remove(it) }
 
         //tubing to create
         requestWell.geologyFluid.tubingDetails
@@ -128,13 +122,13 @@ open class RequestWellChangedListener {
                     } ?: true
             }
             ?.forEach { createFrom ->
-                transactionalDataManager.create(WellTubingDetail::class.java).apply {
+                dataManager.create(WellTubingDetail::class.java).apply {
                     wellGeologyFluid = well.geologyFluid
                     order = createFrom.order
                     setTubeSize(createFrom.getTubeSize())
                     tubeLength = createFrom.tubeLength
                 }.let {
-                    transactionalDataManager.save(it)
+                    dataManager.save(it)
                 }
             }
     }

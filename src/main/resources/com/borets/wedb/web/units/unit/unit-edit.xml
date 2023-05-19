@@ -25,7 +25,7 @@
                             <scrollBox spacing="true">
                                 <form id="form" dataContainer="unitDc" width="100%" childrenCaptionWidth="120px">
                                     <column width="100%">
-                                        <comboBox id="manufacturerField" property="manufacturer" required="true"
+                                        <entityComboBox id="manufacturerField" property="manufacturer" required="true"
                                                   optionsContainer="manufacturersDc" width="100%"/>
                                         <radioButtonGroup id="rbGroup" orientation="horizontal"
                                                           contextHelpText="msg://rbGroupContextHelpText"/>

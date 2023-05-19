@@ -4,9 +4,7 @@ import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.service.report.mapper.ReportDataMapper;
-import com.haulmont.cuba.core.global.DataManager;
-import com.haulmont.cuba.core.global.View;
-import com.haulmont.cuba.core.global.ViewBuilder;
+import io.jmix.core.DataManager;
 import io.jmix.core.FetchPlan;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,13 +19,14 @@ public abstract class AbstractActivityReportDataProvider {
 
     @NotNull
     protected List<SystemUnit> loadSystemUnitsOfTypes(Activity activity, List<PartType> types) {
-        activity = dataManager.reload(activity, ViewBuilder.of(Activity.class)
-                .add("system", View.MINIMAL)
-                .build());
+        activity = dataManager.load(Activity.class)
+                .id(activity.getId())
+                .fetchPlan(fp -> fp.add("system", FetchPlan.INSTANCE_NAME))
+                .one();
 
         return dataManager.load(SystemUnit.class)
                 .query("select su from wedb_SystemUnit su join su.unit u where su.system = :system and u.unitType IN :types")
-                .view(vb -> vb.addFetchPlan(FetchPlan.LOCAL)
+                .fetchPlan(vb -> vb.addFetchPlan(FetchPlan.LOCAL)
                         .add("unit", unitVb ->
                                 unitVb.addFetchPlan(FetchPlan.LOCAL)
                                         .add("partNumber")

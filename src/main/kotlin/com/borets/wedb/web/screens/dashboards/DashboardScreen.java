@@ -2,7 +2,6 @@ package com.borets.wedb.web.screens.dashboards;
 
 import com.borets.wedb.entity.CountryExt;
 import com.haulmont.cuba.core.global.View;
-import com.haulmont.cuba.gui.components.TokenList;
 import io.jmix.core.Metadata;
 import io.jmix.dashboards.model.parameter.Parameter;
 import io.jmix.dashboards.model.parameter.type.EntityListParameterValue;
@@ -11,6 +10,7 @@ import io.jmix.dashboardsui.component.Dashboard;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.component.Accordion;
 import io.jmix.ui.component.Button;
+import io.jmix.ui.component.TagPicker;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.screen.*;
@@ -41,7 +41,7 @@ public class DashboardScreen extends Screen {
     @Inject
     private Accordion accordionLayout;
     @Inject
-    private TokenList<CountryExt> countryMultiFiled;
+    private TagPicker<CountryExt> countryMultiFiled;
     @Inject
     private Dashboard dash;
 

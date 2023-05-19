@@ -6,7 +6,7 @@
     <data>
         <collection id="countriesDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_local">
             <loader id="countriesDl">
-                <query><![CDATA[select e from wedb$Country e]]></query>
+                <query><![CDATA[select e from country_Country e]]></query>
             </loader>
         </collection>
     </data>
@@ -20,9 +20,7 @@
                             <row>
                                 <hbox spacing="true" expand="countryMultiFiled" width="100%">
                                     <label value="msg://countryFieldLabel" align="TOP_LEFT" width="82px"/>
-                                    <tokenList id="countryMultiFiled">
-                                        <lookup optionsContainer="countriesDc"/>
-                                    </tokenList>
+                                    <tagPicker id="countryMultiFiled" optionsContainer="countriesDc"/>
                                 </hbox>
                             </row>
                         </rows>

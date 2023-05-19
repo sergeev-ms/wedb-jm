@@ -1,7 +1,6 @@
 package com.borets.wedb.screen.main
 
 import com.borets.wedb.entity.CountryExt
-import com.haulmont.cuba.gui.components.TokenList
 import io.jmix.core.AccessManager
 import io.jmix.core.FetchPlan
 import io.jmix.core.Metadata
@@ -12,10 +11,7 @@ import io.jmix.dashboards.model.parameter.type.EntityParameterValue
 import io.jmix.dashboardsui.component.Dashboard
 import io.jmix.ui.Notifications
 import io.jmix.ui.ScreenTools
-import io.jmix.ui.component.AppWorkArea
-import io.jmix.ui.component.Button
-import io.jmix.ui.component.Label
-import io.jmix.ui.component.VBoxLayout
+import io.jmix.ui.component.*
 import io.jmix.ui.component.Window.HasWorkArea
 import io.jmix.ui.component.mainwindow.Drawer
 import io.jmix.ui.icon.JmixIcon
@@ -64,7 +60,7 @@ open class MainScreen : Screen(), HasWorkArea {
     private lateinit var collapseDrawerButton: Button
 
     @Autowired
-    private lateinit var countryMultiFiled: TokenList<CountryExt>
+    private lateinit var countryMultiFiled: TagPicker<CountryExt>
 
     @Autowired
     private lateinit var welcomeLabel: Label<String>

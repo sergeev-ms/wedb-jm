@@ -10,7 +10,7 @@ import com.borets.wedb.entity.system.System;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.entity.units.Unit;
 import com.google.common.base.Strings;
-import com.haulmont.cuba.core.TransactionalDataManager;
+import io.jmix.core.DataManager;
 import io.jmix.core.TimeSource;
 import io.jmix.email.EmailInfo;
 import io.jmix.email.Emailer;
@@ -37,10 +37,13 @@ import java.util.stream.Stream;
 @Component(ActivityListenerHelper.NAME)
 public class ActivityListenerHelper {
     public static final String NAME = "wedb_ActivityListenerHelper";
+
+    public ActivityListenerHelper(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
+
     @Inject
     private Logger log;
-    @Inject
-    private TransactionalDataManager transactionalDataManager;
     @Inject
     private TimeSource timeSource;
     @Inject
@@ -52,6 +55,7 @@ public class ActivityListenerHelper {
 
     @Autowired
     private WebUrlRouting urlRouting;
+    private final DataManager dataManager;
 
     public void changeUnitsStatus(@NotNull System system, @NotNull UnitStatus unitStatus) {
         system.getSystemUnits().stream()
@@ -59,13 +63,13 @@ public class ActivityListenerHelper {
                 .forEach(unit -> {
                     unit.setStatus(unitStatus);
                     log.info("{} status was changed to {}", unit, unitStatus.name());
-                    transactionalDataManager.save(unit);
+                    dataManager.save(unit);
                 });
     }
 
     public void changeWellStatus(@NotNull Well well, @NotNull WellStatus wellStatus) {
         well.setStatus(wellStatus);
-        transactionalDataManager.save(well);
+        dataManager.save(well);
         log.info("{} status was changed to {}", well, wellStatus.name());
     }
 
@@ -93,13 +97,13 @@ public class ActivityListenerHelper {
         if (logUnits.size() > 0) {
             activity.getActivityLog().stream()
                     .filter(activityLog -> logUnits.contains(activityLog.getUnit()))
-                    .forEach(transactionalDataManager::remove);
+                    .forEach(dataManager::remove);
         }
 
         copyOfUnits.removeAll(copyOfLogUnits);
         if (copyOfUnits.size() > 0) {
             copyOfUnits.forEach(unit -> {
-                ActivityLog logItem = transactionalDataManager.create(ActivityLog.class);
+                ActivityLog logItem = dataManager.create(ActivityLog.class);
                 logItem.setWell(activity.getWell());
                 logItem.setUnit(unit);
                 logItem.setActivityDate(activity.getDateAct());
@@ -114,7 +118,7 @@ public class ActivityListenerHelper {
 
                 logItem.setInitialActivity(activity.getRootActivity());
                 logItem.setSystem(activity.getSystem());
-                transactionalDataManager.save(logItem);
+                dataManager.save(logItem);
             });
         }
         copyOfUnits = new ArrayList<>(units);
@@ -161,9 +165,9 @@ public class ActivityListenerHelper {
         if (prevActivity == null)
             return ((ActivityInstall) activity);
         else {
-            final Activity reloadedActivity = transactionalDataManager.load(Activity.class)
+            final Activity reloadedActivity = dataManager.load(Activity.class)
                     .id(prevActivity.getId())
-                    .view("activity-to-get-first")
+                    .fetchPlan("activity-to-get-first")
                     .one();
             return getRootActivity(reloadedActivity);
         }
@@ -173,19 +177,19 @@ public class ActivityListenerHelper {
         final Part partNumber = unit.getPartNumber();
         if (partNumber == null)
             return null;
-        return transactionalDataManager.load(TrackingPart.class)
+        return dataManager.load(TrackingPart.class)
                 .query("select e from wedb_TrackingPart e where e.part = :part")
                 .parameter("part", partNumber)
-                .view("with-lookups")
+                .fetchPlan("with-lookups")
                 .optional()
                 .orElse(null);
     }
 
     private TrackingUnit getTrackingUnit(Unit unit) {
-        return transactionalDataManager.load(TrackingUnit.class)
+        return dataManager.load(TrackingUnit.class)
                 .query("select e from wedb_TrackingUnit e where e.unit = :unit")
                 .parameter("unit", unit)
-                .view("with-lookups")
+                .fetchPlan("with-lookups")
                 .optional()
                 .orElse(null);
     }

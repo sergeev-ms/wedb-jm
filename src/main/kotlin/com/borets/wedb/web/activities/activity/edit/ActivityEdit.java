@@ -14,21 +14,16 @@ import com.borets.wedb.web.customer.CustomerBrowse;
 import com.borets.wedb.web.servicefacility.ServiceFacilityBrowse;
 import com.borets.wedb.web.wells.well.WellBrowse;
 import com.haulmont.cuba.core.global.Configuration;
-import com.haulmont.cuba.core.global.DataManager;
-import com.haulmont.cuba.core.global.View;
-import com.haulmont.cuba.gui.components.LookupPickerField;
-import com.haulmont.cuba.gui.components.PickerField;
 import com.haulmont.cuba.security.global.UserSession;
+import io.jmix.core.DataManager;
+import io.jmix.core.FetchPlan;
 import io.jmix.core.MetadataTools;
 import io.jmix.reportsui.action.list.EditorPrintFormAction;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.Action;
 import io.jmix.ui.action.BaseAction;
-import io.jmix.ui.component.Button;
-import io.jmix.ui.component.Component;
-import io.jmix.ui.component.HasValue;
-import io.jmix.ui.component.Label;
+import io.jmix.ui.component.*;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.DataContext;
@@ -74,15 +69,15 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     @Inject
     protected Label<String> windowCaption;
     @Inject
-    protected LookupPickerField<Well> wellField;
+    protected EntityComboBox<Well> wellField;
     @Inject
-    protected PickerField<Activity> prevActivityField;
+    protected EntityPicker<Activity> prevActivityField;
     @Inject
-    protected PickerField<Customer> customerField;
+    protected EntityPicker<Customer> customerField;
     @Inject
-    protected PickerField<Contract> contractField;
+    protected EntityPicker<Contract> contractField;
     @Inject
-    protected PickerField<ServiceFacility> serviceFacilityField;
+    protected EntityPicker<ServiceFacility> serviceFacilityField;
     @Inject
     protected Button clientRepresentativesBtn;
 
@@ -135,16 +130,16 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     private void onPrevActivityFieldLookup(Action.ActionPerformedEvent event) {
         final List<Activity> activities = dataManager.load(Activity.class)
                 .query("select e from wedb$Activity e where e.well = :well and " +
-                        "e.typeAct in :types order by e.dateAct DESC, e.createTs DESC")
+                        "e.typeAct in :types order by e.dateAct DESC, e.createdDate DESC")
                 .parameter("well", getEditedEntity().getWell())
                 .parameter("types", getLookupTypeSet())
-                .view(viewBuilder -> viewBuilder
+                .fetchPlan(fp -> fp
                         .addAll("serviceFacility", "customer", "country", "well", "author", "contractType", "contract")
                         .add("system", systemVb -> systemVb
                                 .add("systemUnits", systemUnitsVb -> systemUnitsVb
                                         .add("unit", unitVb -> unitVb
                                                 .add("partNumber")
-                                                .add("additionalType", View.MINIMAL)
+                                                .add("additionalType", FetchPlan.INSTANCE_NAME)
                                         )
                                 )
                                 .add("completionTools", completionToolsVb ->

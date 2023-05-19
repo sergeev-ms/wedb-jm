@@ -1,431 +1,269 @@
-package com.borets.wedb.entity;
+package com.borets.wedb.entity
 
-import com.borets.wedb.entity.enums.*;
-import com.haulmont.cuba.core.entity.StandardEntity;
-import io.jmix.core.DeletePolicy;
-import io.jmix.core.entity.annotation.OnDelete;
-import io.jmix.core.metamodel.annotation.Composition;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-import io.jmix.core.metamodel.annotation.NumberFormat;
-import io.jmix.core.metamodel.annotation.PropertyDatatype;
-
-import javax.persistence.*;
-import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
+import com.borets.wedb.entity.enums.*
+import io.jmix.core.DeletePolicy
+import io.jmix.core.annotation.DeletedBy
+import io.jmix.core.annotation.DeletedDate
+import io.jmix.core.entity.annotation.JmixGeneratedValue
+import io.jmix.core.entity.annotation.OnDelete
+import io.jmix.core.metamodel.annotation.Composition
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.annotation.NumberFormat
+import io.jmix.core.metamodel.annotation.PropertyDatatype
+import io.jmix.data.impl.lazyloading.NotInstantiatedList
+import org.springframework.data.annotation.CreatedBy
+import org.springframework.data.annotation.CreatedDate
+import org.springframework.data.annotation.LastModifiedBy
+import org.springframework.data.annotation.LastModifiedDate
+import java.math.BigDecimal
+import java.util.*
+import javax.persistence.*
 
 @JmixEntity
 @Entity(name = "wedb_WellGeologyFluid")
 @Table(name = "WEDB_WELL_GEOLOGY_FLUID")
-public class WellGeologyFluid extends StandardEntity {
-    private static final long serialVersionUID = -2265746206940633698L;
-
+open class WellGeologyFluid {
+    //    private static final long serialVersionUID = -2265746206940633698L;
     @Column(name = "WELL_CLASS", length = 50)
-    protected String wellClass;
+    var wellClass: String? = null
 
     @Column(name = "APPLICATION_TYPE", length = 50)
-    protected String applicationType;
+    protected var applicationType: String? = null
 
     @Column(name = "FIELD_TYPE", length = 50)
-    protected String fieldType;
+    protected var fieldType: String? = null
 
     @Column(name = "CASING_SIZE", length = 50)
-    protected String casingSize;
+    protected var casingSize: String? = null
 
     @Column(name = "CASING_WEIGHT", length = 50)
-    protected String casingWeight;
+    protected var casingWeight: String? = null
 
     @Column(name = "TUBE_SIZE", length = 50)
-    protected String tubeSize;
+    protected var tubeSize: String? = null
 
     @Column(name = "GEOMETRY", length = 50)
-    protected String geometry;
+    protected var geometry: String? = null
 
     @PropertyDatatype("Length")
     @Column(name = "TVD")
-    protected BigDecimal tvd;
+    var tvd: BigDecimal? = null
 
     @PropertyDatatype("Length")
     @Column(name = "DEPTH")
-    protected BigDecimal depth;
+    var depth: BigDecimal? = null
 
     @PropertyDatatype("Length")
     @Column(name = "LENGTH")
-    protected BigDecimal length;
+    var length: BigDecimal? = null
 
     @PropertyDatatype("Length")
     @Column(name = "TOP_PERFS")
-    protected BigDecimal topPerfs;
+    var topPerfs: BigDecimal? = null
 
     @Column(name = "ENERGY_SOURCE")
-    protected Integer energySource;
+    protected var energySource: Int? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "AGE")
-    protected Date age;
+    var age: Date? = null
 
     @Column(name = "DEPTH_GROUP", length = 50)
-    protected String depthGroup;
+    protected var depthGroup: String? = null
 
     @PropertyDatatype("ProductivityIndex")
     @Column(name = "PRODUCTIVITY_INDEX")
-    protected BigDecimal productivityIndex;
+    var productivityIndex: BigDecimal? = null
 
     @NumberFormat(pattern = "0.##", decimalSeparator = ".")
     @Column(name = "SOLIDS", precision = 19, scale = 2)
-    protected BigDecimal solids;
+    var solids: BigDecimal? = null
 
     @NumberFormat(pattern = "0.##", decimalSeparator = ".")
     @Column(name = "VISCOSITY", precision = 19, scale = 2)
-    protected BigDecimal viscosity;
+    var viscosity: BigDecimal? = null
 
     @Column(name = "SCALE", length = 50)
-    protected String scale;
+    protected var scale: String? = null
 
     @NumberFormat(pattern = "0.##", decimalSeparator = ".")
     @Column(name = "GAS_CONTENT", precision = 19, scale = 2)
-    protected BigDecimal gasContent;
+    var gasContent: BigDecimal? = null
 
     @PropertyDatatype("GasOilRatio")
     @Column(name = "GAS_OIL_RATIO")
-    protected BigDecimal gasOilRatio;
+    var gasOilRatio: BigDecimal? = null
 
     @PropertyDatatype("GasOilRatio")
     @Column(name = "GAS_LIQUID_RATIO")
-    private BigDecimal gasLiquidRatio;
+    var gasLiquidRatio: BigDecimal? = null
 
     @PropertyDatatype("Temperature")
     @Column(name = "TEMPERATURE")
-    protected BigDecimal temperature;
+    var temperature: BigDecimal? = null
 
     @Column(name = "PARAFINES", length = 50)
-    protected String parafines;
+    protected var parafines: String? = null
 
     @Column(name = "CORROSION", length = 50)
-    protected String corrosion;
+    protected var corrosion: String? = null
 
     @NumberFormat(pattern = "0.###", decimalSeparator = ".")
     @Column(name = "H2S", precision = 19, scale = 3)
-    protected BigDecimal h2s;
+    var h2s: BigDecimal? = null
 
     @NumberFormat(pattern = "0.###", decimalSeparator = ".")
     @Column(name = "CO2", precision = 19, scale = 3)
-    protected BigDecimal co2;
+    var co2: BigDecimal? = null
 
     @NumberFormat(pattern = "0.###", decimalSeparator = ".")
     @Column(name = "OIL_GRAVITY", precision = 19, scale = 3)
-    protected BigDecimal oilGravity;
+    var oilGravity: BigDecimal? = null
 
     @NumberFormat(pattern = "0.###", decimalSeparator = ".")
     @Column(name = "WATERCUT", precision = 19, scale = 3)
-    protected BigDecimal watercut;
+    var watercut: BigDecimal? = null
 
     @PropertyDatatype("Pressure")
     @Column(name = "BOTTOM_PRESSURE")
-    protected BigDecimal bottomPressure;
+    var bottomPressure: BigDecimal? = null
 
     @PropertyDatatype("Pressure")
     @Column(name = "BUBBLE_PRESSURE")
-    protected BigDecimal bubblePressure;
+    var bubblePressure: BigDecimal? = null
 
     @PropertyDatatype("Pressure")
     @Column(name = "RESERVOIR_PRESSURE")
-    protected BigDecimal reservoirPressure;
+    var reservoirPressure: BigDecimal? = null
 
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
     @OneToMany(mappedBy = "wellGeologyFluid")
     @OrderBy("order")
-    private List<WellCasingDetail> casingDetails;
+    var casingDetails: MutableList<WellCasingDetail> = NotInstantiatedList()
 
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
     @OneToMany(mappedBy = "wellGeologyFluid")
     @OrderBy("order")
-    private List<WellTubingDetail> tubingDetails;
+    var tubingDetails: MutableList<WellTubingDetail> = NotInstantiatedList()
 
-    public BigDecimal getGasLiquidRatio() {
-        return gasLiquidRatio;
-    }
-
-    public void setGasLiquidRatio(BigDecimal gasLiquidRatio) {
-        this.gasLiquidRatio = gasLiquidRatio;
-    }
-
-    public List<WellTubingDetail> getTubingDetails() {
-        return tubingDetails;
-    }
-
-    public void setTubingDetails(List<WellTubingDetail> tubingDetails) {
-        this.tubingDetails = tubingDetails;
-    }
-
-    public List<WellCasingDetail> getCasingDetails() {
-        return casingDetails;
-    }
-
-    public void setCasingDetails(List<WellCasingDetail> casingDetails) {
-        this.casingDetails = casingDetails;
-    }
-
-    public void setGasOilRatio(BigDecimal gasOilRatio) {
-        this.gasOilRatio = gasOilRatio;
-    }
-
-    public BigDecimal getGasOilRatio() {
-        return gasOilRatio;
-    }
-
-
-    public BigDecimal getOilGravity() {
-        return oilGravity;
-    }
-
-    public void setOilGravity(BigDecimal oilGravity) {
-        this.oilGravity = oilGravity;
-    }
-
-
-    public BigDecimal getWatercut() {
-        return watercut;
-    }
-
-    public void setWatercut(BigDecimal watercut) {
-        this.watercut = watercut;
-    }
-
-
-    public BigDecimal getCo2() {
-        return co2;
-    }
-
-    public void setCo2(BigDecimal co2) {
-        this.co2 = co2;
-    }
-
-
-    public BigDecimal getH2s() {
-        return h2s;
-    }
-
-    public void setH2s(BigDecimal h2s) {
-        this.h2s = h2s;
-    }
-
-
-    public void setProductivityIndex(BigDecimal productivityIndex) {
-        this.productivityIndex = productivityIndex;
-    }
-
-    public BigDecimal getProductivityIndex() {
-        return productivityIndex;
-    }
-
-    public void setReservoirPressure(BigDecimal reservoirPressure) {
-        this.reservoirPressure = reservoirPressure;
-    }
-
-    public BigDecimal getReservoirPressure() {
-        return reservoirPressure;
-    }
-
-
-    public BigDecimal getGasContent() {
-        return gasContent;
-    }
-
-    public void setGasContent(BigDecimal gasContent) {
-        this.gasContent = gasContent;
-    }
-
+    @JmixGeneratedValue
+    @Column(name = "ID", nullable = false)
+    @Id
+    var id: UUID? = null
 
-    public BigDecimal getTemperature() {
-        return temperature;
-    }
-
-    public void setTemperature(BigDecimal temperature) {
-        this.temperature = temperature;
-    }
-
-
-    public BigDecimal getViscosity() {
-        return viscosity;
-    }
-
-    public void setViscosity(BigDecimal viscosity) {
-        this.viscosity = viscosity;
-    }
-
-    public BigDecimal getSolids() {
-        return solids;
-    }
-
-    public void setSolids(BigDecimal solids) {
-        this.solids = solids;
-    }
-
-    public WellCasingSize getCasingSize() {
-        return casingSize == null ? null : WellCasingSize.fromId(casingSize);
-    }
-
-    public void setCasingSize(WellCasingSize casingSize) {
-        this.casingSize = casingSize == null ? null : casingSize.getId();
-    }
-
-    public Date getAge() {
-        return age;
-    }
-
-    public void setAge(Date age) {
-        this.age = age;
-    }
-
-    public BigDecimal getBubblePressure() {
-        return bubblePressure;
-    }
-
-    public void setBubblePressure(BigDecimal bubblePressure) {
-        this.bubblePressure = bubblePressure;
-    }
-
-    public BigDecimal getBottomPressure() {
-        return bottomPressure;
-    }
-
-    public void setBottomPressure(BigDecimal bottomPressure) {
-        this.bottomPressure = bottomPressure;
-    }
+    @Column(name = "VERSION", nullable = false)
+    @Version
+    var version: Int? = null
 
-    public BigDecimal getLength() {
-        return length;
-    }
-
-    public void setLength(BigDecimal length) {
-        this.length = length;
-    }
+    @CreatedBy
+    @Column(name = "CREATED_BY", length = 50)
+    var createdBy: String? = null
 
-    public BigDecimal getTvd() {
-        return tvd;
-    }
+    @CreatedDate
+    @Column(name = "CREATE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var createdDate: Date? = null
 
-    public void setTvd(BigDecimal tvd) {
-        this.tvd = tvd;
-    }
+    @LastModifiedBy
+    @Column(name = "UPDATED_BY", length = 50)
+    var lastModifiedBy: String? = null
 
+    @LastModifiedDate
+    @Column(name = "UPDATE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var lastModifiedDate: Date? = null
 
-    public BigDecimal getDepth() {
-        return depth;
-    }
+    @DeletedBy
+    @Column(name = "DELETED_BY", length = 50)
+    var deletedBy: String? = null
 
-    public void setDepth(BigDecimal depth) {
-        this.depth = depth;
-    }
+    @DeletedDate
+    @Column(name = "DELETE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var deletedDate: Date? = null
 
-    public BigDecimal getTopPerfs() {
-        return topPerfs;
-    }
+    fun getCasingSize(): WellCasingSize? = casingSize?.let { WellCasingSize.fromId(casingSize) }
 
-    public void setTopPerfs(BigDecimal topPerfs) {
-        this.topPerfs = topPerfs;
+    fun setCasingSize(casingSize: WellCasingSize?) {
+        this.casingSize = casingSize?.id
     }
 
-    public WellClass getWellClass() {
-        return wellClass == null ? null : WellClass.fromId(wellClass);
-    }
+    fun getWellClass(): WellClass? = wellClass?.let { WellClass.fromId(wellClass) }
 
-    public void setWellClass(WellClass wellClass) {
-        this.wellClass = wellClass == null ? null : wellClass.getId();
+    fun setWellClass(wellClass: WellClass?) {
+        this.wellClass = wellClass?.id
     }
 
+    fun getApplicationType(): WellApplicationType? = applicationType?.let { WellApplicationType.fromId(applicationType) }
 
-    public WellApplicationType getApplicationType() {
-        return applicationType == null ? null : WellApplicationType.fromId(applicationType);
+    fun setApplicationType(applicationType: WellApplicationType?) {
+        this.applicationType = applicationType?.id
     }
 
-    public void setApplicationType(WellApplicationType applicationType) {
-        this.applicationType = applicationType == null ? null : applicationType.getId();
-    }
-
-    public WellFieldType getFieldType() {
-        return fieldType == null ? null : WellFieldType.fromId(fieldType);
-    }
+    fun getFieldType(): WellFieldType? = fieldType?.let { WellFieldType.fromId(fieldType) }
 
-    public void setFieldType(WellFieldType fieldType) {
-        this.fieldType = fieldType == null ? null : fieldType.getId();
+    fun setFieldType(fieldType: WellFieldType?) {
+        this.fieldType = fieldType?.id
     }
 
+    fun getCasingWeight(): WellCasingWeight? = casingWeight?.let { WellCasingWeight.fromId(casingWeight) }
 
-    public void setCasingWeight(WellCasingWeight casingWeight) {
-        this.casingWeight = casingWeight == null ? null : casingWeight.getId();
+    fun setCasingWeight(casingWeight: WellCasingWeight?) {
+        this.casingWeight = casingWeight?.id
     }
 
-    public WellCasingWeight getCasingWeight() {
-        return casingWeight == null ? null : WellCasingWeight.fromId(casingWeight);
-    }
+    fun getTubeSize(): WellTubeSize? = tubeSize.let { WellTubeSize.fromId(tubeSize) }
 
-    public void setTubeSize(WellTubeSize tubeSize) {
-        this.tubeSize = tubeSize == null ? null : tubeSize.getId();
-    }
 
-    public WellTubeSize getTubeSize() {
-        return tubeSize == null ? null : WellTubeSize.fromId(tubeSize);
+    fun setTubeSize(tubeSize: WellTubeSize?) {
+        this.tubeSize = tubeSize?.id
     }
 
-    public void setGeometry(WellGeometry geometry) {
-        this.geometry = geometry == null ? null : geometry.getId();
-    }
+    fun getGeometry(): WellGeometry? = geometry.let { WellGeometry.fromId(geometry) }
 
-    public WellGeometry getGeometry() {
-        return geometry == null ? null : WellGeometry.fromId(geometry);
+    fun setGeometry(geometry: WellGeometry?) {
+        this.geometry = geometry?.id
     }
 
+    fun getEnergySource(): WellEnergySource? = energySource.let { WellEnergySource.fromId(energySource) }
 
-    public void setEnergySource(WellEnergySource energySource) {
-        this.energySource = energySource == null ? null : energySource.getId();
+    fun setEnergySource(energySource: WellEnergySource?) {
+        this.energySource = energySource?.id
     }
 
-    public WellEnergySource getEnergySource() {
-        return energySource == null ? null : WellEnergySource.fromId(energySource);
-    }
-
-    public void setScale(WellScale scale) {
-        this.scale = scale == null ? null : scale.getId();
-    }
+    fun getScale(): WellScale? = scale?.let { WellScale.fromId(scale) }
 
-    public WellScale getScale() {
-        return scale == null ? null : WellScale.fromId(scale);
+    fun setScale(scale: WellScale?) {
+        this.scale = scale?.id
     }
 
-    public void setParafines(WellParaffines parafines) {
-        this.parafines = parafines == null ? null : parafines.getId();
-    }
+    fun getParafines(): WellParaffines? = parafines.let { WellParaffines.fromId(parafines) }
 
-    public WellParaffines getParafines() {
-        return parafines == null ? null : WellParaffines.fromId(parafines);
+    fun setParafines(parafines: WellParaffines?) {
+        this.parafines = parafines?.id
     }
 
-    public void setCorrosion(WellCorrosion corrosion) {
-        this.corrosion = corrosion == null ? null : corrosion.getId();
-    }
+    fun getCorrosion(): WellCorrosion? = corrosion?.let { WellCorrosion.fromId(corrosion) }
 
-    public WellCorrosion getCorrosion() {
-        return corrosion == null ? null : WellCorrosion.fromId(corrosion);
+    fun setCorrosion(corrosion: WellCorrosion?) {
+        this.corrosion = corrosion?.id
     }
 
-    public void setDepthGroup(WellDepthGroup depthGroup) {
-        this.depthGroup = depthGroup == null ? null : depthGroup.getId();
-    }
+    fun getDepthGroup(): WellDepthGroup? = depthGroup?.let { WellDepthGroup.fromId(depthGroup) }
 
-    public WellDepthGroup getDepthGroup() {
-        return depthGroup == null ? null : WellDepthGroup.fromId(depthGroup);
+    fun setDepthGroup(depthGroup: WellDepthGroup?) {
+        this.depthGroup = depthGroup?.id
     }
 
-    public static List<String> getPropertiesList() {
-        return List.of("wellClass", "applicationType", "fieldType",
-                "casingSize", "casingWeight", "tubeSize", "geometry", "tvd", "depth", "length", "topPerfs",
-                "energySource", "age", "depthGroup", "productivityIndex", "solids", "viscosity", "scale",
-                "gasContent", "gasOilRatio", "gasLiquidRatio", "temperature", "parafines", "corrosion", "h2s", "co2",
-                "oilGravity", "watercut", "bottomPressure", "bubblePressure", "reservoirPressure");
+    companion object {
+        @JvmStatic
+        val propertiesList: List<String>
+            get() = listOf("wellClass", "applicationType", "fieldType",
+                    "casingSize", "casingWeight", "tubeSize", "geometry", "tvd", "depth", "length", "topPerfs",
+                    "energySource", "age", "depthGroup", "productivityIndex", "solids", "viscosity", "scale",
+                    "gasContent", "gasOilRatio", "gasLiquidRatio", "temperature", "parafines", "corrosion", "h2s", "co2",
+                    "oilGravity", "watercut", "bottomPressure", "bubblePressure", "reservoirPressure")
     }
-
 }

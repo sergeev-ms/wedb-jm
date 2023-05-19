@@ -7,13 +7,9 @@ import com.borets.wedb.entity.Manufacturer;
 import com.borets.wedb.entity.units.Unit;
 import com.borets.wedb.screenoptions.UnitEditScreenOption;
 import com.borets.wedb.service.UnitDataService;
-import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.PersistenceHelper;
 import com.haulmont.cuba.gui.Dialogs;
-import com.haulmont.cuba.gui.components.PickerField;
-import com.haulmont.cuba.gui.components.SuggestionPickerField;
 import io.jmix.core.*;
-import io.jmix.core.common.util.ParamsMap;
 import io.jmix.core.metamodel.model.MetaClass;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.Action;
@@ -58,9 +54,9 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     private MetadataTools metadataTools;
 
     @Inject
-    protected PickerField<CountryExt> countryField;
+    protected EntityPicker<CountryExt> countryField;
     @Inject
-    protected SuggestionPickerField<Part> partNumberField;
+    protected EntitySuggestionField<Part> partNumberField;
     @Named("paramsGb")
     protected GroupBoxLayout paramsGb;
     @Inject
@@ -192,8 +188,8 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
         if (event.isUserOriginated() && StringUtils.isNotEmpty(value)) {
             final List<Unit> existingUnits = dataManager.load(Unit.class)
                     .query("select e from wedb$Unit e where e.serialNumber = :serial")
-                    .view("unit-browse-view")
-                    .setParameters(ParamsMap.of("serial", value))
+                    .fetchPlan("unit-browse-view")
+                    .parameter("serial", value)
                     .list();
             existingUnits.stream()
                     .filter(unit -> !unit.equals(getEditedEntity()))

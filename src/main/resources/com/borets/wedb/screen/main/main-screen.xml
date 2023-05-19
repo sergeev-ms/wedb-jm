@@ -52,9 +52,7 @@
                                         <row>
                                             <hbox spacing="true" expand="countryMultiFiled" width="100%">
                                                 <label value="msg://countryFieldLabel" align="TOP_LEFT" width="82px"/>
-                                                <tokenList id="countryMultiFiled">
-                                                    <lookup optionsContainer="countriesDc"/>
-                                                </tokenList>
+                                                <tagPicker id="countryMultiFiled" optionsContainer="countriesDc"/>
                                             </hbox>
                                         </row>
                                     </rows>

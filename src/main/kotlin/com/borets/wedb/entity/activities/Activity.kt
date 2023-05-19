@@ -1,351 +1,237 @@
-package com.borets.wedb.entity.activities;
+package com.borets.wedb.entity.activities
 
-import com.borets.wedb.constraints.CheckActivityDate;
-import com.borets.wedb.entity.*;
-import com.borets.wedb.entity.activities.representative.ClientRepresentative;
-import com.borets.wedb.entity.enums.ActivityStatus;
-import com.borets.wedb.entity.enums.ActivityType;
-import com.borets.wedb.entity.enums.ContractType;
-import com.borets.wedb.entity.system.System;
-import com.haulmont.cuba.core.entity.FileDescriptor;
-import com.haulmont.cuba.core.entity.StandardEntity;
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents;
-import com.haulmont.cuba.core.global.AppBeans;
-import com.haulmont.cuba.core.global.UserSessionSource;
-import com.haulmont.cuba.security.global.UserSession;
-import io.jmix.core.*;
-import io.jmix.core.entity.annotation.OnDelete;
-import io.jmix.core.metamodel.annotation.Composition;
-import io.jmix.core.metamodel.annotation.DependsOnProperties;
-import io.jmix.core.metamodel.annotation.InstanceName;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-import io.jmix.core.metamodel.datatype.DatatypeFormatter;
-import io.jmix.core.security.UserRepository;
-import io.jmix.core.validation.group.UiCrossFieldChecks;
-import org.springframework.security.core.userdetails.UserDetails;
-
-import javax.annotation.PostConstruct;
-import javax.persistence.Entity;
-import javax.persistence.*;
-import java.util.Date;
-import java.util.List;
+import com.borets.wedb.constraints.CheckActivityDate
+import com.borets.wedb.entity.*
+import com.borets.wedb.entity.activities.representative.ClientRepresentative
+import com.borets.wedb.entity.enums.ActivityStatus
+import com.borets.wedb.entity.enums.ActivityType
+import com.borets.wedb.entity.enums.ContractType
+import com.borets.wedb.entity.system.System
+import com.haulmont.cuba.core.entity.FileDescriptor
+import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents
+import com.haulmont.cuba.core.global.AppBeans
+import com.haulmont.cuba.core.global.UserSessionSource
+import io.jmix.core.*
+import io.jmix.core.annotation.DeletedBy
+import io.jmix.core.annotation.DeletedDate
+import io.jmix.core.entity.annotation.JmixGeneratedValue
+import io.jmix.core.entity.annotation.OnDelete
+import io.jmix.core.metamodel.annotation.Composition
+import io.jmix.core.metamodel.annotation.DependsOnProperties
+import io.jmix.core.metamodel.annotation.InstanceName
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.datatype.DatatypeFormatter
+import io.jmix.core.security.UserRepository
+import io.jmix.core.validation.group.UiCrossFieldChecks
+import io.jmix.data.impl.lazyloading.NotInstantiatedList
+import org.springframework.data.annotation.CreatedBy
+import org.springframework.data.annotation.CreatedDate
+import org.springframework.data.annotation.LastModifiedBy
+import org.springframework.data.annotation.LastModifiedDate
+import java.util.*
+import javax.annotation.PostConstruct
+import javax.persistence.*
+import javax.persistence.Entity
+import javax.persistence.Id
 
 @JmixEntity
-@CheckActivityDate(groups = UiCrossFieldChecks.class)
+@CheckActivityDate(groups = [UiCrossFieldChecks::class])
 @PublishEntityChangedEvents
-@DiscriminatorColumn(discriminatorType = DiscriminatorType.STRING)
 @Inheritance(strategy = InheritanceType.JOINED)
-@Table(name = "WEDB_ACTIVITY", indexes = {
-        @Index(name = "IDX_WEDB_ACTIVITY_AUTHOR", columnList = "AUTHOR_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_COUNTRY", columnList = "COUNTRY_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_CUSTOMER", columnList = "CUSTOMER_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_CONTRACT", columnList = "CONTRACT_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_WELL", columnList = "WELL_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_ROOT_ACTIVITY", columnList = "ROOT_ACTIVITY_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_SYSTEM", columnList = "SYSTEM_ID"),
-        @Index(name = "IDX_WEDB_ACTIVITY_PREV_ACTIVITY", columnList = "PREV_ACTIVITY_ID")
-}, uniqueConstraints = {
-        @UniqueConstraint(name = "IDX_WEDB_ACTIVITY_UNQ", columnNames = {"NUMBER_ACT, DELETE_TS"})
-})
-@Entity(name = "wedb$Activity")
-public abstract class Activity extends StandardEntity {
-    private static final long serialVersionUID = 6528845364507708044L;
-
+@Table(name = "WEDB_ACTIVITY", indexes = [
+    Index(name = "IDX_WEDB_ACTIVITY_AUTHOR", columnList = "AUTHOR_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_COUNTRY", columnList = "COUNTRY_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_CUSTOMER", columnList = "CUSTOMER_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_CONTRACT", columnList = "CONTRACT_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_WELL", columnList = "WELL_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_ROOT_ACTIVITY", columnList = "ROOT_ACTIVITY_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_SYSTEM", columnList = "SYSTEM_ID"),
+    Index(name = "IDX_WEDB_ACTIVITY_PREV_ACTIVITY", columnList = "PREV_ACTIVITY_ID")
+], uniqueConstraints = [
+    UniqueConstraint(name = "IDX_WEDB_ACTIVITY_UNQ", columnNames = ["NUMBER_ACT, DELETE_TS"])
+])
+@Entity(name = "wedb\$Activity")
+abstract class Activity {
     @Column(name = "NUMBER_ACT", unique = true)
-    protected String numberAct;
+    var numberAct: String? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "DATE_ACT", nullable = false)
-    protected Date dateAct;
+    var dateAct: Date? = null
 
     @Column(name = "TYPE_ACT", length = 50)
-    protected String typeAct;
+    protected var typeAct: String? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "PREV_ACTIVITY_ID")
-    protected Activity prevActivity;
+    var prevActivity: Activity? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "WELL_ID")
-    protected Well well;
+    var well: Well? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "COUNTRY_ID")
-    protected CountryExt country;
+    var country: CountryExt? = null
 
     @Column(name = "STATE")
-    protected Integer state;
+    private var state: Int? = null
 
     @Lob
     @Column(name = "COMMENTS")
-    protected String comments;
+    var comments: String? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CUSTOMER_ID")
-    protected Customer customer;
+    var customer: Customer? = null
 
     @Column(name = "CONTRACT_TYPE")
-    protected Integer contractType;
+    protected var contractType: Int? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CONTRACT_ID")
-    protected Contract contract;
-
+    var contract: Contract? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "SERVICE_FACILITY_ID")
-    protected ServiceFacility serviceFacility;
+    var serviceFacility: ServiceFacility? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AUTHOR_ID")
-    protected User author;
+    var author: User? = null
 
     @JoinTable(name = "WEDB_ACTIVITY_FILE_DESCRIPTOR_LINK",
-            joinColumns = @JoinColumn(name = "ACTIVITY_ID"),
-            inverseJoinColumns = @JoinColumn(name = "FILE_DESCRIPTOR_ID"))
+            joinColumns = [JoinColumn(name = "ACTIVITY_ID", referencedColumnName = "ID")],
+            inverseJoinColumns = [JoinColumn(name = "FILE_DESCRIPTOR_ID", referencedColumnName = "ID")])
     @ManyToMany
-    protected List<FileDescriptor> files;
+    var files: MutableList<FileDescriptor> = NotInstantiatedList()
 
     @OneToMany(mappedBy = "activity")
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
-    protected List<ActivityLog> activityLog;
+    var activityLog: MutableList<ActivityLog> = NotInstantiatedList()
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ROOT_ACTIVITY_ID")
-    protected ActivityInstall rootActivity;
+    var rootActivity: ActivityInstall? = null
 
     @OneToMany(mappedBy = "prevActivity")
-    protected List<Activity> activities;
+    var activities: MutableList<Activity> = NotInstantiatedList()
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "SYSTEM_ID")
-    protected System system;
+    var system: System? = null
+
 
     @Column(name = "EXTERNAL_ID")
-    protected String externalId;
+    var externalId: String? = null
 
     @JoinTable(name = "WEDB_ACTIVITY_EMPLOYEE_LINK",
-            joinColumns = @JoinColumn(name = "ACTIVITY_ID", referencedColumnName = "ID"),
-            inverseJoinColumns = @JoinColumn(name = "EMPLOYEE_ID", referencedColumnName = "ID"))
+            joinColumns = [JoinColumn(name = "ACTIVITY_ID", referencedColumnName = "ID")],
+            inverseJoinColumns = [JoinColumn(name = "EMPLOYEE_ID", referencedColumnName = "ID")])
     @ManyToMany
-    private List<Employee> crew;
+    var crew: MutableList<Employee> = NotInstantiatedList()
 
     @OneToMany(mappedBy = "activity")
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
-    private List<ClientRepresentative> clientRepresentatives;
+    var clientRepresentatives: MutableList<ClientRepresentative> = NotInstantiatedList()
 
-    public void setClientRepresentatives(List<ClientRepresentative> clientRepresentatives) {
-        this.clientRepresentatives = clientRepresentatives;
+
+    @JmixGeneratedValue
+    @Column(name = "ID", nullable = false)
+    @Id
+    var id: UUID? = null
+
+    @Column(name = "VERSION", nullable = false)
+    @Version
+    var version: Int? = null
+
+    @CreatedBy
+    @Column(name = "CREATED_BY", length = 50)
+    var createdBy: String? = null
+
+    @CreatedDate
+    @Column(name = "CREATE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var createdDate: Date? = null
+
+    @LastModifiedBy
+    @Column(name = "UPDATED_BY", length = 50)
+    var lastModifiedBy: String? = null
+
+    @LastModifiedDate
+    @Column(name = "UPDATE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var lastModifiedDate: Date? = null
+
+    @DeletedBy
+    @Column(name = "DELETED_BY", length = 50)
+    var deletedBy: String? = null
+
+    fun getContractType(): ContractType? = contractType?.let { ContractType.fromId(contractType) }
+
+    fun setContractType(contractType: ContractType?) {
+        this.contractType = contractType?.id
     }
 
-    public List<ClientRepresentative> getClientRepresentatives() {
-        return clientRepresentatives;
+    fun setTypeAct(typeAct: ActivityType?) {
+        this.typeAct = typeAct?.id
     }
 
-    public void setActivityLog(List<ActivityLog> activityLog) {
-        this.activityLog = activityLog;
-    }
-
-    public List<ActivityLog> getActivityLog() {
-        return activityLog;
-    }
-
-    public List<Employee> getCrew() {
-        return crew;
-    }
-
-    public void setCrew(List<Employee> crew) {
-        this.crew = crew;
-    }
-
-    public String getExternalId() {
-        return externalId;
-    }
-
-    public void setExternalId(String externalId) {
-        this.externalId = externalId;
-    }
-
-    public void setSystem(System system) {
-        this.system = system;
-    }
-
-    public System getSystem() {
-        return system;
-    }
-
-    public void setActivities(List<Activity> activities) {
-        this.activities = activities;
-    }
-
-    public List<Activity> getActivities() {
-        return activities;
-    }
+    fun getTypeAct(): ActivityType? = typeAct?.let { ActivityType.fromId(typeAct) }
 
 
-    public ActivityInstall getRootActivity() {
-        return rootActivity;
-    }
+    @DeletedDate
+    @Column(name = "DELETE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var deletedDate: Date? = null
 
-    public void setRootActivity(ActivityInstall rootActivity) {
-        this.rootActivity = rootActivity;
-    }
-
-
-    public ContractType getContractType() {
-        return contractType == null ? null : ContractType.fromId(contractType);
-    }
-
-    public void setContractType(ContractType contractType) {
-        this.contractType = contractType == null ? null : contractType.getId();
-    }
-
-    public Contract getContract() {
-        return contract;
-    }
-
-    public void setContract(Contract contract) {
-        this.contract = contract;
-    }
-
-    public void setTypeAct(ActivityType typeAct) {
-        this.typeAct = typeAct == null ? null : typeAct.getId();
-    }
-
-    public ActivityType getTypeAct() {
-        return typeAct == null ? null : ActivityType.fromId(typeAct);
-    }
-
-
-    public void setAuthor(User author) {
-        this.author = author;
-    }
-
-    public User getAuthor() {
-        return author;
-    }
-
-
-    public void setDateAct(Date dateAct) {
-        this.dateAct = dateAct;
-    }
-
-    public Date getDateAct() {
-        return dateAct;
-    }
-
-
-    public void setNumberAct(String numberAct) {
-        this.numberAct = numberAct;
-    }
-
-    public String getNumberAct() {
-        return numberAct;
-    }
-
-    public void setPrevActivity(Activity prevActivity) {
-        this.prevActivity = prevActivity;
-    }
-
-    public Activity getPrevActivity() {
-        return prevActivity;
-    }
-
-    public void setCountry(CountryExt country) {
-        this.country = country;
-    }
-
-    public CountryExt getCountry() {
-        return country;
-    }
-
-
-    public void setServiceFacility(ServiceFacility serviceFacility) {
-        this.serviceFacility = serviceFacility;
-    }
-
-    public ServiceFacility getServiceFacility() {
-        return serviceFacility;
-    }
-
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
-
-    public Customer getCustomer() {
-        return customer;
-    }
-
-    public ActivityStatus getState() {
-        return state == null ? null : ActivityStatus.fromId(state);
-    }
-
-    public void setState(ActivityStatus state) {
-        this.state = state == null ? null : state.getId();
-    }
-
-    public void setFiles(List<FileDescriptor> files) {
-        this.files = files;
-    }
-
-    public List<FileDescriptor> getFiles() {
-        return files;
-    }
-
-
-    public void setWell(Well well) {
-        this.well = well;
-    }
-
-    public Well getWell() {
-        return well;
-    }
-
-    public void setComments(String comments) {
-        this.comments = comments;
-    }
-
-    public String getComments() {
-        return comments;
-    }
-
-    @DependsOnProperties({"numberAct", "dateAct"})
-    @InstanceName
-    public String getNamePattern() {
-        final MessageTools messageTools = AppBeans.get(MessageTools.class);
-        final Metadata metadata = AppBeans.get(Metadata.class);
-        final DatatypeFormatter formatter = AppBeans.get(DatatypeFormatter.class);
-        final EntityStates entityStates = AppBeans.get(EntityStates.class);
-        final boolean isNew = entityStates.isNew(this);
-        String namePattern;
-        String instanceName;
-        if (isNew) {
-            final String message = messageTools.getEntityCaption(metadata.getClass(this.getClass()));
-            namePattern = "New %s";
-            instanceName = String.format(namePattern, message);
-        } else {
-            namePattern = "%s on %s";
-            instanceName = String.format(namePattern, getNumberAct(), formatter.formatDate(this.getDateAct()));
+    @get:InstanceName
+    @get:DependsOnProperties("numberAct", "dateAct")
+    val namePattern: String
+        get() {
+            val messageTools = AppBeans.get(MessageTools::class.java)
+            val metadata = AppBeans.get(Metadata::class.java)
+            val formatter = AppBeans.get(DatatypeFormatter::class.java)
+            val entityStates = AppBeans.get(EntityStates::class.java)
+            val isNew = entityStates.isNew(this)
+            val namePattern: String
+            val instanceName: String
+            if (isNew) {
+                val message = messageTools.getEntityCaption(metadata.getClass(this.javaClass))
+                namePattern = "New %s"
+                instanceName = String.format(namePattern, message)
+            } else {
+                namePattern = "%s on %s"
+                instanceName = String.format(namePattern, numberAct, formatter.formatDate(dateAct))
+            }
+            return instanceName
         }
-        return instanceName;
-    }
 
     @PostConstruct
-    protected void initItem(UserSessionSource userSessionSource, DataManager dataManager, UserRepository userRepository) {
-        final UserSession userSession = userSessionSource.getUserSession();
-        final UserDetails user = userRepository.loadUserByUsername(userSession.getUser().getUsername());
-        setAuthor(((User) user));
-        dataManager.load(CountryExt.class)
+    protected open fun initItem(userSessionSource: UserSessionSource, dataManager: DataManager, userRepository: UserRepository) {
+        val userSession = userSessionSource.userSession
+        val user = userRepository.loadUserByUsername(userSession.user.username)
+        author = user as User
+        dataManager.load(CountryExt::class.java)
                 .all()
                 .optional()
-                .ifPresent(this::setCountry);
-        setState(ActivityStatus.EDITING);
-        setTypeAct(getActivityType());
+                .ifPresent { country: CountryExt? -> this.country = country }
+        setState(ActivityStatus.EDITING)
+        setTypeAct(getActivityType())
     }
 
-    protected abstract ActivityType getActivityType();
+    protected abstract fun getActivityType() : ActivityType
+
+    fun setState(state: ActivityStatus?) {
+        this.state = state?.id
+    }
+
+    fun getState(): ActivityStatus? = state?.let { ActivityStatus.fromId(it) }
+
+    companion object {
+        private const val serialVersionUID = 6528845364507708044L
+    }
 }

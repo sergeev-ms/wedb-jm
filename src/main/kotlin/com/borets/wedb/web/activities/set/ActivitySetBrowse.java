@@ -7,8 +7,9 @@ import com.borets.wedb.entity.activities.*;
 import com.borets.wedb.entity.enums.ActivityStatus;
 import com.borets.wedb.entity.system.System;
 import com.borets.wedb.web.activities.install.ActivityInstallEdit;
-import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.UserSessionSource;
+import io.jmix.core.DataManager;
+import io.jmix.core.Id;
 import io.jmix.core.entity.KeyValueEntity;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.UiComponents;
@@ -204,7 +205,9 @@ public class ActivitySetBrowse extends Screen {
         if (!ActivityStatus.APPROVED.equals(activity.getState()))
             linkButton.setStyleName("unapproved");
         linkButton.setAction(new BaseAction("edit").withHandler(actionPerformedEvent -> {
-                    final T reload = dataManager.reload(activity, "activity-edit-view");
+                    final T reload = dataManager.load(Id.of(activity))
+                            .fetchPlan("activity-edit-view")
+                            .one();
                     screenBuilders.editor(clazz, this)
                             .withOpenMode(OpenMode.NEW_TAB)
                             .editEntity(reload)
@@ -228,7 +231,10 @@ public class ActivitySetBrowse extends Screen {
                     if (system == null)
                         return;
 
-                    final System systemReloaded = dataManager.reload(system, "system-with-units-view");
+                    final System systemReloaded = dataManager
+                            .load(Id.of(system))
+                            .fetchPlan("system-with-units-view")
+                            .one();
 
                     final Screen screen = screenBuilders.editor(clazz, this)
                             .newEntity()

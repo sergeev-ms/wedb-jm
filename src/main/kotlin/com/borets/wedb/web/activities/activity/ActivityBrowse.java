@@ -8,7 +8,7 @@ import com.borets.wedb.entity.activities.*;
 import com.borets.wedb.entity.system.System;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
-import com.haulmont.cuba.core.global.DataManager;
+import io.jmix.core.DataManager;
 import io.jmix.core.LoadContext;
 import io.jmix.core.Metadata;
 import io.jmix.core.entity.EntityValues;
@@ -18,6 +18,7 @@ import io.jmix.ui.component.Filter;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.screen.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.util.List;
@@ -41,7 +42,7 @@ public class ActivityBrowse extends StandardLookup<Activity> {
     private GroupTable<Activity> activitiesTable;
     @Inject
     private Filter filter;
-    @Inject
+    @Autowired
     private DataManager dataManager;
 
     private <T extends Activity> void createActivity(Class<T> activityClass) {
@@ -121,7 +122,10 @@ public class ActivityBrowse extends StandardLookup<Activity> {
     public void onActivitiesTableCopyInstall(Action.ActionPerformedEvent event) {
         Activity activity = activitiesTable.getSingleSelected();
         if (activity instanceof ActivityInstall) {
-            activity = dataManager.reload(activity, "activity-edit-view");
+            activity = dataManager.load(Activity.class)
+                    .id(activity.getId())
+                    .fetchPlan("activity-edit-view")
+                    .one();
             final ActivityInstall copy = copyActivity((ActivityInstall) activity);
             screenBuilders.editor(activitiesTable)
                     .newEntity(copy)
