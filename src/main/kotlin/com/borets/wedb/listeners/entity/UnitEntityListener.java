@@ -8,6 +8,7 @@ import com.haulmont.cuba.core.global.View;
 import com.haulmont.cuba.core.global.ViewBuilder;
 import com.haulmont.cuba.core.listener.BeforeDetachEntityListener;
 import io.jmix.core.EntityStates;
+import io.jmix.core.FetchPlan;
 import org.apache.commons.lang3.BooleanUtils;
 import org.springframework.stereotype.Component;
 
@@ -28,12 +29,12 @@ public class UnitEntityListener implements BeforeDetachEntityListener<Unit> {
         if (BooleanUtils.isNotTrue(calculateTransient.get()))
             return;
 
-        final View viewOwner = ViewBuilder.of(Unit.class)
+        final FetchPlan viewOwner = ViewBuilder.of(Unit.class)
                 .add("systemUnits", vbSu -> vbSu
                         .add("owner")
                         .add("system", vbS -> vbS.add("dateInstall")))
                 .build();
-        if (entityStates.isLoadedWithView(unit, viewOwner)) {
+        if (entityStates.isLoadedWithFetchPlan(unit, viewOwner)) {
             if (unit.getSystemUnits() != null) { //replace with Stream.ofNullable() with java9
                 unit.getSystemUnits().stream()
                         .sorted(Comparator.comparing(systemUnit -> ((SystemUnit) systemUnit).getSystem().getDateInstall())
@@ -44,12 +45,12 @@ public class UnitEntityListener implements BeforeDetachEntityListener<Unit> {
             }
         }
 
-        final View viewCondition = ViewBuilder.of(Unit.class)
+        final FetchPlan viewCondition = ViewBuilder.of(Unit.class)
                 .add("systemUnits", vbSu -> vbSu
                         .add("condition")
                         .add("system", vbS -> vbS.add("dateInstall")))
                 .build();
-        if (entityStates.isLoadedWithView(unit, viewCondition)) {
+        if (entityStates.isLoadedWithFetchPlan(unit, viewCondition)) {
             if (unit.getSystemUnits() != null) {
                 unit.getSystemUnits().stream()
                         .sorted(Comparator.comparing(systemUnit -> ((SystemUnit) systemUnit).getSystem().getDateInstall())
@@ -61,12 +62,12 @@ public class UnitEntityListener implements BeforeDetachEntityListener<Unit> {
             }
         }
 
-        final View viewRl = ViewBuilder.of(Unit.class)
+        final FetchPlan viewRl = ViewBuilder.of(Unit.class)
                 .add("systemUnits", vbSu -> vbSu
                         .add("system", vbS -> vbS.
                                 addAll("dateInstall", "crl")))
                 .build();
-        if (entityStates.isLoadedWithView(unit, viewRl)) {
+        if (entityStates.isLoadedWithFetchPlan(unit, viewRl)) {
             if (unit.getSystemUnits() != null) {
                 int rlSum = unit.getSystemUnits()
                         .stream()

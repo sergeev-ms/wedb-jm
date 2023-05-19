@@ -6,7 +6,4 @@
     <layout expand="runlifeStatisticWidget">
         <fragment id="runlifeStatisticWidget" screen="wedb_RunlifeStatisticWidget"/>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

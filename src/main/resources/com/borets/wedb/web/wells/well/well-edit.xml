@@ -7,15 +7,15 @@
         <instance id="wellDc" class="com.borets.wedb.entity.Well">
             <fetchPlan extends="_local">
                 <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
-                <property name="country" fetchPlan="_minimal"/>
-                <property name="serviceFacility" fetchPlan="_minimal"/>
-                <property name="customer" fetchPlan="_minimal"/>
+                <property name="country" fetchPlan="_instance_name"/>
+                <property name="serviceFacility" fetchPlan="_instance_name"/>
+                <property name="customer" fetchPlan="_instance_name"/>
                 <property name="area" fetchPlan="area-view-with-country"/>
-                <property name="district" fetchPlan="_minimal"/>
-                <property name="basin" fetchPlan="_minimal"/>
-                <property name="oilfield" fetchPlan="_minimal"/>
-                <property name="reservoir" fetchPlan="_minimal"/>
-                <property name="pad" fetchPlan="_minimal"/>
+                <property name="district" fetchPlan="_instance_name"/>
+                <property name="basin" fetchPlan="_instance_name"/>
+                <property name="oilfield" fetchPlan="_instance_name"/>
+                <property name="reservoir" fetchPlan="_instance_name"/>
+                <property name="pad" fetchPlan="_instance_name"/>
                 <property name="geologyFluid" fetchPlan="_local">
                     <property name="casingDetails" fetchPlan="_local"/>
                     <property name="tubingDetails" fetchPlan="_local"/>
@@ -89,7 +89,4 @@
             <button action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

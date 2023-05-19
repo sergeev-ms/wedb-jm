@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="wedb">
+        <dropColumn columnName="CHANGE_PASSWORD_AT_LOGON"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="ENABLED"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="IP_MASK"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="LANGUAGE_"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="MIDDLE_NAME"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="NAME"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="PASSWORD_ENCRYPTION"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="TIME_ZONE_AUTO"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="USERNAME"
+                    tableName="SEC_USER"/>
+    </changeSet>
+
+    <changeSet id="2" author="wedb">
+        <dropIndex tableName="SEC_SEARCH_FOLDER" indexName="IDX_SEC_SEARCH_FOLDER_USER"/>
+        <dropForeignKeyConstraint baseTableName="SEC_SEARCH_FOLDER" constraintName="FK_SEC_SEARCH_FOLDER_USER"/>
+        <dropColumn columnName="USER_ID" tableName="SEC_SEARCH_FOLDER"/>
+    </changeSet>
+    <changeSet id="3" author="wedb">
+        <addNotNullConstraint columnDataType="VARCHAR(50)"
+                              columnName="LOGIN"
+                              tableName="SEC_USER"
+                              validate="true"/>
+    </changeSet>
+    <changeSet id="4" author="wedb">
+        <addNotNullConstraint columnDataType="INT"
+                              columnName="VERSION"
+                              tableName="SEC_USER"
+                              validate="true"/>
+    </changeSet>
+    <changeSet id="5" author="wedb">
+        <dropIndex tableName="SEC_USER" indexName="IDX_SEC_USER_LOGIN"/>
+        <dropIndex tableName="SEC_USER" indexName="IDX_SEC_USER_UNIQ_LOGIN"/>
+        <dropColumn columnName="LOGIN_LC" tableName="SEC_USER"/>
+    </changeSet>
+    <changeSet id="6" author="wedb">
+        <dropForeignKeyConstraint baseTableName="SEC_USER" constraintName="SEC_USER_GROUP"/>
+        <dropColumn columnName="GROUP_ID"
+                    tableName="SEC_USER"/>
+
+        <dropColumn columnName="GROUP_NAMES"
+                    tableName="SEC_USER"/>
+    </changeSet>
+
+    <changeSet id="7" author="wedb">
+        <dropForeignKeyConstraint baseTableName="BPM_PROC_ACTOR"
+                                  constraintName="FK_BPM_PROC_ACTOR_USER_ID"/>
+    </changeSet>
+    <changeSet id="8" author="wedb">
+        <dropForeignKeyConstraint baseTableName="BPM_PROC_TASK_USER_LINK"
+                                  constraintName="FK_BPTUL_USER"/>
+    </changeSet>
+    <changeSet id="9" author="wedb">
+        <dropForeignKeyConstraint baseTableName="REPORT_EXECUTION"
+                                  constraintName="FK_REPORT_EXECUTION_TO_USER"/>
+    </changeSet>
+    <changeSet id="10" author="wedb">
+        <dropIndex indexName="IDX_SEC_PRESENTATION_COMPONENT_USER"
+                   tableName="UI_TABLE_PRESENTATION"/>
+
+        <dropIndex indexName="IDX_SEC_FILTER_COMPONENT_USER"
+                   tableName="SEC_FILTER"/>
+
+        <dropIndex indexName="IDX_SEC_USER_SUBSTITUTION_USER"
+                   tableName="SEC_USER_SUBSTITUTION"/>
+    </changeSet>
+
+</databaseChangeLog>

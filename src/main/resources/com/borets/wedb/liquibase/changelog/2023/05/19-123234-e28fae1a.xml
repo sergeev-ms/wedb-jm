@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="wedb">
+        <dropIndex indexName="IDX_SYS_SENDING_MESSAGE_CREATE_TS"
+                   tableName="EMAIL_SENDING_MESSAGE"/>
+
+        <dropIndex indexName="IDX_SYS_SCHEDULED_EXECUTION_CREATE_TS"
+                   tableName="SYS_SCHEDULED_EXECUTION"/>
+
+        <dropIndex indexName="IDX_SYS_SENDING_ATTACHMENT_CREATE_TS"
+                   tableName="EMAIL_SENDING_ATTACHMENT"/>
+    </changeSet>
+    <changeSet id="2" author="wedb">
+        <dropIndex indexName="IDX_ET_TEMPLATEBLOCK_UK_NAME"
+                   tableName="EMLTMP_TEMPLATE_BLOCK"/>
+
+        <dropIndex indexName="IDX_RESOURCE_ROLE_UN_C"
+                   tableName="SEC_RESOURCE_ROLE"/>
+
+        <dropIndex indexName="IDX_REPORT_REPORT_UNIQ_NAME"
+                   tableName="REPORT_REPORT"/>
+
+        <dropIndex indexName="IDX_PERS_DASHBOARD_UK_CODE"
+                   tableName="DSHBRD_PERSISTENT_DASHBOARD"/>
+
+        <dropIndex indexName="IDX_ROW_LEVEL_ROLE_UN_C"
+                   tableName="SEC_ROW_LEVEL_ROLE"/>
+
+        <dropIndex indexName="IDX_WEDB_ACTIVITY_UNIQ_NUMBER_ACT"
+                   tableName="WEDB_ACTIVITY"/>
+
+        <dropIndex indexName="IDX_ET_BLOCKGROUP_UNIQ_NAME"
+                   tableName="EMLTMP_BLOCK_GROUP"/>
+
+        <dropIndex indexName="IDX_REPORT_GROUP_UNIQ_TITLE"
+                   tableName="REPORT_GROUP"/>
+
+        <dropIndex indexName="IDX_DASHBOARD_GROUP_UNIQ_NAME"
+                   tableName="DSHBRD_DASHBOARD_GROUP"/>
+
+        <dropIndex indexName="IDX_SYS_CATEGORY_UNIQ_NAME_ENTITY_TYPE"
+                   tableName="DYNAT_CATEGORY"/>
+
+        <dropIndex indexName="IDX_DASHBOARD_TEMGRO_UK_NAME"
+                   tableName="DSHBRD_TEMPLATE_GROUP"/>
+
+        <dropIndex indexName="IDX_CAT_ATTR_ENT_TYPE_AND_CODE"
+                   tableName="DYNAT_CATEGORY_ATTR"/>
+
+        <dropIndex indexName="IDX_ET_EMAILTEMPLATE_UK_CODE"
+                   tableName="EMLTMP_EMAIL_TEMPLATE"/>
+    </changeSet>
+</databaseChangeLog>

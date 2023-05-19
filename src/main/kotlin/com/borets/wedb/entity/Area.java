@@ -1,7 +1,6 @@
 package com.borets.wedb.entity;
 
 import com.borets.wedb.entity.enums.AreaBranchUS;
-import com.haulmont.chile.core.annotations.NamePattern;
 import com.haulmont.cuba.core.entity.BaseIntegerIdEntity;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
@@ -9,8 +8,11 @@ import io.jmix.core.metamodel.annotation.JmixEntity;
 import javax.persistence.*;
 
 @JmixEntity
-@Table(name = "WEDB_AREA", uniqueConstraints = {
-        @UniqueConstraint(name = "WEDB_AREA_UNQ", columnNames = {"NAME"})
+@Table(name = "WEDB_AREA", indexes = {
+        @Index(name = "IDX_WEDB_AREA_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_AREA_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "IDX_WEDB_AREA_UNQ", columnNames = {"NAME"})
 })
 @Entity(name = "wedb$Area")
 public class Area extends BaseIntegerIdEntity {

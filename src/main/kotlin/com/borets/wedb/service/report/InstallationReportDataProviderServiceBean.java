@@ -1,6 +1,6 @@
 package com.borets.wedb.service.report;
 
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.service.InstallationReportDataProviderService;
@@ -8,6 +8,7 @@ import com.borets.wedb.service.report.mapper.ActivityInstallToInstallationReport
 import com.borets.wedb.service.report.mapper.ReportDataMapper;
 import com.haulmont.cuba.core.global.View;
 import com.haulmont.cuba.core.global.ViewBuilder;
+import io.jmix.core.FetchPlan;
 import org.springframework.stereotype.Service;
 
 import javax.inject.Inject;
@@ -27,10 +28,10 @@ public class InstallationReportDataProviderServiceBean
         activity = dataManager.reload(activity, ViewBuilder.of(ActivityInstall.class)
                 .addView(View.LOCAL)
                 .add("fsTechnician")
-                .add("geologyFluid", vb -> vb.addView(View.LOCAL)
+                .add("geologyFluid", vb -> vb.addFetchPlan(FetchPlan.LOCAL)
                         .add("casingDetails", View.LOCAL)
                         .add("tubingDetails", View.LOCAL))
-                .add("well", vb -> vb.addView(View.LOCAL)
+                .add("well", vb -> vb.addFetchPlan(View.LOCAL)
                         .add("oilfield"))
                 .add("country")
                 .add("customer")

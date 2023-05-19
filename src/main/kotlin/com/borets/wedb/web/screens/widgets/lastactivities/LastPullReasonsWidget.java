@@ -3,11 +3,11 @@ package com.borets.wedb.web.screens.widgets.lastactivities;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.activities.ActivityPull;
 import com.borets.wedb.entity.enums.ActivityStatus;
-import com.haulmont.addon.dashboard.web.annotation.DashboardWidget;
-import com.haulmont.addon.dashboard.web.annotation.WidgetParam;
 import com.haulmont.cuba.gui.components.AbstractFrame;
 import com.haulmont.cuba.gui.data.CollectionDatasource;
 import io.jmix.core.common.util.ParamsMap;
+import io.jmix.dashboardsui.annotation.DashboardWidget;
+import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
 
 import javax.inject.Inject;

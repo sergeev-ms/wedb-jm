@@ -2,7 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         focusComponent="countriesTable"
-        extends="com/borets/addon/country/web/screens/country/country-browse.xml">
+        extends="com/borets/addon/country/screen/country/country-browse.xml">
     <data>
         <collection id="countriesDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="country-with-group"/>
     </data>
@@ -15,7 +15,4 @@
             </columns>
         </groupTable>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

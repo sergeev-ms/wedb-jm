@@ -15,10 +15,11 @@
             </loader>
         </collection>
     </data>
-    <dialogMode height="600"
-                width="800"/>
-    <layout expand="pumpSizesTable"
-            spacing="true">
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
+    <layout expand="pumpSizesTable" spacing="true">
         <cuba:cubaFilter id="filter"
                          applyTo="pumpSizesTable"
                          dataLoader="pumpSizesDl">
@@ -49,7 +50,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

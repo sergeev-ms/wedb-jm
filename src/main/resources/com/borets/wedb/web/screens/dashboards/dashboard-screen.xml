@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        xmlns:dashboard="http://schemas.haulmont.com/cubadshb/ui-component.xsd"
-        caption="msg://equipmentDashboardWindowCaption"
->
+        xmlns:dashboard="http://jmix.io/schema/dashboards/ui"
+        caption="msg://equipmentDashboardWindowCaption">
     <data>
         <collection id="countriesDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_local">
             <loader id="countriesDl">
@@ -46,7 +45,4 @@
             </tab>
         </accordion>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

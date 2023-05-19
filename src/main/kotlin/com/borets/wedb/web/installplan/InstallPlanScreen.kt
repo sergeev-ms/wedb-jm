@@ -4,30 +4,23 @@ import com.borets.wedb.entity.InstallPlan
 import com.haulmont.cuba.core.global.DataManager
 import com.haulmont.cuba.gui.screen.*
 import com.haulmont.cuba.security.global.UserSession
+import io.jmix.ui.ScreenBuilders
+import io.jmix.ui.UiComponents
+import io.jmix.ui.action.BaseAction
+import io.jmix.ui.component.*
+import io.jmix.ui.component.Calendar
+import io.jmix.ui.component.calendar.EntityCalendarEvent
+import io.jmix.ui.icon.JmixIcon
+import io.jmix.ui.model.CollectionContainer
+import io.jmix.ui.screen.*
+import io.jmix.ui.screen.OpenMode
 import java.text.SimpleDateFormat
 import java.time.temporal.ChronoUnit
 import java.util.*
 import javax.inject.Inject
-import io.jmix.ui.ScreenBuilders
-import io.jmix.ui.UiComponents
-import io.jmix.ui.component.Button
-import io.jmix.ui.component.Calendar
-import io.jmix.ui.component.ComponentContainer
-import io.jmix.ui.component.Label
-import io.jmix.ui.component.Calendar
-import io.jmix.ui.action.BaseAction
-import io.jmix.ui.component.calendar.EntityCalendarEvent
-import io.jmix.ui.icon.JmixIcon
-import io.jmix.ui.model.CollectionContainer
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.Screen
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.OpenMode
 
 @UiController("wedb_InstallPlanScreen")
 @UiDescriptor("install-plan-screen.xml")
-@LoadDataBeforeShow
 class InstallPlanScreen : Screen() {
     @Inject
     private lateinit var dataManager: DataManager
@@ -123,7 +116,7 @@ class InstallPlanScreen : Screen() {
                 val between =
                     ChronoUnit.MILLIS.between(installPlan.startDate.toInstant(), installPlan.endDate.toInstant())
                 installPlan.startDate = it.newStart
-                installPlan.endDate = Date(it.newStart.time + between)
+                installPlan.endDate = Date(it.newStart!!.time + between)
                 dataManager.commit(installPlan)
                 installPlanDc.replaceItem(installPlan)
 
@@ -131,7 +124,7 @@ class InstallPlanScreen : Screen() {
             component.addRangeSelectListener { rangeSelectEvent ->
                 screenBuilders.editor(InstallPlan::class.java, this@InstallPlanScreen)
                     .newEntity()
-                    .withLaunchMode(OpenMode.DIALOG)
+                    .withOpenMode(OpenMode.DIALOG)
                     .withInitializer {
                         it.startDate = rangeSelectEvent.start
                         it.endDate = rangeSelectEvent.end
@@ -144,7 +137,7 @@ class InstallPlanScreen : Screen() {
         private fun initBackYearBtn(): Button {
             return uiComponents.create(Button::class.java).apply {
                 styleName = "icon-only"
-                icon = CubaIcon.ANGLE_DOUBLE_LEFT.source()
+                icon = JmixIcon.ANGLE_DOUBLE_LEFT.source()
                 action = BaseAction("backYearAction")
                     .withHandler { backYear() }
             }
@@ -153,14 +146,13 @@ class InstallPlanScreen : Screen() {
         private fun initBackMonthBtn(): Button {
             return uiComponents.create(Button::class.java).apply {
                 styleName = "icon-only"
-                icon = CubaIcon.ANGLE_LEFT.source()
+                icon = JmixIcon.ANGLE_LEFT.source()
                 action = BaseAction("backMonthAction")
                     .withHandler { backMonth() }
             }
         }
 
         private fun initLabel(): Label<String> {
-            @Suppress("UnstableApiUsage")
             return uiComponents.create(Label.TYPE_STRING).apply {
                 styleName = "bold align-center"
                 alignment = Component.Alignment.MIDDLE_CENTER
@@ -172,7 +164,7 @@ class InstallPlanScreen : Screen() {
         private fun initForwardMonthBtn(): Button {
             return uiComponents.create(Button::class.java).apply {
                 styleName = "icon-only"
-                icon = CubaIcon.ANGLE_RIGHT.source()
+                icon = JmixIcon.ANGLE_RIGHT.source()
                 action = BaseAction("forwardMonthAction")
                     .withHandler { forwardMonth() }
             }
@@ -181,7 +173,7 @@ class InstallPlanScreen : Screen() {
         private fun initForwardYearBtn(): Button {
             return uiComponents.create(Button::class.java).apply {
                 styleName = "icon-only"
-                icon = CubaIcon.ANGLE_DOUBLE_RIGHT.source()
+                icon = JmixIcon.ANGLE_DOUBLE_RIGHT.source()
                 action = BaseAction("forwardYearAction")
                     .withHandler { forwardYear() }
             }

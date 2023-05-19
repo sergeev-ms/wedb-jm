@@ -1,8 +1,8 @@
 package com.borets.wedb.entity.units;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartMotor;
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartMotor;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.enums.MotorType;
 import com.borets.wedb.entity.enums.UnitMotorFrequency;
 import com.borets.wedb.entity.system.MotorSize;
@@ -12,7 +12,9 @@ import javax.persistence.*;
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_UNIT_MOTOR")
+@Table(name = "WEDB_UNIT_MOTOR", indexes = {
+        @Index(name = "IDX_WEDB_UNIT_MOTOR_UNIT_SIZE", columnList = "UNIT_SIZE_ID")
+})
 @DiscriminatorValue("60")
 @Entity(name = "wedb$UnitMotor")
 public class UnitMotor extends Unit {
@@ -46,7 +48,7 @@ public class UnitMotor extends Unit {
     @Column(name = "UNIT_CURRENT", length = 10)
     protected String unitCurrent;
 
-    @Column(name = "MOTOR_TYPE")
+    @Column(name = "MOTOR_TYPE", length = 10)
     protected String motorType;
 
     @Column(name = "FREQUENCY")

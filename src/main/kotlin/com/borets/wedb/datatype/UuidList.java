@@ -1,8 +1,8 @@
 package com.borets.wedb.datatype;
 
 import com.google.common.base.Strings;
-import com.haulmont.chile.core.annotations.JavaClass;
-import com.haulmont.chile.core.datatypes.Datatype;
+import io.jmix.core.metamodel.annotation.JavaClass;
+import io.jmix.core.metamodel.datatype.Datatype;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.annotation.Nullable;

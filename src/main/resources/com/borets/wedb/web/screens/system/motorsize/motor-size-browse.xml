@@ -15,10 +15,11 @@
             </loader>
         </collection>
     </data>
-    <dialogMode height="600"
-                width="800"/>
-    <layout expand="motorSizesTable"
-            spacing="true">
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
+    <layout expand="motorSizesTable" spacing="true">
         <cuba:cubaFilter id="filter"
                          applyTo="motorSizesTable"
                          dataLoader="motorSizesDl">
@@ -49,7 +50,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

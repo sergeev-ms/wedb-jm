@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+        <changeSet id="1" author="wedb">
+            <preConditions>
+                <tableExists tableName="DASHBOARD_DASHBOARD_GROUP"/>
+            </preConditions>
+            <sql>
+                INSERT INTO DSHBRD_DASHBOARD_GROUP
+                SELECT *
+                FROM DASHBOARD_DASHBOARD_GROUP
+            </sql>
+        </changeSet>
+    <changeSet id="2" author="wedb">
+        <preConditions>
+            <tableExists tableName="DASHBOARD_PERSISTENT_DASHBOARD"/>
+        </preConditions>
+        <sql>
+            INSERT INTO DSHBRD_PERSISTENT_DASHBOARD
+            SELECT *
+            FROM DASHBOARD_PERSISTENT_DASHBOARD
+        </sql>
+    </changeSet>
+    <changeSet id="3" author="wedb">
+        <preConditions>
+            <tableExists tableName="DASHBOARD_PERSISTENT_DASHBOARD"/>
+        </preConditions>
+        <dropTable cascadeConstraints="true"
+                   tableName="DASHBOARD_PERSISTENT_DASHBOARD"/>
+    </changeSet>
+    <changeSet id="4" author="wedb">
+        <preConditions>
+            <tableExists tableName="DASHBOARD_DASHBOARD_GROUP"/>
+        </preConditions>
+        <dropTable cascadeConstraints="true"
+                   tableName="DASHBOARD_DASHBOARD_GROUP"/>
+    </changeSet>
+    <changeSet id="5" author="wedb">
+        <preConditions>
+            <tableExists tableName="DASHBOARD_WIDGET_TEMPLATE"/>
+        </preConditions>
+        <dropTable cascadeConstraints="true"
+                   tableName="DASHBOARD_WIDGET_TEMPLATE"/>
+    </changeSet>
+    <changeSet id="6" author="wedb">
+        <preConditions>
+            <tableExists tableName="DASHBOARD_TEMPLATE_GROUP"/>
+        </preConditions>
+        <dropTable cascadeConstraints="true"
+                   tableName="DASHBOARD_TEMPLATE_GROUP"/>
+    </changeSet>
+</databaseChangeLog>

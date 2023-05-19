@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
-        >
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition">
     <data>
         <collection id="activitiesDc" class="com.borets.wedb.entity.activities.Activity" fetchPlan="activity-browse-view">
             <loader id="activitiesDl">
@@ -27,7 +26,9 @@
                reorderingAllowed="false" sortable="false" columnHeaderVisible="false" stylename="color-table">
             <columns>
                 <column id="dateAct">
-                    <formatter class="com.haulmont.cuba.gui.components.formatters.DateFormatter" format="dd.MM"/>
+                    <formatter>
+                        <date format="dd.MM"/>
+                    </formatter>
                 </column>
                 <column id="typeAct"/>
                 <column id="well.wellName" link="true"/>

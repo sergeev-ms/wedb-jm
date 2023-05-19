@@ -1,8 +1,7 @@
 package com.borets.wedb.entity;
 
 import com.borets.addon.country.entity.Country;
-import com.haulmont.chile.core.annotations.NamePattern;
-import com.haulmont.cuba.core.entity.annotation.Extends;
+import io.jmix.core.entity.annotation.ReplaceEntity;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import io.jmix.core.metamodel.annotation.NumberFormat;
 
@@ -13,9 +12,8 @@ import javax.validation.constraints.DecimalMin;
 import java.math.BigDecimal;
 
 @JmixEntity
-@Extends(Country.class)
-@NamePattern("%s|name")
-@Entity(name = "wedb$Country")
+@Entity
+@ReplaceEntity(Country.class)
 public class CountryExt extends Country implements HasGeoCoordinates {
     private static final long serialVersionUID = 5305940646885253497L;
 

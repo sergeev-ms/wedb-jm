@@ -4,23 +4,16 @@ import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.system.System;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.entity.units.Unit;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.model.CollectionPropertyContainer;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 
 @UiController("wedb_System.edit")
 @UiDescriptor("system-edit.xml")
 @EditedEntityContainer("systemDc")
-@LoadDataBeforeShow
 public class SystemEdit extends StandardEditor<System> {
     @Inject
     private ScreenBuilders screenBuilders;

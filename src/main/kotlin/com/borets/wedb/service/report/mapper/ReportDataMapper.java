@@ -1,6 +1,6 @@
 package com.borets.wedb.service.report.mapper;
 
-import com.borets.addon.pn.entity.*;
+import com.borets.addons.pna.entity.*;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.enums.UnitOwner;
 import com.borets.wedb.entity.system.SystemUnit;

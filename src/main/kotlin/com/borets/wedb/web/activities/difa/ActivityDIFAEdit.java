@@ -32,7 +32,6 @@ import java.util.Set;
 @UiController("wedb$ActivityDIFA.edit")
 @UiDescriptor("activity-difa-edit.xml")
 @EditedEntityContainer("activityDc")
-@LoadDataBeforeShow
 public class ActivityDIFAEdit extends ActivityEdit<ActivityDIFA> {
     @Inject
     private UiComponents uiComponents;

@@ -5,13 +5,16 @@
     <data>
         <collection id="installPlanDc" class="com.borets.wedb.entity.InstallPlan">
             <fetchPlan extends="_local">
-                <property name="well" fetchPlan="_minimal"/>
+                <property name="well" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader id="installPlanDl">
                 <query><![CDATA[select e from wedb_InstallPlan e order by e.startDate desc]]></query>
             </loader>
         </collection>
     </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout spacing="true" expand="calContainer">
         <cuba:cubaFilter id="filter" dataLoader="installPlanDl" columnsCount="4" useMaxResults="false"
                          windowCaptionUpdateEnabled="false">
@@ -36,7 +39,4 @@
                       stylename="table-bordered"/>
         </vbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

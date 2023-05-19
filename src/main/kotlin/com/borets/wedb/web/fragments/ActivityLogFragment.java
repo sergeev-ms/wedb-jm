@@ -2,19 +2,15 @@ package com.borets.wedb.web.fragments;
 
 import com.borets.wedb.entity.ActivityLog;
 import com.borets.wedb.entity.activities.Activity;
-import com.haulmont.cuba.gui.components.AbstractAction;
-import com.haulmont.cuba.gui.data.GroupInfo;
 import io.jmix.core.Messages;
 import io.jmix.core.metamodel.datatype.DatatypeFormatter;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.AbstractAction;
 import io.jmix.ui.component.Component;
 import io.jmix.ui.component.GroupTable;
+import io.jmix.ui.component.data.GroupInfo;
 import io.jmix.ui.model.CollectionContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.ScreenFragment;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 

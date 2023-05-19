@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        caption="msg://caption"
->
+        caption="msg://caption">
     <layout expand="mtbfStatisticWidget">
         <fragment id="mtbfStatisticWidget" screen="wedb_MtbfStatisticWidget"/>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

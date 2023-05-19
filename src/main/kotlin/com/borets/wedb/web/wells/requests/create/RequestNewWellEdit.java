@@ -1,39 +1,27 @@
 package com.borets.wedb.web.wells.requests.create;
 
-import com.borets.wedb.beans.BpmScreenHelper;
 import com.borets.wedb.entity.*;
-import com.borets.wedb.entity.User;
 import com.borets.wedb.entity.enums.*;
 import com.borets.wedb.helper.WellDwhExcelHelper;
-import com.borets.wedb.service.BpmHelperService;
 import com.borets.wedb.web.wells.ConvertGeoScreen;
-import com.haulmont.bpm.entity.ProcActor;
-import com.haulmont.bpm.entity.ProcInstance;
-import com.haulmont.bpm.gui.procactionsfragment.ProcActionsFragment;
-import com.haulmont.chile.core.datatypes.Datatype;
 import com.haulmont.chile.core.datatypes.Datatypes;
-import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.PersistenceHelper;
-import com.haulmont.cuba.gui.util.OperationResult;
 import com.haulmont.cuba.security.global.UserSession;
-import io.jmix.core.common.util.ParamsMap;
+import io.jmix.core.DataManager;
+import io.jmix.core.metamodel.datatype.Datatype;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.BaseAction;
 import io.jmix.ui.component.EntityPicker;
 import io.jmix.ui.component.HasValue;
 import io.jmix.ui.model.InstanceLoader;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.StandardOutcome;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
-import org.apache.commons.compress.utils.Sets;
+import io.jmix.ui.screen.*;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 
 import javax.inject.Inject;
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.text.ParseException;
@@ -59,13 +47,16 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
     private Logger log;
     @Inject
     private DataManager dataManager;
-    @Inject
-    private BpmScreenHelper bpmScreenHelper;
+//    @Inject
+//    private BpmScreenHelper bpmScreenHelper;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Inject
     private InstanceLoader<RequestNewWell> wellDl;
-    @Inject
-    private ProcActionsFragment procActionsFragment;
+//    @Inject
+//    private ProcActionsFragment procActionsFragment;
 
     @Subscribe
     public void onAfterInit(AfterInitEvent event) {
@@ -77,8 +68,8 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
                             .withAfterCloseListener(e -> {
                                 if (WINDOW_COMMIT_AND_CLOSE_ACTION.equals(e.getCloseAction())) {
                                     final MathContext mc = new MathContext(19);
-                                    getEditedEntity().setWellCoordinateLatitude(BigDecimal.valueOf(e.getScreen().getLat()).round(mc));
-                                    getEditedEntity().setWellCoordinateLongitude(BigDecimal.valueOf(e.getScreen().getLon()).round(mc));
+                                    getEditedEntity().setWellCoordinateLatitude(BigDecimal.valueOf(e.getSource().getLat()).round(mc));
+                                    getEditedEntity().setWellCoordinateLongitude(BigDecimal.valueOf(e.getSource().getLon()).round(mc));
                                 }
                             })
                             .show();
@@ -96,8 +87,9 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
             return;
         if (event.getValue() == null || !"USA".equals(getEditedEntity().getCountry().getCode()))
             return;
+
         final Optional<WellDwhExcel> wellOp = dataManager.load(WellDwhExcel.class)
-                .query("select e from wedb$WellDwhExcel e where e.apiNumber = :wellId")
+                .query("select e from wedb_WellDwhExcel e where e.apiNumber = :wellId")
                 .parameter("wellId", event.getValue())
                 .optional();
         if (wellOp.isPresent()) {
@@ -109,7 +101,7 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
             getEditedEntity().setWellName(wellDwhExcel.getWellName());
             final Optional<Customer> customerOp = dataManager.load(Customer.class)
                     .query("select e from wedb$Customer e where e.name = :customerName")
-                    .setParameters(ParamsMap.of("customerName", wellDwhExcel.getCustomerName()))
+                    .parameter("customerName", wellDwhExcel.getCustomerName())
                     .optional();
             customerOp.ifPresent(getEditedEntity()::setCustomer);
 
@@ -176,7 +168,7 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
     private void onCountryFieldValueChange(EntityPicker.ValueChangeEvent<CountryExt> event) {
         if (PersistenceHelper.isNew(getEditedEntity()))
             initDefaultValues();
-        initProcActionFrame();
+//        initProcActionFrame();
     }
 
     private void initDefaultValues() {
@@ -217,29 +209,29 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
         }
     }
 
-    private void initProcActionFrame() {
-        final boolean isApproved = WellRequestStatus.APPROVED.equals(getEditedEntity().getRequestStatus());
-        final String processCode = processCodes.getOrDefault(getEditedEntity().getCountry().getCode(), DEFAULT_PROCESS_CODE);
-        procActionsFragment.initializer()
-                .standard()
-                .setButtonWidth("150")
-                .setStartProcessEnabled(!isApproved)
-                .setAfterCompleteTaskListener(() -> {
-                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Task completed").show();
-                    this.close(StandardOutcome.COMMIT);
-                })
-                .setBeforeStartProcessPredicate(() -> {
-                    if (commitChanges().equals(OperationResult.success())) {
-                        final ProcInstance procInstance = procActionsFragment.getProcInstance();
-                        final ProcActor initiator = bpmScreenHelper.createProcActor(BpmHelperService.INITIATOR, processCode, procInstance, userSession.getUser());
-                        procInstance.setProcActors(Sets.newHashSet(initiator));
-                        return true;
-                    } else return false;
-                })
-                .setAfterStartProcessListener(() -> {
-                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Process started").show();
-                    this.close(StandardOutcome.COMMIT);
-                })
-                .init(processCode, getEditedEntity());
-    }
+//    private void initProcActionFrame() {
+//        final boolean isApproved = WellRequestStatus.APPROVED.equals(getEditedEntity().getRequestStatus());
+//        final String processCode = processCodes.getOrDefault(getEditedEntity().getCountry().getCode(), DEFAULT_PROCESS_CODE);
+//        procActionsFragment.initializer()
+//                .standard()
+//                .setButtonWidth("150")
+//                .setStartProcessEnabled(!isApproved)
+//                .setAfterCompleteTaskListener(() -> {
+//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Task completed").show();
+//                    this.close(StandardOutcome.COMMIT);
+//                })
+//                .setBeforeStartProcessPredicate(() -> {
+//                    if (commitChanges().equals(OperationResult.success())) {
+//                        final ProcInstance procInstance = procActionsFragment.getProcInstance();
+//                        final ProcActor initiator = bpmScreenHelper.createProcActor(BpmHelperService.INITIATOR, processCode, procInstance, userSession.getUser());
+//                        procInstance.setProcActors(Sets.newHashSet(initiator));
+//                        return true;
+//                    } else return false;
+//                })
+//                .setAfterStartProcessListener(() -> {
+//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Process started").show();
+//                    this.close(StandardOutcome.COMMIT);
+//                })
+//                .init(processCode, getEditedEntity());
+//    }
 }

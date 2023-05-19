@@ -7,11 +7,10 @@ import com.borets.wedb.entity.enums.UnitVisualCheck;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.web.activities.activity.edit.ActivityEdit;
 import com.borets.wedb.web.screens.system.systemunit.SystemUnitLookup;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.core.Messages;
 import io.jmix.core.common.util.ParamsMap;
 import io.jmix.ui.UiComponents;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.action.list.AddAction;
 import io.jmix.ui.action.list.ExcludeAction;
 import io.jmix.ui.component.ComboBox;
@@ -19,11 +18,7 @@ import io.jmix.ui.component.Table;
 import io.jmix.ui.component.data.value.ContainerValueSource;
 import io.jmix.ui.model.CollectionPropertyContainer;
 import io.jmix.ui.navigation.Route;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -35,7 +30,6 @@ import java.util.stream.Collectors;
 @UiController("wedb$ActivityTesting.edit")
 @UiDescriptor("activity-testing-edit.xml")
 @EditedEntityContainer("activityDc")
-@LoadDataBeforeShow
 public class ActivityTestingEdit extends ActivityEdit<ActivityTesting> {
     @Inject
     private UiComponents uiComponents;

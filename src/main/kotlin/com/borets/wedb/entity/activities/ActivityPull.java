@@ -4,15 +4,17 @@ import com.borets.wedb.constraints.CheckTrialUnitsVisualCheck;
 import com.borets.wedb.entity.Employee;
 import com.borets.wedb.entity.enums.ActivityPullReason;
 import com.borets.wedb.entity.enums.ActivityType;
-import com.haulmont.cuba.core.global.validation.groups.UiCrossFieldChecks;
 import io.jmix.core.metamodel.annotation.JmixEntity;
+import io.jmix.core.validation.group.UiCrossFieldChecks;
 
 import javax.persistence.*;
 import java.util.Date;
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_ACTIVITY_PULL")
+@Table(name = "WEDB_ACTIVITY_PULL", indexes = {
+        @Index(name = "IDX_WEDB_ACTIVITY_PULL_FS_TECHNICIAN", columnList = "FS_TECHNICIAN_ID")
+})
 @Entity(name = "wedb$ActivityPull")
 @CheckTrialUnitsVisualCheck(groups = UiCrossFieldChecks.class)
 public class ActivityPull extends Activity {

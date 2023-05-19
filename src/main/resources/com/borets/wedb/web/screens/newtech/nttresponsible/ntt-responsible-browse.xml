@@ -7,8 +7,8 @@
     <data readOnly="true">
         <collection id="nTTResponsiblesDc" class="com.borets.wedb.entity.newtech.NTTResponsible">
             <fetchPlan extends="_local">
-                <property name="country" fetchPlan="_minimal"/>
-                <property name="user" fetchPlan="_minimal"/>
+                <property name="country" fetchPlan="_instance_name"/>
+                <property name="user" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader id="nTTResponsiblesDl">
                 <query>
@@ -18,6 +18,9 @@
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="nTTResponsiblesTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="nTTResponsiblesTable" dataLoader="nTTResponsiblesDl">
             <properties include=".*"/>
@@ -44,7 +47,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

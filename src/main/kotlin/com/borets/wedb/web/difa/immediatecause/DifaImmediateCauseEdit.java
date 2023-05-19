@@ -10,6 +10,5 @@ import io.jmix.ui.screen.UiDescriptor;
 @UiController("wedb$DifaImmediateCause.edit")
 @UiDescriptor("difa-immediate-cause-edit.xml")
 @EditedEntityContainer("difaImmediateCauseDc")
-@LoadDataBeforeShow
 public class DifaImmediateCauseEdit extends StandardEditor<DifaImmediateCause> {
 }

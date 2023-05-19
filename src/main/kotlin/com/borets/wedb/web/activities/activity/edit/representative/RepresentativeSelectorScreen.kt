@@ -3,28 +3,23 @@ package com.borets.wedb.web.activities.activity.edit.representative
 import com.borets.wedb.entity.activities.Activity
 import com.borets.wedb.entity.activities.representative.ClientRepresentative
 import com.haulmont.cuba.gui.components.*
-import javax.inject.Inject
 import io.jmix.core.LoadContext
 import io.jmix.ui.UiComponents
-import io.jmix.ui.component.Table
-import io.jmix.ui.component.Component
-import io.jmix.ui.component.TextField
+import io.jmix.ui.action.Action
 import io.jmix.ui.action.BaseAction
+import io.jmix.ui.component.Component
+import io.jmix.ui.component.LinkButton
+import io.jmix.ui.component.Table
+import io.jmix.ui.component.TextField
 import io.jmix.ui.component.data.value.ContainerValueSource
 import io.jmix.ui.icon.JmixIcon
 import io.jmix.ui.model.CollectionPropertyContainer
 import io.jmix.ui.model.DataContext
 import io.jmix.ui.model.InstanceContainer
 import io.jmix.ui.model.InstanceLoader
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.EditedEntityContainer
-import io.jmix.ui.screen.StandardEditor
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.MapScreenOptions
-import io.jmix.ui.screen.Install
+import io.jmix.ui.screen.*
 import io.jmix.ui.screen.Target
-import io.jmix.ui.screen.Target
+import javax.inject.Inject
 
 @UiController("wedb_RepresentativeSelectorScreen")
 @UiDescriptor("representative-selector-screen.xml")
@@ -86,7 +81,7 @@ class RepresentativeSelectorScreen : StandardEditor<Activity>() {
     @Install(to = "clientRepresentativesTable.removeRow", subject = "columnGenerator")
     private fun clientRepresentativesDgRemoveRowColumnGenerator(clientRepresentative: ClientRepresentative): Component {
         return uiComponents.create(LinkButton::class.java).apply {
-            this.icon = CubaIcon.TRASH.source()
+            this.icon = JmixIcon.TRASH.source()
             this.action = BaseAction("removeRow").withHandler {
                 dataContext.remove(clientRepresentative)
                 clientRepresentativesDc.mutableItems.remove(clientRepresentative)

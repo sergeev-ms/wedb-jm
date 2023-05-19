@@ -40,8 +40,8 @@
                 <action id="edit" type="edit"/>
                 <action id="remove" type="remove"/>
                 <action id="excel" type="excelExport"/>
-                <action id="openInInspector" type="openInEntityInspector"/>
-                <action id="copyUrlAction" type="copyUrlAction"/>
+<!--                <action id="openInInspector" type="openInEntityInspector"/>-->
+<!--                <action id="copyUrlAction" type="copyUrlAction"/>-->
             </actions>
             <columns>
                 <column id="country"/>
@@ -79,7 +79,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

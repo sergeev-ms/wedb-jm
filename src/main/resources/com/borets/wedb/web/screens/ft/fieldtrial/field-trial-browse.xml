@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        caption="msg://fieldTrialBrowse.caption" focusComponent="fieldTrialsTable"
->
+        caption="msg://fieldTrialBrowse.caption" focusComponent="fieldTrialsTable">
     <data readOnly="true">
         <collection id="fieldTrialsDc" class="com.borets.wedb.entity.ft.FieldTrial">
             <fetchPlan extends="_local">
-                <property name="country" fetchPlan="_minimal"/>
-                <property name="customer" fetchPlan="_minimal"/>
-                <property name="well" fetchPlan="_minimal"/>
-                <property name="technologyType" fetchPlan="_minimal"/>
+                <property name="country" fetchPlan="_instance_name"/>
+                <property name="customer" fetchPlan="_instance_name"/>
+                <property name="well" fetchPlan="_instance_name"/>
+                <property name="technologyType" fetchPlan="_instance_name"/>
                 <property name="createTs"/>
                 <property name="createdBy"/>
             </fetchPlan>
@@ -21,6 +20,9 @@
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="fieldTrialsTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="fieldTrialsTable" dataLoader="fieldTrialsDl">
             <properties include=".*"/>
@@ -55,7 +57,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

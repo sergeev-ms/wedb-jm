@@ -1,8 +1,8 @@
 package com.borets.wedb.entity.units;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartDrive;
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartDrive;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.enums.UnitPanelType;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 

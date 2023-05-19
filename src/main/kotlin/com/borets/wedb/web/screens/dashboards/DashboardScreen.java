@@ -1,25 +1,19 @@
 package com.borets.wedb.web.screens.dashboards;
 
 import com.borets.wedb.entity.CountryExt;
-import com.haulmont.addon.dashboard.gui.components.DashboardFrame;
-import com.haulmont.addon.dashboard.model.Parameter;
-import com.haulmont.addon.dashboard.model.paramtypes.EntityParameterValue;
-import com.haulmont.addon.dashboard.model.paramtypes.ListEntitiesParameterValue;
 import com.haulmont.cuba.core.global.View;
 import com.haulmont.cuba.gui.components.TokenList;
 import io.jmix.core.Metadata;
+import io.jmix.dashboards.model.parameter.Parameter;
+import io.jmix.dashboards.model.parameter.type.EntityListParameterValue;
+import io.jmix.dashboards.model.parameter.type.EntityParameterValue;
+import io.jmix.dashboardsui.component.Dashboard;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.component.Accordion;
 import io.jmix.ui.component.Button;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.ScreenOptions;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 import org.apache.commons.collections4.CollectionUtils;
 
 import javax.inject.Inject;
@@ -49,7 +43,7 @@ public class DashboardScreen extends Screen {
     @Inject
     private TokenList<CountryExt> countryMultiFiled;
     @Inject
-    private DashboardFrame dash;
+    private Dashboard dash;
 
     @Subscribe
     public void onInit(InitEvent event) {
@@ -95,10 +89,12 @@ public class DashboardScreen extends Screen {
         parameter.setAlias("countries");
         parameter.setName("Countries");
         final List<EntityParameterValue> entityParameterValues = countries.stream()
-                .map(country -> new EntityParameterValue(metadata.getClassNN(country.getClass()).getName(), country.getId().toString(), View.MINIMAL))
+                .map(country -> new EntityParameterValue(metadata.getClass(country.getClass()).getName(), country.getId().toString(), View.MINIMAL))
                 .collect(Collectors.toList());
-        final ListEntitiesParameterValue listEntitiesParameterValue = new ListEntitiesParameterValue(entityParameterValues);
-        parameter.setParameterValue(listEntitiesParameterValue);
+
+        final EntityListParameterValue listEntitiesParameterValue = new EntityListParameterValue(entityParameterValues);
+        parameter.setValue(listEntitiesParameterValue);
+
         dash.setXmlParameters(Collections.singletonList(parameter));
         return true;
     }

@@ -2,26 +2,25 @@ package com.borets.wedb.web.location.pad;
 
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Pad;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.model.CollectionLoader;
-import io.jmix.ui.screen.LookupComponent;
-import io.jmix.ui.screen.StandardLookup;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 
 @UiController("wedb$Pad.browse")
 @UiDescriptor("pad-browse.xml")
 @LookupComponent("padsTable")
-@LoadDataBeforeShow
 public class PadBrowse extends StandardLookup<Pad> {
     @Inject
+    private ScreenBuilders screenBuilders;
+
+    @Inject
     private CollectionLoader<Pad> padsDl;
+    @Inject
+    private GroupTable<Pad> padsTable;
 
     private CountryExt country;
 
@@ -38,11 +37,7 @@ public class PadBrowse extends StandardLookup<Pad> {
         padsDl.load();
     }
 
-    @Inject
-    private ScreenBuilders screenBuilders;
 
-    @Inject
-    private GroupTable<Pad> padsTable;
 
     @Subscribe("padsTable.create")
     private void onReservoirsTableCreate(Action.ActionPerformedEvent event) {

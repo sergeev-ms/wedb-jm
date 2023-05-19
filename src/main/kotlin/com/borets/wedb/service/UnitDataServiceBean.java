@@ -2,7 +2,7 @@ package com.borets.wedb.service;
 
 import com.borets.wedb.entity.units.Unit;
 import com.borets.wedb.listeners.entity.UnitEntityListener;
-import com.haulmont.cuba.core.global.DataManager;
+import io.jmix.core.DataManager;
 import io.jmix.core.LoadContext;
 import org.springframework.stereotype.Service;
 

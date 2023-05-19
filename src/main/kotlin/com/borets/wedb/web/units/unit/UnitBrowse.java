@@ -6,23 +6,14 @@ import com.borets.wedb.entity.units.*;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
 import com.haulmont.cuba.core.global.DataManager;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.core.Metadata;
 import io.jmix.core.common.util.ParamsMap;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
-import io.jmix.ui.screen.DialogMode;
-import io.jmix.ui.screen.LookupComponent;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.ScreenOptions;
-import io.jmix.ui.screen.StandardLookup;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 import java.util.List;
@@ -32,7 +23,6 @@ import java.util.Map;
 @UiController("wedb$Unit.browse")
 @UiDescriptor("unit-browse.xml")
 @LookupComponent("unitsTable")
-@LoadDataBeforeShow
 public class UnitBrowse extends StandardLookup<Unit> {
     @Inject
     private ScreenBuilders screenBuilders;

@@ -2,26 +2,25 @@ package com.borets.wedb.web.location.oilfield;
 
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Oilfield;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.model.CollectionLoader;
-import io.jmix.ui.screen.LookupComponent;
-import io.jmix.ui.screen.StandardLookup;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 
 @UiController("wedb$Oilfield.browse")
 @UiDescriptor("oilfield-browse.xml")
 @LookupComponent("oilfieldsTable")
-@LoadDataBeforeShow
 public class OilfieldBrowse extends StandardLookup<Oilfield> {
     @Inject
+    private ScreenBuilders screenBuilders;
+
+    @Inject
     private CollectionLoader<Oilfield> oilfieldsDl;
+    @Inject
+    private GroupTable<Oilfield> oilfieldsTable;
 
     private CountryExt country;
 
@@ -38,11 +37,6 @@ public class OilfieldBrowse extends StandardLookup<Oilfield> {
         oilfieldsDl.load();
     }
 
-    @Inject
-    private ScreenBuilders screenBuilders;
-
-    @Inject
-    private GroupTable<Oilfield> oilfieldsTable;
 
     @Subscribe("oilfieldsTable.create")
     private void onReservoirsTableCreate(Action.ActionPerformedEvent event) {

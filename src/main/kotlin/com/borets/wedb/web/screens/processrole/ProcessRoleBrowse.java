@@ -10,6 +10,5 @@ import io.jmix.ui.screen.UiDescriptor;
 @UiController("wedb_ProcessRole.browse")
 @UiDescriptor("process-role-browse.xml")
 @LookupComponent("processRolesTable")
-@LoadDataBeforeShow
 public class ProcessRoleBrowse extends StandardLookup<ProcessRole> {
 }

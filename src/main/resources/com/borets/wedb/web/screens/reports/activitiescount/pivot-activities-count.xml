@@ -13,6 +13,9 @@
             </loader>
         </collection>
     </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="pivot">
         <buttonsPanel>
             <button id="excelAction" caption="mainMsg://actions.Excel" icon="EXCEL_ACTION"/>
@@ -76,7 +79,4 @@
             </chart:hiddenProperties>
         </chart:pivotTable>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

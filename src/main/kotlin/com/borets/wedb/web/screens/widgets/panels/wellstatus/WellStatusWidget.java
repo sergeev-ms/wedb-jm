@@ -2,9 +2,9 @@ package com.borets.wedb.web.screens.widgets.panels.wellstatus;
 
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.service.WidgetDataService;
-import com.haulmont.addon.dashboard.web.annotation.DashboardWidget;
-import com.haulmont.addon.dashboard.web.annotation.WidgetParam;
 import io.jmix.core.metamodel.datatype.DatatypeFormatter;
+import io.jmix.dashboardsui.annotation.DashboardWidget;
+import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
 import io.jmix.ui.component.Label;
 import io.jmix.ui.screen.ScreenFragment;

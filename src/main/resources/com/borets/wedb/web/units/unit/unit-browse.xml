@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://browseCaption"
-        focusComponent="unitsTable"
->
+        focusComponent="unitsTable">
     <data readOnly="true">
         <collection id="unitsDc"
                     class="com.borets.wedb.entity.units.Unit"
@@ -13,8 +12,10 @@
             </loader>
         </collection>
     </data>
-    <layout expand="unitsTable"
-            spacing="true">
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
+    <layout expand="unitsTable" spacing="true">
         <cuba:cubaFilter id="filter"
                          applyTo="unitsTable"
                          dataLoader="unitsDl">
@@ -28,9 +29,9 @@
                 <action id="edit" type="edit"/>
                 <action id="remove" type="remove"/>
                 <action id="usage" trackSelection="true" enable="true" caption="Show Usages"/>
-                <action id="newTrackingAction" trackSelection="true" caption="msg://newTrackingAction"/>
-                <action id="openInInspector" type="openInEntityInspector"/>
-                <action id="attachmentsAction" type="openAttachmentList"/>
+                <action id="newTrackingAction" trackSelection="true" caption="msg://com.borets.wedb.web.units/newTrackingAction"/>
+<!--                <action id="openInInspector" type="openInEntityInspector"/>-->
+<!--                <action id="attachmentsAction" type="openAttachmentList"/>-->
             </actions>
             <columns>
                 <column id="unitType"/>
@@ -70,7 +71,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

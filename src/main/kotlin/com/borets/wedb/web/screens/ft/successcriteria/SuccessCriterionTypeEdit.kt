@@ -10,5 +10,4 @@ import io.jmix.ui.screen.StandardEditor
 @UiController("wedb_SuccessCriterionType.edit")
 @UiDescriptor("success-criteria-type-edit.xml")
 @EditedEntityContainer("successCriteriaDc")
-@LoadDataBeforeShow
 class SuccessCriteriaEdit : StandardEditor<SuccessCriterionType>()

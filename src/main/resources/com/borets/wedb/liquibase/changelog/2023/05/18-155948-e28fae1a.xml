@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_LDAP_CONFIG"/>
+    </changeSet>
+    <changeSet id="2"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_MATCHING_RULE_ROLE_LINK"/>
+    </changeSet>
+    <changeSet id="3" author="wedb">
+        <dropAllForeignKeyConstraints baseTableName="LDAP_MATCHING_RULE"/>
+        <dropAllForeignKeyConstraints baseTableName="LDAP_MATCHING_RULE_ORDER"/>
+        <dropAllForeignKeyConstraints baseTableName="LDAP_MATCHING_RULE_STATUS"/>
+        <dropAllForeignKeyConstraints baseTableName="LDAP_SIMPLE_RULE_CONDITION"/>
+        <dropAllForeignKeyConstraints baseTableName="LDAP_USER_ATTRIBUTE"/>
+        <dropAllForeignKeyConstraints baseTableName="LDAP_USER_SYNCHRONIZATION_LOG"/>
+    </changeSet>
+    <changeSet id="4"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_MATCHING_RULE_STATUS"/>
+    </changeSet>
+    <changeSet id="5"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_MATCHING_RULE_ORDER"/>
+    </changeSet>
+    <changeSet id="6"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_SIMPLE_RULE_CONDITION"/>
+    </changeSet>
+    <changeSet id="7"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_USER_SYNCHRONIZATION_LOG"/>
+    </changeSet>
+    <changeSet id="8"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_USER_ATTRIBUTE"/>
+    </changeSet>
+    <changeSet id="9"
+               author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="LDAP_MATCHING_RULE"/>
+    </changeSet>
+</databaseChangeLog>

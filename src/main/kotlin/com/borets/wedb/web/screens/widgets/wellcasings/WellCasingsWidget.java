@@ -2,16 +2,16 @@ package com.borets.wedb.web.screens.widgets.wellcasings;
 
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.service.WidgetDataService;
-import com.haulmont.addon.dashboard.web.annotation.DashboardWidget;
-import com.haulmont.addon.dashboard.web.annotation.WidgetParam;
-import com.haulmont.charts.gui.amcharts.model.CreditsPosition;
-import com.haulmont.charts.gui.amcharts.model.Legend;
-import com.haulmont.charts.gui.amcharts.model.MarkerType;
-import com.haulmont.charts.gui.components.charts.PieChart;
-import com.haulmont.charts.gui.data.ListDataProvider;
-import com.haulmont.charts.gui.data.MapDataItem;
 import com.haulmont.cuba.gui.components.AbstractFrame;
+import io.jmix.charts.component.PieChart;
+import io.jmix.charts.model.MarkerType;
+import io.jmix.charts.model.legend.Legend;
+import io.jmix.charts.model.settings.CreditsPosition;
+import io.jmix.dashboardsui.annotation.DashboardWidget;
+import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
+import io.jmix.ui.data.impl.ListDataProvider;
+import io.jmix.ui.data.impl.MapDataItem;
 
 import javax.inject.Inject;
 import java.util.List;

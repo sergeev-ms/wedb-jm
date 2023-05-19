@@ -1,6 +1,6 @@
 package com.borets.wedb.web.screens.newtech.tracker;
 
-import com.borets.addon.pn.entity.Part;
+import com.borets.addons.pna.entity.Part;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.newtech.TechType;
 import com.borets.wedb.entity.newtech.Tracker;
@@ -9,26 +9,14 @@ import com.borets.wedb.entity.units.Unit;
 import com.borets.wedb.helper.UnitPartLinks;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.gui.Dialogs;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.core.MetadataTools;
 import io.jmix.core.QueryUtils;
 import io.jmix.core.TimeSource;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.DialogAction;
-import io.jmix.ui.component.Button;
-import io.jmix.ui.component.DateField;
-import io.jmix.ui.component.EntitySuggestionField;
-import io.jmix.ui.component.Label;
-import io.jmix.ui.component.ValidationException;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.component.*;
+import io.jmix.ui.screen.*;
 import org.apache.commons.lang3.BooleanUtils;
 
 import javax.inject.Inject;
@@ -39,7 +27,6 @@ import java.util.Map;
 @UiController("wedb_Tracker.edit")
 @UiDescriptor("tracker-edit.xml")
 @EditedEntityContainer("trackerDc")
-@LoadDataBeforeShow
 public class TrackerEdit extends StandardEditor<Tracker> {
     @Inject
     private DataManager dataManager;
@@ -89,7 +76,7 @@ public class TrackerEdit extends StandardEditor<Tracker> {
 
     @Subscribe
     public void onInit(InitEvent event) {
-        unitField.setEnterActionHandler(searchString -> {
+        unitField.setEnterPressHandler(pressEvent -> {
             final Part part = getEditedEntity().getPart();
             if (part != null) {
                 final Class<? extends Unit> unitClass = UnitPartLinks.getUnitClass(part.getClass());
@@ -98,7 +85,7 @@ public class TrackerEdit extends StandardEditor<Tracker> {
                             .newEntity(dataManager.create(unitClass))
                             .withInitializer(unit -> {
                                 unit.setCountry(getEditedEntity().getCountry());
-                                unit.setSerialNumber(searchString);
+                                unit.setSerialNumber(pressEvent.getText());
                                 unit.setPartNumber(getEditedEntity().getPart());
                                 unit.setPartDescription(getEditedEntity().getPart().getName());
                             })
@@ -175,7 +162,7 @@ public class TrackerEdit extends StandardEditor<Tracker> {
     }
 
     private void setStatusAndCommit(TrackerStatus shipping) {
-        dialogs.createOptionDialog(Dialogs.MessageType.CONFIRMATION)
+        dialogs.createOptionDialog()
                 .withCaption(messageBundle.getMessage("confirmationDialog.caption"))
                 .withMessage(messageBundle.getMessage("confirmationDialog.message"))
                 .withActions(
@@ -201,7 +188,7 @@ public class TrackerEdit extends StandardEditor<Tracker> {
 
     @Subscribe("noUpdatesBtn")
     public void onNoUpdatesBtnClick(Button.ClickEvent event) {
-        dialogs.createOptionDialog(Dialogs.MessageType.CONFIRMATION)
+        dialogs.createOptionDialog()
                 .withCaption(messageBundle.getMessage("noUpdatesDialog.caption"))
                 .withMessage(messageBundle.getMessage("noUpdatesDialog.message"))
                 .withActions(

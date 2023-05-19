@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="wedb">
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_ACTOR"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_ATTACHMENT"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_ATTACHMENT_TYPE"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_DEFINITION"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_INSTANCE"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_MODEL"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_ROLE"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_TASK"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_PROC_TASK_USER_LINK"/>
+        <dropAllForeignKeyConstraints baseTableName="BPM_STENCIL_SET"/>
+    </changeSet>
+
+    <changeSet id="2" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_ACTOR"/>
+    </changeSet>
+
+    <changeSet id="3" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_ATTACHMENT"/>
+    </changeSet>
+
+    <changeSet id="4" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_ATTACHMENT_TYPE"/>
+    </changeSet>
+
+    <changeSet id="5" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_DEFINITION"/>
+    </changeSet>
+
+    <changeSet id="6" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_INSTANCE"/>
+    </changeSet>
+
+    <changeSet id="7" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_MODEL"/>
+    </changeSet>
+
+    <changeSet id="8" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_ROLE"/>
+    </changeSet>
+
+    <changeSet id="9" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_TASK"/>
+    </changeSet>
+
+    <changeSet id="10" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_PROC_TASK_USER_LINK"/>
+    </changeSet>
+
+    <changeSet id="11" author="wedb">
+        <dropTable cascadeConstraints="true" tableName="BPM_STENCIL_SET"/>
+    </changeSet>
+
+</databaseChangeLog>

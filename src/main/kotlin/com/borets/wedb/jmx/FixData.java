@@ -5,7 +5,7 @@ import com.borets.wedb.entity.system.System;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.haulmont.cuba.core.global.CommitContext;
 import com.haulmont.cuba.core.global.DataManager;
-import io.jmix.core.EntitySet;
+import com.haulmont.cuba.core.global.EntitySet;
 import io.jmix.core.security.Authenticated;
 import org.springframework.stereotype.Component;
 

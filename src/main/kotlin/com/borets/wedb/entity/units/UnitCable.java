@@ -1,12 +1,11 @@
 package com.borets.wedb.entity.units;
 
 import com.borets.addon.mu.datatypes.Length;
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartCable;
-import com.borets.addon.pn.entity.PartType;
-import io.jmix.core.metamodel.annotation.DependsOnProperties;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartCable;
+import com.borets.addons.pna.entity.PartType;
 import io.jmix.core.metamodel.annotation.JmixEntity;
-import io.jmix.core.metamodel.annotation.JmixProperty;
+import io.jmix.core.metamodel.annotation.PropertyDatatype;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -37,9 +36,8 @@ public class UnitCable extends Unit {
     @Column(name = "VOLTAGE", length = 10)
     protected String voltage;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "CABLE_LENGTH", precision = 19, scale = 2)
+    @PropertyDatatype(Length.NAME)
+    @Column(name = "CABLE_LENGTH")
     protected BigDecimal cableLength;
 
     @Column(name = "CABLE_NUM_OF_SPLICES")

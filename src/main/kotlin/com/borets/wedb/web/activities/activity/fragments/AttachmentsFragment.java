@@ -1,21 +1,17 @@
 package com.borets.wedb.web.activities.activity.fragments;
 
 import com.haulmont.cuba.core.entity.FileDescriptor;
-import com.haulmont.cuba.gui.components.Action;
+import com.haulmont.cuba.core.global.FileStorageException;
 import com.haulmont.cuba.gui.export.ExportDisplay;
 import com.haulmont.cuba.gui.upload.FileUploadingAPI;
-import io.jmix.core.FileStorageException;
 import io.jmix.ui.Notifications;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.component.FileMultiUploadField;
 import io.jmix.ui.component.Table;
 import io.jmix.ui.component.UploadField;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.DataContext;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.ScreenFragment;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 import javax.inject.Named;

@@ -1,12 +1,7 @@
 package com.borets.wedb.web.screens.widgets.mtbf;
 
 import com.borets.wedb.entity.CountryExt;
-import io.jmix.ui.screen.DialogMode;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 import java.util.List;

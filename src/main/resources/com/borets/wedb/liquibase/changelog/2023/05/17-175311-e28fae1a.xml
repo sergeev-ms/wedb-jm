@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="wedb">
+        <dropIndex indexName="WEDB_BASIN_UNQ" tableName="WEDB_BASIN"/>
+        <addUniqueConstraint columnNames="NAME"
+                             constraintName="IDX_WEDB_BASIN_UNQ"
+                             tableName="WEDB_BASIN"/>
+    </changeSet>
+    <changeSet id="2" author="wedb">
+        <dropIndex indexName="WEDB_DISTRICT_UNQ" tableName="WEDB_DISTRICT"/>
+        <addUniqueConstraint columnNames="NAME"
+                             constraintName="IDX_WEDB_DISTRICT_UNQ"
+                             tableName="WEDB_DISTRICT"/>
+    </changeSet>
+    <changeSet id="3" author="wedb">
+        <dropIndex indexName="WEDB_OILFIELD_UNQ" tableName="WEDB_OILFIELD"/>
+        <addUniqueConstraint columnNames="NAME"
+                             constraintName="IDX_WEDB_OILFIELD_UNQ"
+                             tableName="WEDB_OILFIELD"/>
+    </changeSet>
+
+    <changeSet id="4" author="wedb">
+        <dropIndex indexName="WEDB_PAD_UNQ" tableName="WEDB_PAD"/>
+        <addUniqueConstraint columnNames="NAME"
+                             constraintName="WEDB_PAD_UNQ"
+                             tableName="WEDB_PAD"/>
+    </changeSet>
+
+    <changeSet id="5" author="wedb">
+        <dropIndex indexName="WEDB_RESERVOIR_UNQ" tableName="WEDB_RESERVOIR"/>
+        <addUniqueConstraint columnNames="NAME"
+                             constraintName="IDX_WEDB_RESERVOIR_UNQ"
+                             tableName="WEDB_RESERVOIR"/>
+    </changeSet>
+</databaseChangeLog>

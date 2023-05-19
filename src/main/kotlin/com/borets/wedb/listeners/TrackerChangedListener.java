@@ -1,13 +1,13 @@
 package com.borets.wedb.listeners;
 
 import com.borets.wedb.entity.newtech.Tracker;
-import com.haulmont.chile.core.model.MetaClass;
 import com.haulmont.cuba.core.TransactionalDataManager;
 import com.haulmont.cuba.core.app.UniqueNumbersAPI;
 import com.haulmont.cuba.core.app.events.EntityChangedEvent;
 import com.haulmont.cuba.core.app.events.EntityPersistingEvent;
 import io.jmix.core.Metadata;
 import io.jmix.core.TimeSource;
+import io.jmix.core.metamodel.model.MetaClass;
 import org.apache.commons.compress.utils.Sets;
 import org.slf4j.Logger;
 import org.springframework.context.event.EventListener;

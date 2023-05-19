@@ -2,11 +2,11 @@ package com.borets.wedb.core.beans;
 
 import com.borets.wedb.entity.User;
 import com.borets.wedb.entity.newtech.NTTResponsible;
-import com.haulmont.addon.emailtemplates.core.EmailTemplatesAPI;
-import com.haulmont.addon.emailtemplates.exceptions.ReportParameterTypeChangedException;
-import com.haulmont.addon.emailtemplates.exceptions.TemplateNotFoundException;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.View;
+import io.jmix.emailtemplates.EmailTemplates;
+import io.jmix.emailtemplates.exception.ReportParameterTypeChangedException;
+import io.jmix.emailtemplates.exception.TemplateNotFoundException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
@@ -19,7 +19,7 @@ public class NttReminderServiceBean implements NttReminderService {
     @Inject
     private DataManager dataManager;
     @Inject
-    private EmailTemplatesAPI emailTemplatesAPI;
+    private EmailTemplates emailTemplates;
     @Inject
     private Logger log;
 
@@ -38,8 +38,8 @@ public class NttReminderServiceBean implements NttReminderService {
         final String email = user.getEmail();
         if (StringUtils.isNotEmpty(email)) {
             try {
-                emailTemplatesAPI.buildFromTemplate(templateCode)
-                        .setBodyParameter("username", user.getName())
+                emailTemplates.buildFromTemplate(templateCode)
+                        .setBodyParameter("username", user.getDisplayName())
                         .setTo(user.getEmail())
                         .sendEmailAsync();
             } catch (TemplateNotFoundException e) {
@@ -49,7 +49,7 @@ public class NttReminderServiceBean implements NttReminderService {
                 log.debug(ExceptionUtils.getStackTrace(e));
             }
         } else {
-            log.warn("The email of user {} is empty", user.getLogin());
+            log.warn("The email of user {} is empty", user.getUsername());
         }
     }
 }

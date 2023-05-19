@@ -1,7 +1,7 @@
 package com.borets.wedb.service;
 
+import com.haulmont.cuba.core.global.LoadContext;
 import io.jmix.core.Entity;
-import io.jmix.core.LoadContext;
 
 import javax.annotation.Nullable;
 import java.util.List;

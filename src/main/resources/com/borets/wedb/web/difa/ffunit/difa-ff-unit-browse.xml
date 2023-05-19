@@ -15,10 +15,11 @@
             </loader>
         </collection>
     </data>
-    <dialogMode height="600"
-                width="800"/>
-    <layout expand="difaFfUnitsTable"
-            spacing="true">
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
+    <layout expand="difaFfUnitsTable" spacing="true">
         <cuba:cubaFilter id="filter"
                          applyTo="difaFfUnitsTable"
                          dataLoader="difaFfUnitsDl">
@@ -48,7 +49,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

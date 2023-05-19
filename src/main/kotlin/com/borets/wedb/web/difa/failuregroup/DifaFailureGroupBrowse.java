@@ -10,6 +10,5 @@ import io.jmix.ui.screen.UiDescriptor;
 @UiController("wedb$DifaFailureGroup.browse")
 @UiDescriptor("difa-failure-group-browse.xml")
 @LookupComponent("difaFailureGroupsTable")
-@LoadDataBeforeShow
 public class DifaFailureGroupBrowse extends StandardLookup<DifaFailureGroup> {
 }

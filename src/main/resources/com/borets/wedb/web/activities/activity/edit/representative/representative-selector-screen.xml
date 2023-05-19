@@ -15,7 +15,7 @@
     <dialogMode width="800" height="600"/>
     <layout expand="clientRepresentativesTable" spacing="true">
         <table id="clientRepresentativesTable" dataContainer="clientRepresentativesDc" columnControlVisible="false"
-               width="100%" settingsEnabled="false">
+               width="100%">
             <actions>
                 <action id="create" icon="ADD_ACTION" caption="msg://create.caption"/>
                 <action id="remove" icon="REMOVE_ACTION" trackSelection="true" caption="msg://remove.caption"/>
@@ -34,7 +34,4 @@
             <button action="windowClose"/>
         </buttonsPanel>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

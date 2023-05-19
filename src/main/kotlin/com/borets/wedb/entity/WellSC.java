@@ -9,6 +9,7 @@ import io.jmix.core.DeletePolicy;
 import io.jmix.core.Metadata;
 import io.jmix.core.entity.annotation.OnDelete;
 import io.jmix.core.metamodel.annotation.Composition;
+import io.jmix.core.metamodel.annotation.JmixEntity;
 import io.jmix.core.metamodel.annotation.NumberFormat;
 
 import javax.annotation.PostConstruct;
@@ -19,6 +20,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 @MappedSuperclass
+@JmixEntity
 public class WellSC extends BaseUuidEntity implements Creatable, HasGeoCoordinates {
     private static final long serialVersionUID = -3222184997848610317L;
 

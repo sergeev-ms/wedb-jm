@@ -1,15 +1,11 @@
 package com.borets.wedb.web.activities.activity.edit;
 
-import com.borets.wedb.beans.BpmScreenHelper;
 import com.borets.wedb.entity.*;
-import com.borets.wedb.entity.User;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.entity.activities.representative.ClientRepresentative;
-import com.borets.wedb.entity.enums.ActivityStatus;
 import com.borets.wedb.entity.enums.ActivityType;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
-import com.borets.wedb.service.BpmHelperService;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
 import com.borets.wedb.web.activities.activity.crew.CrewSelectorScreen;
 import com.borets.wedb.web.activities.activity.edit.representative.RepresentativeSelectorScreen;
@@ -17,19 +13,17 @@ import com.borets.wedb.web.contract.ContractBrowse;
 import com.borets.wedb.web.customer.CustomerBrowse;
 import com.borets.wedb.web.servicefacility.ServiceFacilityBrowse;
 import com.borets.wedb.web.wells.well.WellBrowse;
-import com.haulmont.bpm.entity.ProcActor;
-import com.haulmont.bpm.entity.ProcInstance;
-import com.haulmont.bpm.gui.procactionsfragment.ProcActionsFragment;
 import com.haulmont.cuba.core.global.Configuration;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.View;
-import com.haulmont.cuba.gui.components.*;
-import com.haulmont.cuba.gui.util.OperationResult;
+import com.haulmont.cuba.gui.components.LookupPickerField;
+import com.haulmont.cuba.gui.components.PickerField;
 import com.haulmont.cuba.security.global.UserSession;
-import com.haulmont.reports.gui.actions.EditorPrintFormAction;
 import io.jmix.core.MetadataTools;
+import io.jmix.reportsui.action.list.EditorPrintFormAction;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.action.BaseAction;
 import io.jmix.ui.component.Button;
 import io.jmix.ui.component.Component;
@@ -39,18 +33,12 @@ import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceLoader;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.StandardOutcome;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @UiDescriptor("activity-edit.xml")
@@ -65,11 +53,7 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     @Inject
     protected DataContext dataContext;
     @Inject
-    protected BpmScreenHelper bpmScreenHelper;
-    @Inject
     protected Notifications notifications;
-    @Inject
-    protected BpmHelperService bpmHelperService;
     @Inject
     protected UserSession userSession;
     @Inject
@@ -84,9 +68,9 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     @Inject
     protected CollectionLoader<Well> wellDl;
 
-    @SuppressWarnings("ScreenControllerInjects")
-    @Inject
-    protected ProcActionsFragment procActionsFragment;
+//    @SuppressWarnings("ScreenControllerInjects")
+//    @Inject
+//    protected ProcActionsFragment procActionsFragment;
     @Inject
     protected Label<String> windowCaption;
     @Inject
@@ -124,7 +108,7 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
             wellDl.setParameter("country", event.getValue());
             wellDl.load();
 
-            initProcActionFrame();
+//            initProcActionFrame();
         }
     }
 
@@ -273,42 +257,42 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     protected void initPrintReportBtn() {
         final Component printActivityBtn = getWindow().getComponent("printActivityBtn");
         if (printActivityBtn instanceof Button) {
-            ((Button) printActivityBtn).setAction(new EditorPrintFormAction(this, null));
+            ((Button) printActivityBtn).setAction(new EditorPrintFormAction("printActivity"));
         }
     }
 
-    protected void initProcActionFrame() {
-        final boolean isApproved = ActivityStatus.APPROVED.equals(getEditedEntity().getState());
-        procActionsFragment.initializer()
-                .standard()
-                .setButtonWidth("150")
-                .setStartProcessEnabled(!isApproved)
-                .setAfterCompleteTaskListener(() -> {
-                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Task Completed");
-                    this.close(StandardOutcome.COMMIT);
-                })
-                .setBeforeStartProcessPredicate(() -> {
-                    if (commitChanges().equals(OperationResult.success())) {
-                        final ProcInstance procInstance = procActionsFragment.getProcInstance();
-                        final List<ProcActor> roleList = new ArrayList<>();
-                        final ProcActor initiator = bpmScreenHelper.createProcActor(BpmHelperService.INITIATOR, PROCESS_CODE, procInstance, userSession.getUser());
-                        roleList.add(initiator);
-                        final String roleCode = BpmScreenHelper.getRoleCode(getEditedEntity().getCountry().getCode());
-                        final List<User> approvers = bpmHelperService.getUsersByRoleName(roleCode);
-                        approvers.forEach(user -> {
-                            final ProcActor procActor = bpmScreenHelper.createProcActor("procRole_Approver", PROCESS_CODE, procInstance, user);
-                            roleList.add(procActor);
-                        });
-                        procInstance.setProcActors(new HashSet<>(roleList));
-                        return true;
-                    } else return false;
-                })
-                .setAfterStartProcessListener(() -> {
-                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Process started").show();
-                    this.close(StandardOutcome.COMMIT);
-                })
-                .init(PROCESS_CODE, getEditedEntity());
-    }
+//    protected void initProcActionFrame() {
+//        final boolean isApproved = ActivityStatus.APPROVED.equals(getEditedEntity().getState());
+//        procActionsFragment.initializer()
+//                .standard()
+//                .setButtonWidth("150")
+//                .setStartProcessEnabled(!isApproved)
+//                .setAfterCompleteTaskListener(() -> {
+//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Task Completed");
+//                    this.close(StandardOutcome.COMMIT);
+//                })
+//                .setBeforeStartProcessPredicate(() -> {
+//                    if (commitChanges().equals(OperationResult.success())) {
+//                        final ProcInstance procInstance = procActionsFragment.getProcInstance();
+//                        final List<ProcActor> roleList = new ArrayList<>();
+//                        final ProcActor initiator = bpmScreenHelper.createProcActor(BpmHelperService.INITIATOR, PROCESS_CODE, procInstance, userSession.getUser());
+//                        roleList.add(initiator);
+//                        final String roleCode = BpmScreenHelper.getRoleCode(getEditedEntity().getCountry().getCode());
+//                        final List<User> approvers = bpmHelperService.getUsersByRoleName(roleCode);
+//                        approvers.forEach(user -> {
+//                            final ProcActor procActor = bpmScreenHelper.createProcActor("procRole_Approver", PROCESS_CODE, procInstance, user);
+//                            roleList.add(procActor);
+//                        });
+//                        procInstance.setProcActors(new HashSet<>(roleList));
+//                        return true;
+//                    } else return false;
+//                })
+//                .setAfterStartProcessListener(() -> {
+//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Process started").show();
+//                    this.close(StandardOutcome.COMMIT);
+//                })
+//                .init(PROCESS_CODE, getEditedEntity());
+//    }
 
     protected abstract Set<ActivityType> getLookupTypeSet();
 

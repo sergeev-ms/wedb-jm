@@ -1,8 +1,7 @@
 package com.borets.wedb.entity.units;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartType;
-import com.borets.wedb.config.WedbGlobalConfig;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.constraints.CheckUnitUniqueSerial;
 import com.borets.wedb.entity.ActivityLog;
 import com.borets.wedb.entity.CompletionToolType;
@@ -14,32 +13,37 @@ import com.borets.wedb.entity.enums.UnitOwner;
 import com.borets.wedb.entity.enums.UnitStatus;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.haulmont.cuba.core.entity.StandardEntity;
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents;
-import com.haulmont.cuba.core.global.*;
-import com.haulmont.cuba.core.global.validation.groups.UiCrossFieldChecks;
+import com.haulmont.cuba.core.global.AppBeans;
+import com.haulmont.cuba.core.global.Configuration;
+import io.jmix.core.DataManager;
 import io.jmix.core.Messages;
 import io.jmix.core.entity.annotation.Listeners;
 import io.jmix.core.metamodel.annotation.DependsOnProperties;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import io.jmix.core.metamodel.annotation.JmixProperty;
+import io.jmix.core.validation.group.UiCrossFieldChecks;
+import io.jmix.data.DdlGeneration;
 
 import javax.annotation.PostConstruct;
 import javax.persistence.*;
 import java.util.Collection;
 import java.util.List;
 import java.util.StringJoiner;
+import java.util.UUID;
 
+@DdlGeneration(unmappedConstraints = {"FK_WEDB_UNIT_ON_PART_NUMBER"})
 @JmixEntity
-@DdlGeneration(unmappedColumns = {"PART_NUMBER_ID"})
 @Listeners("wedb_UnitEntityListener")
-@PublishEntityChangedEvents
 @CheckUnitUniqueSerial(groups = UiCrossFieldChecks.class)
 @DiscriminatorValue("0")
-@DiscriminatorColumn(name = "DTYPE", discriminatorType = DiscriminatorType.INTEGER)
+@DiscriminatorColumn(discriminatorType = DiscriminatorType.INTEGER)
 @Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "WEDB_UNIT", indexes = {
-        @Index(name = "IDX_WEDB_UNIT_PART_NUMBER", columnList = "PART_NUMBER_ID")
+        @Index(name = "IDX_WEDB_UNIT_PART_NUMBER", columnList = "PART_NUMBER_ID"),
+        @Index(name = "IDX_WEDB_UNIT_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_UNIT_MANUFACTURER", columnList = "MANUFACTURER_ID"),
+        @Index(name = "IDX_WEDB_UNIT_ADDITIONAL_TYPE", columnList = "ADDITIONAL_TYPE_ID")
 })
 @Entity(name = "wedb$Unit")
 public abstract class Unit extends StandardEntity {
@@ -84,31 +88,30 @@ public abstract class Unit extends StandardEntity {
     @OneToMany(mappedBy = "unit")
     private Collection<SystemUnit> systemUnits;
 
-    @DependsOnProperties(value = "systemUnits")
-    @JmixProperty
-    @Transient
-    private Integer own;
-
-    @DependsOnProperties(value = "systemUnits")
-    @JmixProperty
-    @Transient
-    private String unitCondition;
-
-    @DependsOnProperties(value = "systemUnits")
-    @JmixProperty
-    @Transient
-    private Integer runlife;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ADDITIONAL_TYPE_ID")
     private CompletionToolType additionalType;
 
-    @DependsOnProperties(value = {"unitType", "additionalType"})
+    @DependsOnProperties({"systemUnits"})
     @JmixProperty
     @Transient
+    private Integer own;
+
+    @DependsOnProperties({"systemUnits"})
+    @JmixProperty
+    @Transient
+    private String unitCondition;
+
+    @DependsOnProperties({"systemUnits"})
+    @JmixProperty
+    @Transient
+    private Integer runlife;
+
+    @DependsOnProperties(value = {"unitType", "additionalType"})
+    @JmixProperty
     public String getUnionType() {
         if (getUnitType() != null) {
-            final Messages messages = AppBeans.get(Messages.NAME, Messages.class);
+            final Messages messages = AppBeans.get(Messages.class);
             final StringJoiner joiner = new StringJoiner(" - ");
             joiner.add(messages.getMessage(getUnitType()));
             if (getAdditionalType() != null) {
@@ -118,6 +121,7 @@ public abstract class Unit extends StandardEntity {
         }
         return null;
     }
+
 
     public String getPartNumberString() {
         return partNumberString;
@@ -164,14 +168,17 @@ public abstract class Unit extends StandardEntity {
         setUnitType(getType());
         setStatus(UnitStatus.READY);
 
-        final List<CountryExt> countries = dataManager.secure()
+        final List<CountryExt> countries = dataManager
                 .load(CountryExt.class)
+                .all()
                 .list();
         if (countries.size() == 1) {
             setCountry(countries.get(0));
         }
+        final UUID manufacturerId = UUID.fromString(com.borets.wedb.AppBeans.applicationContext.getEnvironment()
+                .getProperty("wedb.references.manufacturers.boretsId"));
         dataManager.load(Manufacturer.class)
-                .id(configuration.getConfig(WedbGlobalConfig.class).getBoretsManufacturerId())
+                .id(manufacturerId)
                 .optional()
                 .ifPresent(this::setManufacturer);
     }

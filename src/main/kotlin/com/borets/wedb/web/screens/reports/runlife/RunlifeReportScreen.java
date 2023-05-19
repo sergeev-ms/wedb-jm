@@ -2,30 +2,32 @@ package com.borets.wedb.web.screens.reports.runlife;
 
 import com.borets.wedb.entity.system.System;
 import com.borets.wedb.service.RunlifeService;
-import com.haulmont.charts.gui.amcharts.model.*;
-import com.haulmont.charts.gui.components.charts.SerialChart;
-import com.haulmont.charts.gui.data.ContainerDataProvider;
-import com.haulmont.charts.gui.data.DataProvider;
-import com.haulmont.charts.gui.data.ListDataProvider;
-import com.haulmont.charts.gui.data.MapDataItem;
-import com.haulmont.cuba.gui.screen.*;
+import io.jmix.charts.component.SerialChart;
+import io.jmix.charts.model.Position;
+import io.jmix.charts.model.axis.CategoryAxis;
+import io.jmix.charts.model.axis.ValueAxis;
+import io.jmix.charts.model.cursor.Cursor;
+import io.jmix.charts.model.export.Export;
+import io.jmix.charts.model.graph.Graph;
+import io.jmix.charts.model.graph.GraphType;
+import io.jmix.charts.model.legend.Legend;
+import io.jmix.charts.model.legend.LegendPosition;
 import io.jmix.core.Metadata;
 import io.jmix.core.entity.KeyValueEntity;
+import io.jmix.ui.data.DataProvider;
+import io.jmix.ui.data.impl.ContainerDataProvider;
+import io.jmix.ui.data.impl.ListDataProvider;
+import io.jmix.ui.data.impl.MapDataItem;
 import io.jmix.ui.model.CollectionChangeType;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.KeyValueCollectionContainer;
 import io.jmix.ui.navigation.Route;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.Target;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@LoadDataBeforeShow
 @Route("runlife-statistic")
 @UiController("wedb_RunlifeReportScreen")
 @UiDescriptor("runlife-report-screen.xml")

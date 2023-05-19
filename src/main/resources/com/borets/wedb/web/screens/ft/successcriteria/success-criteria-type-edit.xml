@@ -10,6 +10,9 @@
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="successCriteriaDc">
             <column width="550px">
@@ -24,7 +27,4 @@
             <button id="closeBtn" action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

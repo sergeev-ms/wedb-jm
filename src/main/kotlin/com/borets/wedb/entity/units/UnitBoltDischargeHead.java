@@ -1,8 +1,8 @@
 package com.borets.wedb.entity.units;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartBoltDischargeHead;
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartBoltDischargeHead;
+import com.borets.addons.pna.entity.PartType;
 import io.jmix.core.metamodel.annotation.DependsOnProperties;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;

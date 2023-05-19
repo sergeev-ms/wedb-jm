@@ -8,7 +8,7 @@
             <collection id="casingDetailsDc" property="casingDetails"/>
             <collection id="tubingDetailsDc" property="tubingDetails"/>
             <loader id="wellGeologyFluidDl"/>
-            <fetchPlan extends="_minimal">
+            <fetchPlan extends="_instance_name">
                 <property name="casingDetails" fetchPlan="_local"/>
                 <property name="tubingDetails" fetchPlan="_local"/>
             </fetchPlan>
@@ -18,7 +18,7 @@
     <layout expand="editActions" spacing="true">
         <groupBox caption="msg://casingDetailGb.caption">
             <table id="casingDetailTable" dataContainer="casingDetailsDc" columnControlVisible="false"
-                   width="100%" height="200" settingsEnabled="false">
+                   width="100%" height="200">
                 <actions>
                     <action id="create" icon="ADD_ACTION" caption="msg://create.caption"/>
                     <action id="remove" icon="REMOVE_ACTION" trackSelection="true" caption="msg://remove.caption"/>
@@ -37,7 +37,7 @@
         </groupBox>
         <groupBox caption="msg://tubingDetailGb.caption">
             <table id="tubingDetailTable" dataContainer="tubingDetailsDc" columnControlVisible="false"
-                   width="100%" height="200" settingsEnabled="false">
+                   width="100%" height="200">
                 <actions>
                     <action id="create" icon="ADD_ACTION" caption="msg://create.caption"/>
                     <action id="remove" icon="REMOVE_ACTION" trackSelection="true" caption="msg://remove.caption"/>
@@ -58,7 +58,4 @@
             <button id="closeBtn" action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

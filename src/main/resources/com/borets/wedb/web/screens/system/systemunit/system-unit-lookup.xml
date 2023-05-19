@@ -9,7 +9,7 @@
                     class="com.borets.wedb.entity.system.SystemUnit">
             <fetchPlan extends="_local">
                 <property name="unit" fetchPlan="_local">
-                    <property name="partNumber" fetchPlan="_minimal"/>
+                    <property name="partNumber" fetchPlan="_instance_name"/>
                 </property>
             </fetchPlan>
             <loader id="systemUnitsDl">
@@ -49,7 +49,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

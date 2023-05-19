@@ -1,9 +1,7 @@
 package com.borets.wedb.core;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.wedb.config.EmailTemplateConfig;
+import com.borets.addons.pna.entity.Part;
 import com.borets.wedb.entity.*;
-import com.borets.wedb.entity.User;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.entity.enums.UnitStatus;
@@ -12,17 +10,19 @@ import com.borets.wedb.entity.system.System;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.entity.units.Unit;
 import com.google.common.base.Strings;
-import com.haulmont.addon.emailtemplates.core.EmailTemplatesAPI;
-import com.haulmont.addon.emailtemplates.exceptions.ReportParameterTypeChangedException;
-import com.haulmont.addon.emailtemplates.exceptions.TemplateNotFoundException;
 import com.haulmont.cuba.core.TransactionalDataManager;
-import com.haulmont.cuba.core.app.EmailerConfig;
 import io.jmix.core.TimeSource;
 import io.jmix.email.EmailInfo;
 import io.jmix.email.Emailer;
+import io.jmix.email.EmailerProperties;
+import io.jmix.emailtemplates.EmailTemplates;
+import io.jmix.emailtemplates.exception.ReportParameterTypeChangedException;
+import io.jmix.emailtemplates.exception.TemplateNotFoundException;
+import io.jmix.ui.navigation.WebUrlRouting;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.inject.Inject;
@@ -44,15 +44,14 @@ public class ActivityListenerHelper {
     @Inject
     private TimeSource timeSource;
     @Inject
-    private EmailTemplatesAPI emailTemplatesAPI;
+    private EmailTemplates emailTemplatesAPI;
     @Inject
-    private EmailTemplateConfig emailTemplateConfig;
-    @Inject
-    private EmailerConfig emailerConfig;
+    private EmailerProperties emailerConfig;
     @Inject
     private Emailer emailerAPI;
-    @Inject
-    private EntityWebLinks entityWebLinks;
+
+    @Autowired
+    private WebUrlRouting urlRouting;
 
     public void changeUnitsStatus(@NotNull System system, @NotNull UnitStatus unitStatus) {
         system.getSystemUnits().stream()
@@ -154,7 +153,7 @@ public class ActivityListenerHelper {
     public void setRootActivity(Activity activity) {
         final ActivityInstall rootActivity = getRootActivity(activity);
         log.info("New RootActivity is: {}", rootActivity);
-        activity.setValue("rootActivity", rootActivity, true);
+        activity.setRootActivity(rootActivity);
     }
 
     private ActivityInstall getRootActivity(Activity activity) {
@@ -216,14 +215,14 @@ public class ActivityListenerHelper {
         if (Optional.ofNullable(crl).orElse(0) != 0 && Optional.ofNullable(trl).orElse(0) != 0)
             ratio = crl.floatValue() / trl.floatValue();
         try {
-            EmailInfo emailInfo = emailTemplatesAPI.buildFromTemplate(emailTemplateConfig.getTrackingEmailTemplateCode())
+            EmailInfo emailInfo = emailTemplatesAPI.buildFromTemplate("trackerTemplate") //hardcoded now
                     .setFrom(emailerConfig.getFromAddress())
                     .setBodyParameter("unit", unit)
-                    .setBodyParameter("unitLink", entityWebLinks.getEditLink(unit))
+                    .setBodyParameter("unitLink", urlRouting.getRouteGenerator().getEditorRoute(unit))
                     .setBodyParameter("activity", activity)
-                    .setBodyParameter("activityLink", entityWebLinks.getEditLink(activity))
+                    .setBodyParameter("activityLink", urlRouting.getRouteGenerator().getEditorRoute(activity))
                     .setBodyParameter("ratio", ratio)
-                    .setBodyParameter("trackingLink", entityWebLinks.getEditLink(tracking))
+                    .setBodyParameter("trackingLink", urlRouting.getRouteGenerator().getEditorRoute(tracking))
                     .setBodyParameter("tracking", tracking)
                     .setBodyParameter("crl", crl)
                     .setBodyParameter("trl", trl)

@@ -1,8 +1,8 @@
 package com.borets.wedb.web.activities.install;
 
+import com.borets.addon.mu.app.MeasurementUnitsBean;
 import com.borets.addon.mu.entity.MeasurementUnit;
 import com.borets.addon.mu.entity.MuType;
-import com.borets.addon.mu.service.MeasurementService;
 import com.borets.wedb.entity.*;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.entity.enums.*;
@@ -12,19 +12,14 @@ import com.borets.wedb.web.activities.activity.fragments.ActivityUnitsFragment;
 import com.borets.wedb.web.employee.EmployeeBrowse;
 import com.borets.wedb.web.wells.well.WellBrowse;
 import com.haulmont.cuba.core.global.*;
-import com.haulmont.cuba.gui.components.*;
+import io.jmix.core.FetchPlan;
 import io.jmix.core.common.util.ParamsMap;
+import io.jmix.core.entity.EntityValues;
 import io.jmix.ui.Notifications;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.action.list.CreateAction;
 import io.jmix.ui.action.list.RemoveAction;
-import io.jmix.ui.component.ComboBox;
-import io.jmix.ui.component.EntityComboBox;
-import io.jmix.ui.component.EntityPicker;
-import io.jmix.ui.component.HasValue;
-import io.jmix.ui.component.LinkButton;
-import io.jmix.ui.component.Table;
-import io.jmix.ui.component.TextField;
-import io.jmix.ui.component.ValidationException;
+import io.jmix.ui.component.*;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.CollectionPropertyContainer;
@@ -34,6 +29,7 @@ import io.jmix.ui.screen.EditedEntityContainer;
 import io.jmix.ui.screen.Subscribe;
 import io.jmix.ui.screen.UiController;
 import io.jmix.ui.screen.UiDescriptor;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -49,12 +45,12 @@ import java.util.Set;
 public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
     @Inject
     private UserSessionSource userSessionSource;
-    @Inject
-    private MeasurementService measurementService;
+
+    @Autowired
+    private MeasurementUnitsBean measurementUnitsBean;
     @Inject
     private Security security;
 
-    @SuppressWarnings("ScreenControllerInjects")
     @Inject
     private ActivityUnitsFragment unitsFragment;
 
@@ -102,16 +98,17 @@ public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
     @Inject
     private LinkButton addCrewMemberBtn;
 
-    private final View wellViewToCopyFrom = ViewBuilder.of(Well.class)
+    private final FetchPlan wellViewToCopyFrom = ViewBuilder.of(Well.class)
             .addView(View.LOCAL)
             .add("serviceFacility", View.MINIMAL)
             .add("customer", View.MINIMAL)
             .add("country", View.LOCAL)
             .add("geologyFluid", vb ->
-                    vb.addView(View.LOCAL)
+                    vb.addFetchPlan(View.LOCAL)
                             .add("casingDetails", View.LOCAL)
                             .add("tubingDetails", View.LOCAL))
             .build();
+
 
 
     @Override
@@ -200,21 +197,21 @@ public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
             Well well = ((Well) e.getValue());
             if (well != null) {
                 well = dataManager.reload(well, wellViewToCopyFrom);
-                for (String attrName : attrNamesToCopy) {
-                    getEditedEntity().setValue(attrName, well.getValue(attrName), true);
+                for (String property : attrNamesToCopy) {
+                    EntityValues.setValue(getEditedEntity(), property, EntityValues.getValue(well, property), true);
                 }
                 for (String property : WellGeologyFluid.getPropertiesList()) {
-                    getEditedEntity().getGeologyFluid().setValue(property, well.getGeologyFluid().getValue(property));
+                    EntityValues.setValue(getEditedEntity().getGeologyFluid(), property, EntityValues.getValue(well.getGeologyFluid(), property), true);
                 }
 
                 syncCasingDetailsFromWell(well.getGeologyFluid());
                 syncTubingDetailsFromWell(well.getGeologyFluid());
 
             } else {
-                attrNamesToCopy.forEach(attrName ->
-                        getEditedEntity().setValue(attrName, null, true));
+                attrNamesToCopy.forEach(property ->
+                        EntityValues.setValue(getEditedEntity(), property, null, true));
                 for (String property : WellGeologyFluid.getPropertiesList()) {
-                    getEditedEntity().getGeologyFluid().setValue(property, null);
+                    EntityValues.setValue(getEditedEntity().getGeologyFluid(), property, null, true);
                 }
             }
         });
@@ -355,7 +352,7 @@ public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
     }
 
     private void setCaptionsForFields() {
-        MeasurementUnit measurementUnit = measurementService.getMeasurementUnit(MuType.LENGTH);
+        MeasurementUnit measurementUnit = measurementUnitsBean.getMeasurementUnit(MuType.LENGTH);
         String caption = settingDepthField.getCaption();
         if (caption != null) {
             settingDepthField.setCaption(String.format(caption, measurementUnit != null ? measurementUnit.getName() : null));

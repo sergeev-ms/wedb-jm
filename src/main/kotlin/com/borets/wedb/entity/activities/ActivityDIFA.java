@@ -14,7 +14,12 @@ import javax.persistence.*;
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_ACTIVITY_DIFA")
+@Table(name = "WEDB_ACTIVITY_DIFA", indexes = {
+        @Index(name = "IDX_WEDB_ACTIVITY_DIFA_FF_UNIT", columnList = "FF_UNIT_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_DIFA_FAILURE_GROUP", columnList = "FAILURE_GROUP_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_DIFA_IMMEDIATE_CAUSE", columnList = "IMMEDIATE_CAUSE_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_DIFA_ROOT_CAUSE", columnList = "ROOT_CAUSE_ID")
+})
 @Entity(name = "wedb$ActivityDIFA")
 public class ActivityDIFA extends Activity {
     private static final long serialVersionUID = 2680330921565819989L;
@@ -23,18 +28,18 @@ public class ActivityDIFA extends Activity {
     @JoinColumn(name = "FF_UNIT_ID")
     protected DifaFfUnit ffUnit;
 
-    @Lookup(type = LookupType.DROPDOWN, actions = {"clear"})
     @ManyToOne(fetch = FetchType.LAZY)
+    @Lookup(type = LookupType.DROPDOWN, actions = {"clear"})
     @JoinColumn(name = "FAILURE_GROUP_ID")
     protected DifaFailureGroup failureGroup;
 
-    @Lookup(type = LookupType.DROPDOWN, actions = {"clear"})
     @ManyToOne(fetch = FetchType.LAZY)
+    @Lookup(type = LookupType.DROPDOWN, actions = {"clear"})
     @JoinColumn(name = "IMMEDIATE_CAUSE_ID")
     protected DifaImmediateCause immediateCause;
 
-    @Lookup(type = LookupType.DROPDOWN)
     @ManyToOne(fetch = FetchType.LAZY)
+    @Lookup(type = LookupType.DROPDOWN)
     @JoinColumn(name = "ROOT_CAUSE_ID")
     protected DifaRootCause rootCause;
 

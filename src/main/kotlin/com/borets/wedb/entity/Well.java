@@ -20,10 +20,21 @@ import java.util.List;
 import java.util.Map;
 
 @JmixEntity
-@Table(name = "WEDB_WELL")
+@Table(name = "WEDB_WELL", indexes = {
+        @Index(name = "IDX_WEDB_WELL_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_WELL_CUSTOMER", columnList = "CUSTOMER_ID"),
+        @Index(name = "IDX_WEDB_WELL_ON_AREA", columnList = "AREA_ID"),
+        @Index(name = "IDX_WEDB_WELL_ON_BASIN", columnList = "BASIN_ID"),
+        @Index(name = "IDX_WEDB_WELL_ON_DISTRICT", columnList = "DISTRICT_ID"),
+        @Index(name = "IDX_WEDB_WELL_ON_OILFIELD", columnList = "OILFIELD_ID"),
+        @Index(name = "IDX_WEDB_WELL_ON_PAD", columnList = "PAD_ID"),
+        @Index(name = "IDX_WEDB_WELL_ON_RESERVOIR", columnList = "RESERVOIR_ID"),
+        @Index(name = "IDX_WEDB_WELL_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID"),
+})
 @Entity(name = "wedb$Well")
 public class Well extends WellSC implements Versioned, SoftDelete, Updatable {
     private static final long serialVersionUID = -8502437265782840040L;
+
     private static final Map<WellStatus, String> wellStatusMarkerMap = Map.of(
             WellStatus.READY, "VAADIN/images/marker-dot-grey-25.png",
             WellStatus.INSTALLED, "VAADIN/images/marker-dot-yellow-25.png",

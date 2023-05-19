@@ -2,12 +2,11 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://unitDetailedBrowse.caption"
-        focusComponent="unitsTable"
->
+        focusComponent="unitsTable">
     <data readOnly="true">
         <collection id="unitsDc" class="com.borets.wedb.entity.system.SystemUnit">
             <fetchPlan extends="_local">
-                <property name="system" fetchPlan="_minimal">
+                <property name="system" fetchPlan="_instance_name">
                     <property name="country"/>
                     <property name="well"/>
                     <property name="install">
@@ -23,7 +22,7 @@
                     <property name="pullReason"/>
                 </property>
                 <property name="unit">
-                    <property name="partNumber" fetchPlan="_minimal"/>
+                    <property name="partNumber" fetchPlan="_instance_name"/>
                     <property name="serialNumber"/>
                 </property>
             </fetchPlan>
@@ -35,6 +34,9 @@
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="unitsTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="unitsTable" dataLoader="unitsDl" columnsCount="4">
             <properties include=".*"/>
@@ -68,7 +70,4 @@
         <hbox id="lookupActions" spacing="true">
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

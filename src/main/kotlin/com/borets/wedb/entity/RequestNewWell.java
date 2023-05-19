@@ -2,10 +2,10 @@ package com.borets.wedb.entity;
 
 import com.borets.wedb.constraints.CheckWellUniqueId;
 import com.borets.wedb.entity.enums.WellFieldType;
-import com.haulmont.cuba.core.global.validation.groups.UiCrossFieldChecks;
 import io.jmix.core.metamodel.annotation.DependsOnProperties;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
+import io.jmix.core.validation.group.UiCrossFieldChecks;
 
 import javax.annotation.PostConstruct;
 import javax.persistence.Entity;

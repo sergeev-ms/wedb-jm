@@ -2,26 +2,25 @@ package com.borets.wedb.web.location.reservoir;
 
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Reservoir;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.model.CollectionLoader;
-import io.jmix.ui.screen.LookupComponent;
-import io.jmix.ui.screen.StandardLookup;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 
 @UiController("wedb$Reservoir.browse")
 @UiDescriptor("reservoir-browse.xml")
 @LookupComponent("reservoirsTable")
-@LoadDataBeforeShow
 public class ReservoirBrowse extends StandardLookup<Reservoir> {
     @Inject
+    private ScreenBuilders screenBuilders;
+
+    @Inject
     private CollectionLoader<Reservoir> reservoirsDl;
+    @Inject
+    private GroupTable<Reservoir> reservoirsTable;
 
     private CountryExt country;
 
@@ -38,11 +37,6 @@ public class ReservoirBrowse extends StandardLookup<Reservoir> {
         reservoirsDl.load();
     }
 
-    @Inject
-    private ScreenBuilders screenBuilders;
-
-    @Inject
-    private GroupTable<Reservoir> reservoirsTable;
 
     @Subscribe("reservoirsTable.create")
     private void onReservoirsTableCreate(Action.ActionPerformedEvent event) {

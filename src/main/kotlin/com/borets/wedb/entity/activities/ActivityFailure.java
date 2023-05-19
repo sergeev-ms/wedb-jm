@@ -11,7 +11,9 @@ import java.util.Date;
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_ACTIVITY_FAILURE")
+@Table(name = "WEDB_ACTIVITY_FAILURE", indexes = {
+        @Index(name = "IDX_WEDB_ACTIVITY_FAILURE_FS_TECHNICIAN", columnList = "FS_TECHNICIAN_ID")
+})
 @Entity(name = "wedb$ActivityFailure")
 public class ActivityFailure extends Activity {
     private static final long serialVersionUID = -6927610320567392281L;

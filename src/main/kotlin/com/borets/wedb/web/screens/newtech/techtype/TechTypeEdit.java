@@ -10,6 +10,5 @@ import io.jmix.ui.screen.UiDescriptor;
 @UiController("wedb_TechType.edit")
 @UiDescriptor("tech-type-edit.xml")
 @EditedEntityContainer("techTypeDc")
-@LoadDataBeforeShow
 public class TechTypeEdit extends StandardEditor<TechType> {
 }

@@ -2,31 +2,33 @@ package com.borets.wedb.entity;
 
 import com.haulmont.cuba.core.entity.*;
 import com.haulmont.cuba.core.global.AppBeans;
-import com.haulmont.cuba.core.global.DdlGeneration;
 import io.jmix.core.TimeSource;
 import io.jmix.core.annotation.DeletedBy;
 import io.jmix.core.annotation.DeletedDate;
 import io.jmix.core.metamodel.annotation.JmixEntity;
+import io.jmix.data.DdlGeneration;
 import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 
 import javax.annotation.PostConstruct;
-import javax.persistence.Entity;
 import javax.persistence.*;
 import java.util.Date;
 import java.util.UUID;
 
+@DdlGeneration(unmappedConstraints = {"FK_WEDB_TRACKING_ON_PART"})
 @JmixEntity
-@DdlGeneration(unmappedColumns = {"PART_ID"})
 @Table(name = "WEDB_TRACKING", indexes = {
-        @Index(name = "IDX_WEDB_TRACKING_PART", columnList = "PART_ID")
+        @Index(name = "IDX_WEDB_TRACKING_PART", columnList = "PART_ID"),
+        @Index(name = "IDX_WEDB_TRACKING_ROLE", columnList = "ROLE_ID"),
+        @Index(name = "IDX_WEDB_TRACKING_UNIT", columnList = "UNIT_ID")
 })
 @Entity(name = "wedb_Tracking")
 public class Tracking extends BaseIntegerIdEntity implements SoftDelete, Updatable, Creatable, HasUuid {
     private static final long serialVersionUID = -2613248720674443793L;
 
+    @Temporal(TemporalType.DATE)
     @CreatedDate
     @Column(name = "CREATE_TS")
     protected Date createTs;
@@ -211,7 +213,7 @@ public class Tracking extends BaseIntegerIdEntity implements SoftDelete, Updatab
 
     @PostConstruct
     void init() {
-        final TimeSource timeSource = AppBeans.get(TimeSource.NAME);
+        final TimeSource timeSource = AppBeans.get(TimeSource.class);
         setDateStart(timeSource.currentTimestamp());
         setIsNotified(false);
         setNotifyOnEnd(true);

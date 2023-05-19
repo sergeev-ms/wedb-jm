@@ -6,7 +6,6 @@ import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Well;
 import com.borets.wedb.entity.activities.*;
 import com.borets.wedb.entity.enums.*;
-import com.haulmont.chile.core.annotations.NamePattern;
 import com.haulmont.cuba.core.entity.StandardEntity;
 import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents;
 import io.jmix.core.DeletePolicy;
@@ -23,7 +22,20 @@ import java.util.List;
 @JmixEntity
 @PublishEntityChangedEvents
 @Listeners("wedb_SystemEntityListener")
-@Table(name = "WEDB_SYSTEM")
+@Table(name = "WEDB_SYSTEM", indexes = {
+        @Index(name = "IDX_WEDB_SYSTEM_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_PUMP_SERIES", columnList = "PUMP_SERIES_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_PUMP_FLOWRATE", columnList = "PUMP_FLOWRATE_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_PUMP_SERIES_TAPER", columnList = "PUMP_SERIES_TAPER_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_PUMP_FLOWRATE_TAPPER", columnList = "PUMP_FLOWRATE_TAPPER_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_MOTOR_SERIES", columnList = "MOTOR_SERIES_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_WELL", columnList = "WELL_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_INSTALL", columnList = "INSTALL_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_COMMISSIONING", columnList = "COMMISSIONING_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_FAILURE", columnList = "FAILURE_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_PULL", columnList = "PULL_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_OUT", columnList = "OUT_ID")
+})
 @Entity(name = "wedb_System")
 public class System extends StandardEntity {
     @InstanceName
@@ -97,7 +109,7 @@ public class System extends StandardEntity {
     @JoinColumn(name = "MOTOR_SERIES_ID")
     protected MotorSize motorSeries;
 
-    @Column(name = "MOTOR_TYPE")
+    @Column(name = "MOTOR_TYPE", length = 10)
     protected String motorType;
 
     @Column(name = "TOTAL_MOTOR_POWER")
@@ -118,7 +130,7 @@ public class System extends StandardEntity {
     @Column(name = "PUMP_ASSEMBLY_TYPE")
     protected String pumpAssemblyType;
 
-    @Column(name = "SEAL_LOADING_CAPABILITY")
+    @Column(name = "SEAL_LOADING_CAPABILITY", length = 50)
     protected String sealLoadingCapability;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -145,6 +157,15 @@ public class System extends StandardEntity {
     @JoinColumn(name = "OUT_ID")
     protected ActivityOut out;
 
+    @Column(name = "FAIL_REASON")
+    protected Integer failReason;
+
+    @Column(name = "PULL_REASON")
+    protected Integer pullReason;
+
+    @Column(name = "TEST_WELL")
+    private Boolean testWell = false;
+
     @DependsOnProperties(value = {"dateInstall", "dateCommissioning", "dateFailure", "datePull", "dateOut"})
     @JmixProperty
     @Transient
@@ -154,15 +175,6 @@ public class System extends StandardEntity {
     @JmixProperty
     @Transient
     protected Integer crl;
-
-    @Column(name = "FAIL_REASON")
-    protected Integer failReason;
-
-    @Column(name = "PULL_REASON")
-    protected Integer pullReason;
-
-    @Column(name = "TEST_WELL")
-    private Boolean testWell = false;
 
     public Boolean getTestWell() {
         return testWell;

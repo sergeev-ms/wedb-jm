@@ -7,13 +7,13 @@
     <data>
         <instance id="unitDc" class="com.borets.wedb.entity.units.UnitOther">
             <fetchPlan extends="_local">
-                <property name="country" fetchPlan="_minimal"/>
-                <property name="partNumber" fetchPlan="_minimal"/>
-                <property name="manufacturer" fetchPlan="_minimal"/>
-                <property name="additionalType" fetchPlan="_minimal"/>
+                <property name="country" fetchPlan="_instance_name"/>
+                <property name="partNumber" fetchPlan="_instance_name"/>
+                <property name="manufacturer" fetchPlan="_instance_name"/>
+                <property name="additionalType" fetchPlan="_instance_name"/>
                 <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
                 <property name="systemUnits">
-                    <property name="system" fetchPlan="_minimal">
+                    <property name="system" fetchPlan="_instance_name">
                         <property name="crl"/>
                     </property>
                 </property>
@@ -41,7 +41,4 @@
             </tab>
         </tabSheet>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

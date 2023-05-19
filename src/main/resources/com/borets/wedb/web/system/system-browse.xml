@@ -13,6 +13,9 @@
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="systemsTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="systemsTable" dataLoader="systemsDl">
             <properties include=".*"/>
@@ -21,7 +24,7 @@
             <actions>
                 <action id="view" type="view"/>
                 <action id="excel" type="excelExport"/>
-                <action id="entityInspector" type="openInEntityInspector"/>
+<!--                <action id="entityInspector" type="openInEntityInspector"/>-->
             </actions>
             <columns>
                 <column id="title" collapsed="true"/>
@@ -55,7 +58,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

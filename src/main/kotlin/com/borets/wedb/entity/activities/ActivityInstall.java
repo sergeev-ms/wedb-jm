@@ -6,13 +6,13 @@ import com.borets.wedb.entity.Employee;
 import com.borets.wedb.entity.WellGeologyFluid;
 import com.borets.wedb.entity.enums.*;
 import com.borets.wedb.entity.system.System;
-import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.UserSessionSource;
-import com.haulmont.cuba.core.global.validation.groups.UiCrossFieldChecks;
+import io.jmix.core.DataManager;
 import io.jmix.core.DeletePolicy;
 import io.jmix.core.entity.annotation.OnDelete;
 import io.jmix.core.metamodel.annotation.*;
 import io.jmix.core.security.UserRepository;
+import io.jmix.core.validation.group.UiCrossFieldChecks;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -22,14 +22,19 @@ import java.util.List;
 @CheckActivityInstallUnits(groups = UiCrossFieldChecks.class)
 @CheckActivityContractDate(groups = UiCrossFieldChecks.class)
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_ACTIVITY_INSTALL")
+@Table(name = "WEDB_ACTIVITY_INSTALL", indexes = {
+        @Index(name = "IDX_WEDB_ACTIVITY_INSTALL_FS_TECHNICIAN", columnList = "FS_TECHNICIAN_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_INSTALL_SPOOLER_TECHNICIAN", columnList = "SPOOLER_TECHNICIAN_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_INSTALL_APP_ENGINEER", columnList = "APP_ENGINEER_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_INSTALL_GEOLOGY_FLUID", columnList = "GEOLOGY_FLUID_ID")
+})
 @Entity(name = "wedb$ActivityInstall")
 public class ActivityInstall extends Activity {
     private static final long serialVersionUID = -8667680131583129727L;
 
-    @DependsOnProperties(value = {""})
     @JmixProperty
-    @Column(name = "SETTING_DEPTH", precision = 19, scale = 2)
+    @PropertyDatatype("Length")
+    @Column(name = "SETTING_DEPTH")
     protected BigDecimal settingDepth;
 
     @Column(name = "DEVIATION_SETTING_DEPTH")

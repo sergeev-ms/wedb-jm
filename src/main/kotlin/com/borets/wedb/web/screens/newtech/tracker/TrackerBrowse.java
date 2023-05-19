@@ -22,7 +22,6 @@ import javax.inject.Inject;
 @UiController("wedb_Tracker.browse")
 @UiDescriptor("tracker-browse.xml")
 @LookupComponent("trackersTable")
-@LoadDataBeforeShow
 public class TrackerBrowse extends StandardLookup<Tracker> {
     @Inject
     private ScreenBuilders screenBuilders;

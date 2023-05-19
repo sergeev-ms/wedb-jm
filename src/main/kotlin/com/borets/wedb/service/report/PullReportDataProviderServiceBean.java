@@ -1,6 +1,6 @@
 package com.borets.wedb.service.report;
 
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.activities.ActivityPull;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.service.PullReportDataProviderService;
@@ -8,6 +8,7 @@ import com.borets.wedb.service.report.mapper.ActivityPullToPullReportDataMapper;
 import com.borets.wedb.service.report.mapper.ReportDataMapper;
 import com.haulmont.cuba.core.global.View;
 import com.haulmont.cuba.core.global.ViewBuilder;
+import io.jmix.core.FetchPlan;
 import org.springframework.stereotype.Service;
 
 import javax.inject.Inject;
@@ -27,7 +28,7 @@ public class PullReportDataProviderServiceBean extends AbstractActivityReportDat
                 .addView(View.LOCAL)
                 .add("fsTechnician")
 //                .add("geologyFluid", View.LOCAL)
-                .add("well", vb -> vb.addView(View.LOCAL)
+                .add("well", vb -> vb.addFetchPlan(FetchPlan.LOCAL)
                         .add("oilfield"))
                 .add("country")
                 .add("customer")

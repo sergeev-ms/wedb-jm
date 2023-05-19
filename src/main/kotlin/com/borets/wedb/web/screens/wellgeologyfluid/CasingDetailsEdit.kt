@@ -7,35 +7,25 @@ import com.borets.wedb.entity.WellTubingDetail
 import com.borets.wedb.entity.enums.WellCasingSize
 import com.borets.wedb.entity.enums.WellCasingWeight
 import com.borets.wedb.entity.enums.WellTubeSize
-import com.haulmont.chile.core.datatypes.Datatype
 import com.haulmont.chile.core.datatypes.DatatypeRegistry
 import com.haulmont.cuba.gui.components.*
-import java.math.BigDecimal
-import javax.inject.Inject
-import io.jmix.ui.component.ComboBox
 import io.jmix.core.LoadContext
+import io.jmix.core.metamodel.datatype.Datatype
 import io.jmix.ui.UiComponents
-import io.jmix.ui.component.Table
+import io.jmix.ui.action.Action
+import io.jmix.ui.action.BaseAction
+import io.jmix.ui.component.*
 import io.jmix.ui.component.Component
 import io.jmix.ui.component.Label
+import io.jmix.ui.component.Table
 import io.jmix.ui.component.TextField
-import io.jmix.ui.action.BaseAction
 import io.jmix.ui.component.data.value.ContainerValueSource
 import io.jmix.ui.icon.JmixIcon
-import io.jmix.ui.model.DataContext
-import io.jmix.ui.model.CollectionPropertyContainer
-import io.jmix.ui.model.InstanceLoader
-import io.jmix.ui.model.CollectionContainer
-import io.jmix.ui.model.CollectionChangeType
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.EditedEntityContainer
-import io.jmix.ui.screen.StandardEditor
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.MapScreenOptions
-import io.jmix.ui.screen.Install
+import io.jmix.ui.model.*
+import io.jmix.ui.screen.*
 import io.jmix.ui.screen.Target
-import io.jmix.ui.screen.Target
+import java.math.BigDecimal
+import javax.inject.Inject
 
 @UiController("wedb_CasingDetailsEdit")
 @UiDescriptor("casing-details-edit.xml")
@@ -109,7 +99,6 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "casingDetailTable.order", subject = "columnGenerator")
     private fun casingDetailTableOrderColumnGenerator(wellCasingDetail: WellCasingDetail): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(Label.TYPE_INTEGER).apply {
             this.setWidthFull()
             this.valueSource = ContainerValueSource(casingDetailTable.getInstanceContainer(wellCasingDetail), "order")
@@ -155,7 +144,7 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
     @Install(to = "casingDetailTable.removeRow", subject = "columnGenerator")
     private fun casingDetailTableRemoveRowColumnGenerator(wellCasingDetail: WellCasingDetail): Component {
         return uiComponents.create(LinkButton::class.java).apply {
-            this.icon = CubaIcon.TRASH.source()
+            this.icon = JmixIcon.TRASH.source()
             this.action = BaseAction("removeRow").withHandler {
                 dataContext.remove(wellCasingDetail)
                 casingDetailsDc.mutableItems.remove(wellCasingDetail)
@@ -210,7 +199,7 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
     @Install(to = "tubingDetailTable.removeRow", subject = "columnGenerator")
     private fun tubingDetailTableRemoveRowColumnGenerator(wellTubingDetail: WellTubingDetail): Component {
         return uiComponents.create(LinkButton::class.java).apply {
-            this.icon = CubaIcon.TRASH.source()
+            this.icon = JmixIcon.TRASH.source()
             this.action = BaseAction("removeRow").withHandler {
                 dataContext.remove(wellTubingDetail)
                 tubingDetailsDc.mutableItems.remove(wellTubingDetail)

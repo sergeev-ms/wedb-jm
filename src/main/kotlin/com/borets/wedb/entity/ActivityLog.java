@@ -16,17 +16,23 @@ import javax.persistence.*;
 import java.util.Date;
 
 @JmixEntity
-@Table(name = "WEDB_ACTIVITY_LOG")
+@Table(name = "WEDB_ACTIVITY_LOG", indexes = {
+        @Index(name = "IDX_WEDB_ACTIVITY_LOG_ACTIVITY", columnList = "ACTIVITY_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_LOG_INITIAL_ACTIVITY", columnList = "INITIAL_ACTIVITY_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_LOG_UNIT", columnList = "UNIT_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_LOG_WELL", columnList = "WELL_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_LOG_SYSTEM", columnList = "SYSTEM_ID")
+})
 @Entity(name = "wedb$ActivityLog")
 public class ActivityLog extends StandardEntity {
     private static final long serialVersionUID = 2820139996397341501L;
 
-    @OnDelete(DeletePolicy.UNLINK)
     @ManyToOne(fetch = FetchType.LAZY)
+    @OnDelete(DeletePolicy.UNLINK)
     @JoinColumn(name = "ACTIVITY_ID")
     protected Activity activity;
 
-    @Column(name = "ACTIVITY_TYPE")
+    @Column(name = "ACTIVITY_TYPE", length = 50)
     protected String activityType;
 
     @Temporal(TemporalType.DATE)
@@ -42,7 +48,7 @@ public class ActivityLog extends StandardEntity {
     protected Unit unit;
 
 
-    @Column(name = "UNIT_CONDITION")
+    @Column(name = "UNIT_CONDITION", length = 50)
     protected String unitCondition;
 
     @ManyToOne(fetch = FetchType.LAZY)

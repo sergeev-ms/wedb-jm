@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://editorCaption"
-        focusComponent="form"
->
+        focusComponent="form">
     <data>
         <instance id="systemDc"
                   class="com.borets.wedb.entity.system.System"
@@ -13,8 +12,10 @@
             <collection id="activityLogsDc" property="activityLog"/>
         </instance>
     </data>
-    <dialogMode height="600"
-                width="800"/>
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="editActions" spacing="true">
         <tabSheet id="tabSheet">
             <tab id="mainTab" caption="msg://mainTab" spacing="true">
@@ -137,7 +138,4 @@
             <button action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

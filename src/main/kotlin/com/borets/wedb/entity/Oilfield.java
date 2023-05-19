@@ -1,6 +1,5 @@
 package com.borets.wedb.entity;
 
-import com.haulmont.chile.core.annotations.NamePattern;
 import com.haulmont.cuba.core.entity.BaseIntegerIdEntity;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
@@ -8,8 +7,10 @@ import io.jmix.core.metamodel.annotation.JmixEntity;
 import javax.persistence.*;
 
 @JmixEntity
-@Table(name = "WEDB_OILFIELD", uniqueConstraints = {
-        @UniqueConstraint(name = "WEDB_OILFIELD_UNQ", columnNames = {"NAME"})
+@Table(name = "WEDB_OILFIELD", indexes = {
+        @Index(name = "IDX_WEDB_OILFIELD_COUNTRY", columnList = "COUNTRY_ID")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "IDX_WEDB_OILFIELD_UNQ", columnNames = {"NAME"})
 })
 @Entity(name = "wedb$Oilfield")
 public class Oilfield extends BaseIntegerIdEntity {

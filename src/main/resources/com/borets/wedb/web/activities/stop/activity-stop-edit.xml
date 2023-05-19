@@ -6,19 +6,19 @@
     <!--xmlns:swr="http://strangeway.org/xsd/responsive/sw-responsive.xsd"-->
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityStop"
-                  fetchPlan="activityStop-edit-form">
+                  fetchPlan="_base">
             <loader/>
             <collection id="filesDc" property="files"/>
             <collection id="activityLogDc" property="activityLog"/>
         </instance>
     </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="editActions">
         <hbox id="editActions" spacing="true">
             <button action="windowCommitAndClose"/>
             <button action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

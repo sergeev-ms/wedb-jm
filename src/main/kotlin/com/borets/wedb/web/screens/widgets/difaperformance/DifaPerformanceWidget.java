@@ -2,12 +2,17 @@ package com.borets.wedb.web.screens.widgets.difaperformance;
 
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.service.WidgetDataService;
-import com.haulmont.addon.dashboard.web.annotation.DashboardWidget;
-import com.haulmont.addon.dashboard.web.annotation.WidgetParam;
-import com.haulmont.charts.gui.amcharts.model.*;
-import com.haulmont.charts.gui.components.charts.AngularGaugeChart;
-import com.haulmont.charts.gui.data.MapDataItem;
+import io.jmix.charts.component.AngularGaugeChart;
+import io.jmix.charts.model.Align;
+import io.jmix.charts.model.Color;
+import io.jmix.charts.model.GaugeAxis;
+import io.jmix.charts.model.GaugeBand;
+import io.jmix.charts.model.label.Label;
+import io.jmix.charts.model.settings.CreditsPosition;
+import io.jmix.dashboardsui.annotation.DashboardWidget;
+import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
+import io.jmix.ui.data.impl.MapDataItem;
 import io.jmix.ui.screen.ScreenFragment;
 import io.jmix.ui.screen.Subscribe;
 import io.jmix.ui.screen.UiController;
@@ -87,7 +92,7 @@ public class DifaPerformanceWidget extends ScreenFragment {
                     .setBalloonText("Ratio is " + ratio.intValue())
                     .setInnerRadius(getPercentValue(innerRadius));
             axis.addBands(createBackgroundBand(radius, innerRadius), valueBand);
-            labels.add(new Label()
+            labels.add(new io.jmix.charts.model.label.Label()
                     .setText(((String) mapDataItem.getValue("countryName")))
                     .setAlign(Align.RIGHT)
                     .setSize(15)

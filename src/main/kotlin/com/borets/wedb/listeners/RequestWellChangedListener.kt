@@ -6,6 +6,7 @@ import com.haulmont.cuba.core.TransactionalDataManager
 import com.haulmont.cuba.core.app.events.EntityChangedEvent
 import com.haulmont.cuba.core.global.View
 import com.haulmont.cuba.core.global.ViewBuilder
+import io.jmix.core.entity.EntityValues
 import org.springframework.context.event.EventListener
 import org.springframework.stereotype.Component
 import java.util.*
@@ -30,7 +31,7 @@ open class RequestWellChangedListener {
                 "district", "basin", "oilfield", "reservoir", "pad"
             )
             .add("geologyFluid") { gfVb ->
-                gfVb.addView(View.LOCAL)
+                gfVb.addFetchPlan(View.LOCAL)
                     .add("casingDetails", View.LOCAL)
                     .add("tubingDetails", View.LOCAL)
             }.build()
@@ -38,7 +39,7 @@ open class RequestWellChangedListener {
         when (request) {
             is RequestNewWell -> {
                 request = transactionalDataManager.load(event.entityId)
-                    .view { it.addView(view) }
+                    .view { it.addFetchPlan(view) }
                     .one()
 
                 transactionalDataManager.create(Well::class.java).let {
@@ -49,9 +50,9 @@ open class RequestWellChangedListener {
             is RequestEditWell -> {
                 request = transactionalDataManager.load(event.entityId)
                     .view {
-                        it.addView(view)
+                        it.addFetchPlan(view)
                             .add("wellToEdit") { wteVb ->
-                                wteVb.addView(view)
+                                wteVb.addFetchPlan(view)
                             }
                     }
                     .one()
@@ -63,11 +64,11 @@ open class RequestWellChangedListener {
 
     private fun setupWellAttributesFromRequest(wellRequest: RequestWell, wellToEdit: Well) {
         Well.getAttributeNamesToCopy().forEach {
-            wellToEdit.setValue(it, wellRequest.getValue(it), true)
+            EntityValues.setValue(wellToEdit, it, EntityValues.getValue(wellRequest, it), true)
         }
 
         WellGeologyFluid.getPropertiesList().forEach { property ->
-            wellToEdit.geologyFluid.setValue(property, wellRequest.geologyFluid.getValue(property), true)
+            EntityValues.setValue(wellToEdit.geologyFluid, property, EntityValues.getValue(wellRequest.geologyFluid, property), true)
         }
 
         transactionalDataManager.save(wellToEdit.geologyFluid, wellToEdit)

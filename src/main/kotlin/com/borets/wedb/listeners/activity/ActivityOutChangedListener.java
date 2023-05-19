@@ -10,7 +10,7 @@ import com.borets.wedb.entity.system.System;
 import com.haulmont.cuba.core.TransactionalDataManager;
 import com.haulmont.cuba.core.app.events.EntityChangedEvent;
 import com.haulmont.cuba.core.entity.contracts.Id;
-import com.haulmont.cuba.core.global.ViewBuilder;
+import io.jmix.core.FetchPlanBuilder;
 import org.slf4j.Logger;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -34,7 +34,7 @@ public class ActivityOutChangedListener {
     public void beforeCommit(EntityChangedEvent<ActivityOut, UUID> event) {
         log.info("ActivityOut:beforeCommit {} _started_ for {}", event.getType().name(), event.getEntityId());
 
-        final Consumer<ViewBuilder> systemViewConsumer = vb -> vb.addAll("dateOut", "out", "status");
+        final Consumer<FetchPlanBuilder> systemViewConsumer = vb -> vb.addAll("dateOut", "out", "status");
 
         System system;
         ActivityOut activity = transactionalDataManager.load(event.getEntityId())

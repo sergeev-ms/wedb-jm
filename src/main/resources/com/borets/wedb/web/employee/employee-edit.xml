@@ -11,8 +11,10 @@
             <loader/>
         </instance>
     </data>
-    <dialogMode height="600"
-                width="800"/>
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="employeeDc">
             <column width="250px">
@@ -32,7 +34,4 @@
             <button action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

@@ -1,0 +1,8 @@
+@import "hover-ext-defaults";
+@import "addons";
+@import "hover-ext";
+
+.hover-ext {
+  @include addons;
+  @include hover-ext;
+}

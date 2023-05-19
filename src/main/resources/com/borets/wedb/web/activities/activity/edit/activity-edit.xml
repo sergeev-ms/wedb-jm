@@ -15,7 +15,7 @@
             </instance>
         </instance>
         <collection id="wellDc" class="com.borets.wedb.entity.Well">
-            <fetchPlan extends="_minimal">
+            <fetchPlan extends="_instance_name">
                 <property name="status"/>
             </fetchPlan>
             <loader id="wellDl">
@@ -30,12 +30,12 @@
                 </query>
             </loader>
         </collection>
-        <collection id="completionsTypesDc" class="com.borets.wedb.entity.CompletionToolType" fetchPlan="_minimal">
+        <collection id="completionsTypesDc" class="com.borets.wedb.entity.CompletionToolType" fetchPlan="_instance_name">
             <loader id="completionsTypesDl">
                 <query><![CDATA[select e from wedb$CompletionToolType e order by e.name]]></query>
             </loader>
         </collection>
-        <collection id="manufacturerDc" class="com.borets.wedb.entity.Manufacturer" fetchPlan="_minimal">
+        <collection id="manufacturerDc" class="com.borets.wedb.entity.Manufacturer" fetchPlan="_instance_name">
             <loader id="manufacturerDl">
                 <query><![CDATA[select e from wedb$Manufacturer e order by e.name]]></query>
             </loader>
@@ -124,7 +124,7 @@
                     </vbox>
                     <vbox id="rightContainer" box.expandRatio="1">
                         <groupBox caption="mainMsg://procGB" spacing="true" width="100%">
-                            <fragment id="procActionsFragment" screen="bpm_ProcActionsFragment" width="AUTO"/>
+<!--                            <fragment id="procActionsFragment" screen="bpm_ProcActionsFragment" width="AUTO"/>-->
                         </groupBox>
                     </vbox>
                 </hbox>
@@ -136,7 +136,7 @@
                           caption="msg://com.borets.wedb.web.activities/cToolsTable"
                           spacing="true">
                     <table id="cToolsTable" dataContainer="completionsDc" width="100%" reorderingAllowed="false"
-                           settingsEnabled="false" sortable="false" editable="true">
+                           sortable="false" editable="true">
                         <actions>
                             <action id="createAction" type="create" visible="false"
                                     caption="msg://cToolsTable.createActionCaption"/>

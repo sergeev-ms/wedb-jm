@@ -1,8 +1,8 @@
 package com.borets.wedb.entity.units;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartMotorSeal;
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartMotorSeal;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.enums.MotorSealConfiguration;
 import com.borets.wedb.entity.enums.MotorSealLoadCapability;
 import io.jmix.core.metamodel.annotation.JmixEntity;
@@ -20,7 +20,7 @@ public class UnitMotorSeal extends Unit {
     @Column(name = "UNIT_SIZE", length = 10)
     protected String unitSize;
 
-    @Column(name = "CAPABILITY")
+    @Column(name = "CAPABILITY", length = 10)
     protected String capability;
 
     @Column(name = "MATERIAL_SPEC", length = 10)
@@ -29,7 +29,7 @@ public class UnitMotorSeal extends Unit {
     @Column(name = "RUBBER_TYPE", length = 10)
     protected String rubberType;
 
-    @Column(name = "CONFIGURATION")
+    @Column(name = "CONFIGURATION", length = 10)
     protected String configuration;
 
     public void setConfiguration(MotorSealConfiguration configuration) {

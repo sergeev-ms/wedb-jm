@@ -15,6 +15,8 @@ import com.haulmont.cuba.core.TransactionalDataManager;
 import com.haulmont.cuba.core.app.events.EntityChangedEvent;
 import com.haulmont.cuba.core.entity.contracts.Id;
 import com.haulmont.cuba.core.global.View;
+import io.jmix.core.FetchPlan;
+import io.jmix.core.entity.EntityValues;
 import org.slf4j.Logger;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -58,15 +60,15 @@ public class ActivityInstallChangedListener {
                                                 )
                                 )
                                 .add("geologyFluid", vb ->
-                                        vb.addView(View.LOCAL)
-                                                .add("casingDetails", View.LOCAL)
-                                                .add("tubingDetails", View.LOCAL))
+                                        vb.addFetchPlan(FetchPlan.LOCAL)
+                                                .add("casingDetails", FetchPlan.LOCAL)
+                                                .add("tubingDetails", FetchPlan.LOCAL))
                                 .add("well", vb ->
                                         vb.addAll("installDate", "customer", "serviceFacility")
                                                 .add("geologyFluid", vbGf ->
-                                                        vbGf.addView(View.LOCAL)
-                                                                .add("casingDetails", View.LOCAL)
-                                                                .add("tubingDetails", View.LOCAL))
+                                                        vbGf.addFetchPlan(FetchPlan.LOCAL)
+                                                                .add("casingDetails", FetchPlan.LOCAL)
+                                                                .add("tubingDetails", FetchPlan.LOCAL))
                                 ))
                         .one();
                 final System system = activity.getSystem();
@@ -136,12 +138,12 @@ public class ActivityInstallChangedListener {
         Well well = install.getWell();
         List<String> attrNamesToCopy = Arrays.asList("customer", "serviceFacility");
         attrNamesToCopy.forEach(attrName ->
-                well.setValue(attrName, install.getValue(attrName), true)
+                EntityValues.setValue(well, attrName, EntityValues.getValue(install, attrName), true)
         );
 
         WellGeologyFluid.getPropertiesList()
                 .forEach(property ->
-                        well.getGeologyFluid().setValue(property, install.getGeologyFluid().getValue(property), true));
+                        EntityValues.setValue(well.getGeologyFluid(), property, EntityValues.getValue(install.getGeologyFluid(), property), true));
 
         syncCasingDetails(install, well);
         syncTubingDetails(install, well);

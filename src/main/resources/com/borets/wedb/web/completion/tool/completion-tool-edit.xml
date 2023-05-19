@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://editorCaption"
-        focusComponent="form"
->
+        focusComponent="form">
     <data>
         <instance id="completionToolDc"
                   class="com.borets.wedb.entity.CompletionTool"
@@ -12,8 +11,10 @@
             <instance id="systemDc" property="system"/>
         </instance>
     </data>
-    <dialogMode height="600"
-                width="800"/>
+    <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="completionToolDc">
             <column width="250px">
@@ -42,7 +43,4 @@
             <button action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

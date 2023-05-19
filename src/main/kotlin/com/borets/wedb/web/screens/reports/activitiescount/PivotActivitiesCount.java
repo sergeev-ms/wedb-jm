@@ -4,27 +4,23 @@ import com.borets.wedb.beans.PivotSettings;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
-import com.haulmont.charts.gui.components.pivot.PivotTable;
-import com.haulmont.charts.gui.components.pivot.PivotTableExtension;
-import com.haulmont.charts.gui.data.DataItem;
-import com.haulmont.charts.web.gui.components.pivottable.WebPivotTableExtension;
 import com.haulmont.cuba.core.global.DataManager;
-import com.haulmont.cuba.gui.screen.*;
+import io.jmix.pivottable.component.PivotTable;
+import io.jmix.pivottable.component.PivotTableExtension;
+import io.jmix.pivottable.component.impl.PivotExcelExporter;
+import io.jmix.pivottable.component.impl.PivotTableExtensionImpl;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.component.Button;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.data.DataItem;
+import io.jmix.ui.screen.*;
 import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.beans.factory.ObjectProvider;
 
 import javax.inject.Inject;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-@LoadDataBeforeShow
 @UiController("wedb_PivotActivitiesCount")
 @UiDescriptor("pivot-activities-count.xml")
 public class PivotActivitiesCount extends Screen {
@@ -38,11 +34,14 @@ public class PivotActivitiesCount extends Screen {
     @Inject
     private PivotTable pivot;
 
+    @Inject
+    protected ObjectProvider<PivotExcelExporter> excelExporterObjectProvider;
+
     private PivotTableExtension extension;
 
     @Subscribe
     public void onInit(InitEvent event) {
-        extension = new WebPivotTableExtension(pivot);
+        extension = new PivotTableExtensionImpl(pivot, excelExporterObjectProvider.getObject());
 
         pivotSettings.applyPivotSettings(pivot);
     }
@@ -62,7 +61,7 @@ public class PivotActivitiesCount extends Screen {
                 .collect(Collectors.toList());
         final List<Activity> activities = dataManager.load(Activity.class)
                 .ids(activitiesIds)
-                .view("activity-browse-view")
+                .fetchPlan("activity-browse-view")
                 .list();
         screenBuilders.lookup(Activity.class, this)
                 .withScreenClass(ActivityBrowse.class)

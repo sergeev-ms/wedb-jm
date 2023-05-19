@@ -5,9 +5,9 @@ import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.system.System;
 import com.borets.wedb.entity.system.SystemRunlife;
 import com.borets.wedb.queryconditions.QueryCondition;
-import com.haulmont.cuba.core.global.queryconditions.LogicalCondition;
 import io.jmix.core.LoadContext;
 import io.jmix.core.TimeSource;
+import io.jmix.core.querycondition.LogicalCondition;
 import org.apache.commons.collections4.CollectionUtils;
 import org.perf4j.StopWatch;
 import org.perf4j.slf4j.Slf4JStopWatch;
@@ -39,7 +39,7 @@ public class RunlifeServiceBean implements RunlifeService {
         }
 
         final List<System> systems = systemDataService.loadList(
-                new LoadContext<>(System.class)
+                new com.haulmont.cuba.core.global.LoadContext<>(System.class)
                         .setQuery(new LoadContext.Query("select e from wedb_System e where e.country in :countries")
                                 .setParameter("countries", countries))
                         .setView("system-report-rl-view")
@@ -138,7 +138,7 @@ public class RunlifeServiceBean implements RunlifeService {
         sw.start(String.format("getAverageRunlifeStatistic - period: %s", period));
 
         final List<System> systems = systemDataService.loadList(
-                new LoadContext<>(System.class)
+                new com.haulmont.cuba.core.global.LoadContext<>(System.class)
                         .setQuery(new LoadContext.Query("select e from wedb_System e where e.country in :countries")
                                 .setParameter("countries", countries))
                         .setView("system-report-rl-view")
@@ -171,7 +171,7 @@ public class RunlifeServiceBean implements RunlifeService {
         }
 
         final List<System> systems = systemDataService.loadList(
-                new LoadContext<>(System.class)
+                new com.haulmont.cuba.core.global.LoadContext<>(System.class)
                         .setQuery(query)
                         .setView("system-report-rl-view")
                 , true);

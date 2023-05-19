@@ -1,8 +1,8 @@
 package com.borets.wedb.entity.units;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartPump;
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartPump;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.enums.PumpAssemblyType;
 import com.borets.wedb.entity.system.PumpFlowrate;
 import com.borets.wedb.entity.system.PumpSize;
@@ -12,7 +12,10 @@ import javax.persistence.*;
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_UNIT_PUMP")
+@Table(name = "WEDB_UNIT_PUMP", indexes = {
+        @Index(name = "IDX_WEDB_UNIT_PUMP_UNIT_SIZE", columnList = "UNIT_SIZE_ID"),
+        @Index(name = "IDX_WEDB_UNIT_PUMP_FLOWRATE", columnList = "FLOWRATE_ID")
+})
 @DiscriminatorValue("10")
 @Entity(name = "wedb$UnitPump")
 public class UnitPump extends Unit {
@@ -47,7 +50,7 @@ public class UnitPump extends Unit {
     @Column(name = "LENGTH", length = 10)
     protected String length;
 
-    @Column(name = "ASSEMBLY_TYPE")
+    @Column(name = "ASSEMBLY_TYPE", length = 10)
     protected String assemblyType;
 
     @Column(name = "STAGE_MATERIAL", length = 10)

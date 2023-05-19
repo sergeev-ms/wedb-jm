@@ -3,8 +3,7 @@
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         xmlns:c="http://jmix.io/schema/ui/jpql-condition"
         extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
-        caption="msg://editorCaption"
->
+        caption="msg://editorCaption">
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityPull" fetchPlan="activity-edit-view">
             <collection id="crewDc" property="crew"/>
@@ -35,7 +34,7 @@
                                     <form dataContainer="activityDc" childrenCaptionWidth="115px" width="100%">
                                         <column width="100%">
                                             <comboBox property="pullReason" required="true"/>
-                                            <textArea property="pullComment" rows="8" resizable="true"/>
+                                            <resizableTextArea property="pullComment" rows="8"/>
                                         </column>
                                     </form>
                                 </cssLayout>
@@ -66,7 +65,4 @@
             <button id="printActivityBtn" icon="PRINT"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

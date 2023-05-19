@@ -11,13 +11,9 @@ import com.haulmont.cuba.core.entity.FileDescriptor;
 import com.haulmont.cuba.core.entity.StandardEntity;
 import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents;
 import com.haulmont.cuba.core.global.AppBeans;
-import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.UserSessionSource;
 import com.haulmont.cuba.security.global.UserSession;
-import io.jmix.core.DeletePolicy;
-import io.jmix.core.EntityStates;
-import io.jmix.core.MessageTools;
-import io.jmix.core.Metadata;
+import io.jmix.core.*;
 import io.jmix.core.entity.annotation.OnDelete;
 import io.jmix.core.metamodel.annotation.Composition;
 import io.jmix.core.metamodel.annotation.DependsOnProperties;
@@ -29,6 +25,7 @@ import io.jmix.core.validation.group.UiCrossFieldChecks;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import javax.annotation.PostConstruct;
+import javax.persistence.Entity;
 import javax.persistence.*;
 import java.util.Date;
 import java.util.List;
@@ -36,9 +33,21 @@ import java.util.List;
 @JmixEntity
 @CheckActivityDate(groups = UiCrossFieldChecks.class)
 @PublishEntityChangedEvents
-@DiscriminatorColumn(name = "DTYPE", discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorColumn(discriminatorType = DiscriminatorType.STRING)
 @Inheritance(strategy = InheritanceType.JOINED)
-@Table(name = "WEDB_ACTIVITY")
+@Table(name = "WEDB_ACTIVITY", indexes = {
+        @Index(name = "IDX_WEDB_ACTIVITY_AUTHOR", columnList = "AUTHOR_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_CUSTOMER", columnList = "CUSTOMER_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_CONTRACT", columnList = "CONTRACT_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_SERVICE_FACILITY", columnList = "SERVICE_FACILITY_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_WELL", columnList = "WELL_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_ROOT_ACTIVITY", columnList = "ROOT_ACTIVITY_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_SYSTEM", columnList = "SYSTEM_ID"),
+        @Index(name = "IDX_WEDB_ACTIVITY_PREV_ACTIVITY", columnList = "PREV_ACTIVITY_ID")
+}, uniqueConstraints = {
+        @UniqueConstraint(name = "IDX_WEDB_ACTIVITY_UNQ", columnNames = {"NUMBER_ACT, DELETE_TS"})
+})
 @Entity(name = "wedb$Activity")
 public abstract class Activity extends StandardEntity {
     private static final long serialVersionUID = 6528845364507708044L;
@@ -50,7 +59,7 @@ public abstract class Activity extends StandardEntity {
     @Column(name = "DATE_ACT", nullable = false)
     protected Date dateAct;
 
-    @Column(name = "TYPE_ACT")
+    @Column(name = "TYPE_ACT", length = 50)
     protected String typeAct;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -98,10 +107,9 @@ public abstract class Activity extends StandardEntity {
     @ManyToMany
     protected List<FileDescriptor> files;
 
+    @OneToMany(mappedBy = "activity")
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
-    @OneToMany(mappedBy = "activity")
-    @OrderBy("activityDate DESC")
     protected List<ActivityLog> activityLog;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -119,22 +127,30 @@ public abstract class Activity extends StandardEntity {
     protected String externalId;
 
     @JoinTable(name = "WEDB_ACTIVITY_EMPLOYEE_LINK",
-            joinColumns = @JoinColumn(name = "ACTIVITY_ID"),
-            inverseJoinColumns = @JoinColumn(name = "EMPLOYEE_ID"))
+            joinColumns = @JoinColumn(name = "ACTIVITY_ID", referencedColumnName = "ID"),
+            inverseJoinColumns = @JoinColumn(name = "EMPLOYEE_ID", referencedColumnName = "ID"))
     @ManyToMany
     private List<Employee> crew;
 
+    @OneToMany(mappedBy = "activity")
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
-    @OneToMany(mappedBy = "activity")
     private List<ClientRepresentative> clientRepresentatives;
+
+    public void setClientRepresentatives(List<ClientRepresentative> clientRepresentatives) {
+        this.clientRepresentatives = clientRepresentatives;
+    }
 
     public List<ClientRepresentative> getClientRepresentatives() {
         return clientRepresentatives;
     }
 
-    public void setClientRepresentatives(List<ClientRepresentative> clientRepresentatives) {
-        this.clientRepresentatives = clientRepresentatives;
+    public void setActivityLog(List<ActivityLog> activityLog) {
+        this.activityLog = activityLog;
+    }
+
+    public List<ActivityLog> getActivityLog() {
+        return activityLog;
     }
 
     public List<Employee> getCrew() {
@@ -201,15 +217,6 @@ public abstract class Activity extends StandardEntity {
 
     public ActivityType getTypeAct() {
         return typeAct == null ? null : ActivityType.fromId(typeAct);
-    }
-
-
-    public void setActivityLog(List<ActivityLog> activityLog) {
-        this.activityLog = activityLog;
-    }
-
-    public List<ActivityLog> getActivityLog() {
-        return activityLog;
     }
 
 
@@ -332,8 +339,8 @@ public abstract class Activity extends StandardEntity {
         final UserSession userSession = userSessionSource.getUserSession();
         final UserDetails user = userRepository.loadUserByUsername(userSession.getUser().getUsername());
         setAuthor(((User) user));
-        dataManager.secure()
-                .load(CountryExt.class)
+        dataManager.load(CountryExt.class)
+                .all()
                 .optional()
                 .ifPresent(this::setCountry);
         setState(ActivityStatus.EDITING);

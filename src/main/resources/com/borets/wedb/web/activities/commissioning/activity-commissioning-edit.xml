@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
-        caption="msg://editorCaption"
->
+        caption="msg://editorCaption">
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityCommissioning"
                   fetchPlan="activity-edit-view">
@@ -12,7 +11,4 @@
     <layout>
         <tabSheet id="tabSheet"/>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

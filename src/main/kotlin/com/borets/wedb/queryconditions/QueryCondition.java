@@ -1,6 +1,6 @@
 package com.borets.wedb.queryconditions;
 
-import com.haulmont.cuba.core.global.queryconditions.JpqlCondition;
+import io.jmix.core.querycondition.JpqlCondition;
 
 public class QueryCondition {
     JpqlCondition condition;

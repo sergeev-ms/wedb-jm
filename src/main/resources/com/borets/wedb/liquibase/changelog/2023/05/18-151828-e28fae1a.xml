@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="wedb">
+        <preConditions>
+            <tableExists tableName="EMAILTEMPLATES_TEMPLATE_GROUP"/>
+        </preConditions>
+        <sql>
+            INSERT INTO EMLTMP_TEMPLATE_GROUP
+            SELECT *
+            FROM EMAILTEMPLATES_TEMPLATE_GROUP
+        </sql>
+    </changeSet>
+    <changeSet id="2" author="wedb">
+        <preConditions>
+            <tableExists tableName="EMAILTEMPLATES_EMAIL_TEMPLATE"/>
+        </preConditions>
+        <sql>
+            INSERT INTO EMLTMP_EMAIL_TEMPLATE
+            SELECT *
+            FROM EMAILTEMPLATES_EMAIL_TEMPLATE
+        </sql>
+    </changeSet>
+    <changeSet id="3" author="wedb">
+
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_TEMPLATE_BLOCK"/>
+    </changeSet>
+    <changeSet id="4" author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_BLOCK_GROUP"/>
+    </changeSet>
+    <changeSet id="5" author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_EMLTPTE_FDLINK"/>
+    </changeSet>
+    <changeSet id="6" author="wedb">
+        <dropAllForeignKeyConstraints baseTableName="EMAILTEMPLATES_TEMPLATE_REPORT"/>
+    </changeSet>
+    <changeSet id="7" author="wedb">
+        <dropAllForeignKeyConstraints baseTableName="EMAILTEMPLATES_EMAIL_TEMPLATE"/>
+    </changeSet>
+    <changeSet id="8" author="wedb">
+        <dropAllForeignKeyConstraints baseTableName="EMAILTEMPLATES_PARAMETER_VALUE"/>
+    </changeSet>
+    <changeSet id="9" author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_TEMPLATE_REPORT"/>
+    </changeSet>
+    <changeSet id="10" author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_EMAIL_TEMPLATE"/>
+    </changeSet>
+    <changeSet id="11" author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_PARAMETER_VALUE"/>
+    </changeSet>
+    <changeSet id="12" author="wedb">
+        <dropTable cascadeConstraints="true"
+                   tableName="EMAILTEMPLATES_TEMPLATE_GROUP"/>
+    </changeSet>
+</databaseChangeLog>

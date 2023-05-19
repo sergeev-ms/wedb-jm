@@ -12,7 +12,10 @@ import javax.annotation.PostConstruct;
 import javax.persistence.*;
 
 @JmixEntity
-@Table(name = "WEDB_SYSTEM_UNIT")
+@Table(name = "WEDB_SYSTEM_UNIT", indexes = {
+        @Index(name = "IDX_WEDB_SYSTEM_UNIT_UNIT", columnList = "UNIT_ID"),
+        @Index(name = "IDX_WEDB_SYSTEM_UNIT_SYSTEM", columnList = "SYSTEM_ID")
+})
 @Entity(name = "wedb_SystemUnit")
 public class SystemUnit extends StandardEntity {
     private static final long serialVersionUID = -465043829466205138L;
@@ -28,7 +31,7 @@ public class SystemUnit extends StandardEntity {
     @JoinColumn(name = "SYSTEM_ID")
     protected System system;
 
-    @Column(name = "CONDITION_")
+    @Column(name = "CONDITION_", length = 50)
     protected String condition;
 
     @Column(name = "OWNER")

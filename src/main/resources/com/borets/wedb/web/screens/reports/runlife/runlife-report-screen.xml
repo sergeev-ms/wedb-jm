@@ -16,6 +16,9 @@
             </properties>
         </keyValueCollection>
     </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout spacing="true" expand="container" height="100%">
         <cuba:cubaFilter id="filter" applyImmediately="true" columnsCount="4" dataLoader="systemsDl"
                          useMaxResults="false" windowCaptionUpdateEnabled="false">
@@ -27,7 +30,4 @@
             <chart:serialChart id="mtbfChart" width="100%"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

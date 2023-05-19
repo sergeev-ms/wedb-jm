@@ -11,26 +11,13 @@ import com.borets.wedb.entity.enums.UnitDriveType;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
 import com.google.common.base.Strings;
-import com.haulmont.cuba.gui.components.*;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.core.Messages;
 import io.jmix.ui.ScreenBuilders;
-import io.jmix.ui.component.EntityPicker;
-import io.jmix.ui.component.HasValue;
-import io.jmix.ui.component.RadioButtonGroup;
-import io.jmix.ui.component.TextField;
-import io.jmix.ui.component.ValidationException;
+import io.jmix.ui.action.Action;
+import io.jmix.ui.component.*;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceContainer;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.Target;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 import org.apache.groovy.util.Maps;
 
 import javax.inject.Inject;
@@ -42,7 +29,6 @@ import java.util.StringJoiner;
 @UiController("wedb_InstallPlan.edit")
 @UiDescriptor("install-plan-edit.xml")
 @EditedEntityContainer("installPlanDc")
-@LoadDataBeforeShow
 public class InstallPlanEdit extends StandardEditor<InstallPlan> {
     @Inject
     private MessageBundle messageBundle;

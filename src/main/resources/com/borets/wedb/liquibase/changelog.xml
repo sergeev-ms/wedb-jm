@@ -8,8 +8,20 @@
     <!-- DO NOT REMOVE. This is a master changelog that runs all other changelogs. -->
 
     <include file="/io/jmix/data/liquibase/changelog.xml"/>
+    <include file="/io/jmix/bpm/liquibase/changelog.xml"/>
+    <include file="/com/borets/addon/country/liquibase/changelog.xml"/>
     <include file="/io/jmix/uidata/liquibase/changelog.xml"/>
     <include file="/io/jmix/securitydata/liquibase/changelog.xml"/>
+    <include file="/io/jmix/dashboards/liquibase/changelog.xml"/>
+    <include file="/io/jmix/reports/liquibase/changelog.xml"/>
+    <include file="/io/jmix/emailtemplates/liquibase/changelog.xml"/>
+    <include file="/io/jmix/audit/liquibase/changelog.xml"/>
+    <include file="/io/jmix/dynattr/liquibase/changelog.xml"/>
+    <include file="/io/jmix/email/liquibase/changelog.xml"/>
+    <include file="/com/haulmont/cuba/liquibase/changelog.xml"/>
+    <include file="/com/borets/addons/pna/liquibase/changelog.xml"/>
+    <include file="/com/borets/addon/mu/liquibase/changelog.xml"/>
+    <include file="/com/borets/addon/att/liquibase/changelog.xml"/>
 
     <includeAll path="/com/borets/wedb/liquibase/changelog"/>
 

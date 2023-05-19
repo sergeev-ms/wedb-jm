@@ -2,11 +2,10 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://browseCaption"
-        focusComponent="installPlansTable"
->
+        focusComponent="installPlansTable">
     <data readOnly="true">
         <collection id="installPlansDc" class="com.borets.wedb.entity.InstallPlan">
-            <fetchPlan extends="_local" systemProperties="true">
+            <fetchPlan extends="_local">
                 <property name="well">
                     <property name="wellName"/>
                     <property name="wellID"/>
@@ -25,6 +24,9 @@
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="installPlansTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="installPlansTable" dataLoader="installPlansDl">
             <properties include=".*"/>
@@ -63,7 +65,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

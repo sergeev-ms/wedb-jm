@@ -4,26 +4,19 @@ import com.borets.wedb.entity.prolift.ProliftCase
 import com.borets.wedb.entity.prolift.ProliftEquipment
 import com.borets.wedb.entity.prolift.ProliftProject
 import com.borets.wedb.service.ProliftIntegrationService
-import com.haulmont.cuba.gui.components.Action
 import com.haulmont.cuba.gui.screen.*
-import javax.inject.Inject
 import io.jmix.core.LoadContext
+import io.jmix.ui.action.Action
 import io.jmix.ui.model.CollectionContainer
 import io.jmix.ui.model.CollectionLoader
 import io.jmix.ui.model.InstanceContainer
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.LookupComponent
-import io.jmix.ui.screen.StandardLookup
-import io.jmix.ui.screen.Install
+import io.jmix.ui.screen.*
 import io.jmix.ui.screen.Target
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.Target
+import javax.inject.Inject
 
 @UiController("wedb_ProliftProject.browse")
 @UiDescriptor("prolift-project-browse.xml")
 @LookupComponent("projectTable")
-@LoadDataBeforeShow
 class ProliftProjectBrowse : StandardLookup<ProliftProject>() {
 
     @Inject

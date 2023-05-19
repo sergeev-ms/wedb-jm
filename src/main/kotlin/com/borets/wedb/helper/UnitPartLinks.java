@@ -1,6 +1,6 @@
 package com.borets.wedb.helper;
 
-import com.borets.addon.pn.entity.*;
+import com.borets.addons.pna.entity.*;
 import com.borets.wedb.entity.units.*;
 
 import javax.annotation.Nullable;

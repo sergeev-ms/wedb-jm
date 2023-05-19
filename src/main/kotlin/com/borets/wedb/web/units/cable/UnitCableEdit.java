@@ -1,8 +1,8 @@
 package com.borets.wedb.web.units.cable;
 
+import com.borets.addon.mu.app.MeasurementUnitsBean;
 import com.borets.addon.mu.entity.MeasurementUnit;
 import com.borets.addon.mu.entity.MuType;
-import com.borets.addon.mu.service.MeasurementService;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.units.UnitCable;
 import com.borets.wedb.web.units.unit.UnitEdit;
@@ -12,6 +12,7 @@ import io.jmix.ui.screen.EditedEntityContainer;
 import io.jmix.ui.screen.Subscribe;
 import io.jmix.ui.screen.UiController;
 import io.jmix.ui.screen.UiDescriptor;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -22,8 +23,8 @@ import java.util.List;
 @UiDescriptor("unit-cable-edit.xml")
 @EditedEntityContainer("unitDc")
 public class UnitCableEdit extends UnitEdit<UnitCable> {
-    @Inject
-    private MeasurementService measurementService;
+    @Autowired
+    private MeasurementUnitsBean measurementUnitsBean;
 
     @Inject
     private TextField<BigDecimal> cableLengthField;
@@ -41,7 +42,7 @@ public class UnitCableEdit extends UnitEdit<UnitCable> {
     }
 
     private void setFieldCaption(List<TextField<?>> fields, MuType type) {
-        MeasurementUnit measurementUnit = measurementService.getMeasurementUnit(type);
+        MeasurementUnit measurementUnit = measurementUnitsBean.getMeasurementUnit(type);
         if (measurementUnit == null)
             return;
         fields.forEach(field -> {

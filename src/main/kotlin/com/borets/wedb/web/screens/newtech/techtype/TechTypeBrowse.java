@@ -10,6 +10,5 @@ import io.jmix.ui.screen.UiDescriptor;
 @UiController("wedb_TechType.browse")
 @UiDescriptor("tech-type-browse.xml")
 @LookupComponent("techTypesTable")
-@LoadDataBeforeShow
 public class TechTypeBrowse extends StandardLookup<TechType> {
 }

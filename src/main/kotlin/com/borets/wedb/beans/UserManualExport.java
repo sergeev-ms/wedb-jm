@@ -1,18 +1,19 @@
 package com.borets.wedb.beans;
 
 import com.borets.wedb.config.UserManualConfig;
-import com.haulmont.cuba.core.app.FileStorageService;
+import com.haulmont.cuba.core.app.CubaFileStorage;
 import com.haulmont.cuba.core.entity.FileDescriptor;
 import com.haulmont.cuba.core.global.DataManager;
+import com.haulmont.cuba.core.global.FileStorageException;
 import com.haulmont.cuba.gui.export.ByteArrayDataProvider;
 import com.haulmont.cuba.gui.export.ExportDisplay;
 import com.haulmont.cuba.gui.export.ExportFormat;
-import com.haulmont.cuba.web.AppUI;
-import io.jmix.core.FileStorageException;
 import io.jmix.core.Messages;
 import io.jmix.ui.Notifications;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.inject.Inject;
@@ -31,9 +32,12 @@ public class UserManualExport {
     @Inject
     private DataManager dataManager;
     @Inject
-    private FileStorageService fileStorageService;
-    @Inject
     private Logger log;
+    @Autowired
+    private ObjectProvider<Notifications> notificationsProvider;
+    @Autowired
+    private CubaFileStorage fileStorage;
+
 
     public void ntUserManual() {
         final UUID fileDescriptorId = userManualConfig.getNtFileDescriptorId();
@@ -46,10 +50,11 @@ public class UserManualExport {
     }
 
     private void show(UUID fileDescriptorId, String resourceName) {
-        final Notifications notifications = AppUI.getCurrent().getNotifications();
+        final Notifications notifications = notificationsProvider.getIfAvailable();
+
         if (fileDescriptorId == null) {
             notifications.create(Notifications.NotificationType.WARNING)
-                    .withCaption(messages.getMainMessage("wedb_UserManualExport.notification.descriptorIsNull"))
+                    .withCaption(messages.getMessage("com.borets.wedb.web/wedb_UserManualExport.notification.descriptorIsNull"))
                     .show();
             return;
         }
@@ -59,12 +64,12 @@ public class UserManualExport {
                 .optional()
                 .ifPresent(fileDescriptor -> {
                     try {
-                        byte[] bytes = fileStorageService.loadFile(fileDescriptor);
+                        byte[] bytes = fileStorage.loadFile(fileDescriptor);
                         exportDisplay.show(new ByteArrayDataProvider(bytes), resourceName, ExportFormat.PDF);
                     } catch (FileStorageException e) {
                         log.debug(ExceptionUtils.getStackTrace(e));
                         notifications.create(Notifications.NotificationType.ERROR)
-                                .withCaption(messages.getMainMessage("wedb_UserManualExport.notification.fileNotExists"))
+                                .withCaption(messages.getMessage("com.borets.wedb.web/wedb_UserManualExport.notification.fileNotExists"))
                                 .show();
                     }
                 });

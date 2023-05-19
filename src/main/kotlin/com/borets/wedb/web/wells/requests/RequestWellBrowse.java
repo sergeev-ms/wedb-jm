@@ -3,27 +3,20 @@ package com.borets.wedb.web.wells.requests;
 import com.borets.wedb.entity.RequestEditWell;
 import com.borets.wedb.entity.RequestNewWell;
 import com.borets.wedb.entity.RequestWell;
-import com.haulmont.cuba.gui.components.Action;
-import com.haulmont.cuba.gui.screen.*;
 import io.jmix.core.Metadata;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.component.Component;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.component.Table;
 import io.jmix.ui.model.CollectionContainer;
-import io.jmix.ui.screen.LookupComponent;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.StandardLookup;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
 
 @UiController("wedb$WellRequest.browse")
 @UiDescriptor("request-well-browse.xml")
 @LookupComponent("requestWellsTable")
-@LoadDataBeforeShow
 public class RequestWellBrowse extends StandardLookup<RequestWell> {
     @Inject
     private ScreenBuilders screenBuilders;

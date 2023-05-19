@@ -1,12 +1,7 @@
 package com.borets.wedb.service.report.mapper;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.wedb.entity.CountryExt;
-import com.borets.wedb.entity.Customer;
-import com.borets.wedb.entity.Employee;
-import com.borets.wedb.entity.Manufacturer;
-import com.borets.wedb.entity.Oilfield;
-import com.borets.wedb.entity.Well;
+import com.borets.addons.pna.entity.Part;
+import com.borets.wedb.entity.*;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.activities.ActivityPull;
 import com.borets.wedb.entity.system.SystemUnit;
@@ -14,13 +9,12 @@ import com.borets.wedb.entity.units.Unit;
 import com.borets.wedb.service.report.dto.DataEquipmentRow;
 import com.borets.wedb.service.report.dto.DataFooter;
 import com.borets.wedb.service.report.dto.DataHeader;
-
-import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
-import javax.annotation.processing.Generated;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import javax.annotation.processing.Generated;
+import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
 
 @Generated(
         value = "org.mapstruct.ap.MappingProcessor",

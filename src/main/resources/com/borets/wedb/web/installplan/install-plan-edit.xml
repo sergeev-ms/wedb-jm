@@ -6,13 +6,13 @@
     <data>
         <instance id="installPlanDc" class="com.borets.wedb.entity.InstallPlan">
             <fetchPlan extends="_local">
-                <property name="well" fetchPlan="_minimal">
-                    <property name="area" fetchPlan="_minimal"/>
-                    <property name="oilfield" fetchPlan="_minimal"/>
+                <property name="well" fetchPlan="_instance_name">
+                    <property name="area" fetchPlan="_instance_name"/>
+                    <property name="oilfield" fetchPlan="_instance_name"/>
                 </property>
-                <property name="oilfield" fetchPlan="_minimal"/>
-                <property name="customer" fetchPlan="_minimal"/>
-                <property name="install" fetchPlan="_minimal"/>
+                <property name="oilfield" fetchPlan="_instance_name"/>
+                <property name="customer" fetchPlan="_instance_name"/>
+                <property name="install" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader/>
         </instance>
@@ -21,7 +21,7 @@
                 <query><![CDATA[select e from wedb$Well e]]></query>
             </loader>
         </collection>
-        <collection id="customersDc" class="com.borets.wedb.entity.Customer" fetchPlan="_minimal">
+        <collection id="customersDc" class="com.borets.wedb.entity.Customer" fetchPlan="_instance_name">
             <loader>
                 <query><![CDATA[select e from wedb$Customer e]]></query>
             </loader>
@@ -29,8 +29,7 @@
     </data>
     <dialogMode height="800" width="1100"/>
     <facets>
-        <dataLoadCoordinator auto="true"/>
-        <dynattr:dynamicAttributes/>
+        <dataLoadCoordinator/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="installPlanDc">
@@ -42,7 +41,7 @@
                         <action id="clear" type="entity_clear"/>
                     </actions>
                 </entityComboBox>
-                <comboBox id="customerField" property="customer" optionsContainer="customersDc"/>
+                <entityComboBox id="customerField" property="customer" optionsContainer="customersDc"/>
                 <entityPicker property="oilfield" id="oilfieldField" caption="msg://oilfieldName"/>
                 <textField property="wellName" id="wellNameField" caption="msg://wellName" editable="true"/>
                 <dateField id="startDateField" property="startDate" required="true"/>

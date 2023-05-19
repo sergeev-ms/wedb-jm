@@ -1,10 +1,10 @@
 package com.borets.wedb.web.screens.widgets.panels.motorsonwell;
 
 import com.borets.wedb.entity.CountryExt;
-import com.haulmont.addon.dashboard.web.annotation.DashboardWidget;
-import com.haulmont.addon.dashboard.web.annotation.WidgetParam;
 import com.haulmont.cuba.core.global.DataManager;
 import io.jmix.core.TimeSource;
+import io.jmix.dashboardsui.annotation.DashboardWidget;
+import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
 import io.jmix.ui.component.Label;
 import io.jmix.ui.screen.ScreenFragment;

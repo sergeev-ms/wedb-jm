@@ -1,10 +1,10 @@
 package com.borets.wedb.beans;
 
 import com.google.gson.Gson;
-import com.haulmont.charts.gui.components.pivot.PivotTable;
-import com.haulmont.charts.gui.pivottable.model.Renderers;
-import com.haulmont.cuba.security.app.UserSettingService;
+import io.jmix.pivottable.component.PivotTable;
+import io.jmix.pivottable.model.Renderers;
 import io.jmix.ui.screen.Screen;
+import io.jmix.ui.settings.UserSettingService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 

@@ -1,13 +1,15 @@
 package com.borets.wedb.entity.newtech;
 
-import com.borets.addon.pn.entity.Part;
+import com.borets.addons.pna.entity.Part;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.User;
 import com.borets.wedb.entity.ft.FieldTrial;
 import com.borets.wedb.entity.units.Unit;
 import com.haulmont.cuba.core.entity.StandardEntity;
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents;
-import com.haulmont.cuba.core.global.*;
+import com.haulmont.cuba.core.global.AppBeans;
+import com.haulmont.cuba.core.global.PersistenceHelper;
+import com.haulmont.cuba.core.global.UserSessionSource;
+import io.jmix.core.DataManager;
 import io.jmix.core.MessageTools;
 import io.jmix.core.Metadata;
 import io.jmix.core.TimeSource;
@@ -15,6 +17,7 @@ import io.jmix.core.metamodel.annotation.DependsOnProperties;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import io.jmix.core.metamodel.annotation.JmixProperty;
+import io.jmix.data.DdlGeneration;
 
 import javax.annotation.PostConstruct;
 import javax.persistence.*;
@@ -22,11 +25,15 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
+@DdlGeneration(unmappedConstraints = {"FK_WEDB_TRACKER_ON_PART", "IDX_WEDB_TRACKER_PART"})
 @JmixEntity
-@DdlGeneration(unmappedColumns = {"PART_ID"})
-@PublishEntityChangedEvents
 @Table(name = "WEDB_TRACKER", indexes = {
-        @Index(name = "IDX_WEDB_TRACKER_PART", columnList = "PART_ID")
+        @Index(name = "IDX_WEDB_TRACKER_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_TRACKER_TECH_TYPE", columnList = "TECH_TYPE_ID"),
+        @Index(name = "IDX_WEDB_TRACKER_PART", columnList = "PART_ID"),
+        @Index(name = "IDX_WEDB_TRACKER_UNIT", columnList = "UNIT_ID"),
+        @Index(name = "IDX_WEDB_TRACKER_AUTHOR", columnList = "AUTHOR_ID"),
+        @Index(name = "IDX_WEDB_TRACKER_FIELD_TRIAL", columnList = "FIELD_TRIAL_ID")
 })
 @Entity(name = "wedb_Tracker")
 public class Tracker extends StandardEntity {
@@ -47,8 +54,8 @@ public class Tracker extends StandardEntity {
     @JoinColumn(name = "PART_ID")
     private Part part;
 
-    @JoinColumn(name = "UNIT_ID")
     @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "UNIT_ID")
     private Unit unit;
 
     @Column(name = "RFQ_NUMBER")
@@ -138,7 +145,7 @@ public class Tracker extends StandardEntity {
         this.author = author;
     }
 
-    @DependsOnProperties(value = "infoUpdated")
+    @DependsOnProperties({"infoUpdated"})
     @JmixProperty
     public Integer getInfoUpdatedDays() {
         return getDaysBetween(infoUpdated, null, true);
@@ -192,7 +199,7 @@ public class Tracker extends StandardEntity {
 
     private int getDaysBetween(Date date1, Date date2, boolean calculateWithCurrentDate) {
         if (date2 == null && calculateWithCurrentDate) {
-            final TimeSource timeSource = AppBeans.get(TimeSource.NAME, TimeSource.class);
+            final TimeSource timeSource = AppBeans.get(TimeSource.class);
             date2 = timeSource.currentTimestamp();
         }
         if (date1 != null && date2 != null) {
@@ -348,12 +355,12 @@ public class Tracker extends StandardEntity {
     @DependsOnProperties({"number"})
     @InstanceName
     public String getNameOfInstance() {
-        final MessageTools messageTools = AppBeans.get(MessageTools.NAME);
-        final Metadata metadata = AppBeans.get(Metadata.NAME);
+        final MessageTools messageTools = AppBeans.get(MessageTools.class);
+        final Metadata metadata = AppBeans.get(Metadata.class);
         final boolean isNew = PersistenceHelper.isNew(this);
         String namePattern;
         String instanceName;
-        final String message = messageTools.getEntityCaption(metadata.getClassNN(this.getClass()));
+        final String message = messageTools.getEntityCaption(metadata.getClass(this.getClass()));
         if (isNew) {
             namePattern = "%s";
             instanceName = String.format(namePattern, message);
@@ -366,12 +373,12 @@ public class Tracker extends StandardEntity {
 
     @PostConstruct
     public void postConstruct(DataManager dataManager, UserSessionSource userSessionSource) {
-        dataManager.secure()
-                .load(CountryExt.class)
+        dataManager.load(CountryExt.class)
+                .all()
                 .optional()
                 .ifPresent(this::setCountry);
         if (userSessionSource.checkCurrentUserSession()) {
-            final User user = userSessionSource.getUserSession().getUser();
+            final User user = ((User) userSessionSource.getUserSession().getUser());
             setAuthor(user);
         }
     }

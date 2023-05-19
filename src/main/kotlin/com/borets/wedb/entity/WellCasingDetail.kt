@@ -3,30 +3,32 @@ package com.borets.wedb.entity
 import com.borets.wedb.entity.enums.WellCasingSize
 import com.borets.wedb.entity.enums.WellCasingWeight
 import com.haulmont.cuba.core.entity.StandardEntity
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.annotation.PropertyDatatype
 import java.math.BigDecimal
 import javax.persistence.*
-import io.jmix.core.metamodel.annotation.JmixEntity
-import io.jmix.core.metamodel.annotation.JmixProperty
 
 @JmixEntity
-@Table(name = "WEDB_WELL_CASING_DETAIL")
+@Table(name = "WEDB_WELL_CASING_DETAIL", indexes = [
+    Index(name = "IDX_WEDB_WELL_CASING_DETAIL_WELL_GEOLOGY_FLUID", columnList = "WELL_GEOLOGY_FLUID_ID")
+])
 @Entity(name = "wedb_WellCasingDetail")
 open class WellCasingDetail : StandardEntity() {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "WELL_GEOLOGY_FLUID_ID")
+    @JoinColumn(name = "WELL_GEOLOGY_FLUID_ID", nullable = false)
     var wellGeologyFluid: WellGeologyFluid? = null
 
     @Column(name = "ORDER_")
     var order: Int? = null
 
-    @Column(name = "CASING_SIZE")
+    @Column(name = "CASING_SIZE", length = 50)
     private var casingSize: String? = null
 
-    @Column(name = "CASING_WEIGHT")
+    @Column(name = "CASING_WEIGHT", length = 50)
     private var casingWeight: String? = null
 
-    @JmixProperty
-    @Column(name = "CASING_LENGTH", precision = 19, scale = 2)
+    @PropertyDatatype("Length")
+    @Column(name = "CASING_LENGTH")
     var casingLength: BigDecimal? = null
 
 

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+<!--missing indexes-->
+    <changeSet author="wedb"
+               id="1">
+        <createIndex indexName="IDX_WEDB_ACTIVITY_INSTALL_GEOLOGY_FLUID"
+                     tableName="WEDB_ACTIVITY_INSTALL">
+            <column name="GEOLOGY_FLUID_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="2">
+        <createIndex indexName="IDX_WEDB_EMPLOYEE_COUNTRY"
+                     tableName="WEDB_EMPLOYEE">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="3">
+        <createIndex indexName="IDX_WEDB_FIELD_TRIAL_COUNTRY"
+                     tableName="WEDB_FIELD_TRIAL">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="4">
+        <createIndex indexName="IDX_WEDB_FIELD_TRIAL_SYSTEM"
+                     tableName="WEDB_FIELD_TRIAL">
+            <column name="SYSTEM_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="5">
+        <createIndex indexName="IDX_WEDB_NTT_RESPONSIBLE_COUNTRY"
+                     tableName="WEDB_NTT_RESPONSIBLE">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="6">
+        <createIndex indexName="IDX_WEDB_SYSTEM_COUNTRY"
+                     tableName="WEDB_SYSTEM">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="7">
+        <createIndex indexName="IDX_WEDB_TRACKER_COUNTRY"
+                     tableName="WEDB_TRACKER">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="8">
+        <createIndex indexName="IDX_WEDB_TRACKER_UNIT"
+                     tableName="WEDB_TRACKER">
+            <column name="UNIT_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="9">
+        <createIndex indexName="IDX_WEDB_WELL_COUNTRY"
+                     tableName="WEDB_WELL">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="wedb"
+               id="10">
+        <createIndex indexName="IDX_WEDB_WELL_COUNTRY"
+                     tableName="WEDB_WELL_REQUEST">
+            <column name="COUNTRY_ID"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="11" author="wedb">
+        <addForeignKeyConstraint baseColumnNames="ACTIVITY_ID"
+                                 baseTableName="WEDB_ACTIVITY_FILE_DESCRIPTOR_LINK"
+                                 constraintName="FK_WEDACTFILDES_ON_ACTIVITY"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet id="12" author="wedb">
+        <createIndex indexName="IDX_WEDB_ACTIVITY_UNQ"
+                     tableName="WEDB_ACTIVITY"
+                     unique="true">
+            <column name="NUMBER_ACT"/>
+            <column name="DELETE_TS"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

@@ -5,6 +5,7 @@ import com.google.common.base.Strings;
 import com.haulmont.cuba.core.global.AppBeans;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.View;
+import io.jmix.core.Metadata;
 import io.jmix.core.common.util.ParamsMap;
 
 import javax.validation.ConstraintValidator;
@@ -23,8 +24,9 @@ public class UnitUniqueSerialValidator implements ConstraintValidator<CheckUnitU
             return true;
         else {
             final DataManager dataManager = AppBeans.get(DataManager.class);
+            final Metadata metadata = AppBeans.get(Metadata.class);
             String queryTemplate = "select e from %s e where e.serialNumber = :serialNumber and e.id <> :id";
-            final String query = String.format(queryTemplate, value.getMetaClass());
+            final String query = String.format(queryTemplate, metadata.getClass(value.getClass()));
             final String serialNumber = value.getSerialNumber();
             int count = 0;
             if (!Strings.isNullOrEmpty(serialNumber))

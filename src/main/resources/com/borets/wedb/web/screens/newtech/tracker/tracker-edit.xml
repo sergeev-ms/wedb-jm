@@ -2,25 +2,27 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://trackerEdit.caption"
-        focusComponent="form"
->
+        focusComponent="form">
     <data>
         <instance id="trackerDc" class="com.borets.wedb.entity.newtech.Tracker">
             <fetchPlan extends="_local">
-                <property name="country" fetchPlan="_minimal"/>
-                <property name="techType" fetchPlan="_minimal"/>
-                <property name="part" fetchPlan="_minimal"/>
-                <property name="unit" fetchPlan="_minimal"/>
+                <property name="country" fetchPlan="_instance_name"/>
+                <property name="techType" fetchPlan="_instance_name"/>
+                <property name="part" fetchPlan="_instance_name"/>
+                <property name="unit" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader/>
         </instance>
-        <collection id="techTypeOptionsDc" class="com.borets.wedb.entity.newtech.TechType" fetchPlan="_minimal">
+        <collection id="techTypeOptionsDc" class="com.borets.wedb.entity.newtech.TechType" fetchPlan="_instance_name">
             <loader>
                 <query>select e from wedb_TechType e</query>
             </loader>
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="scrollBox" spacing="true" width="80%">
         <label id="windowCaption" stylename="bold h3"/>
         <scrollBox id="scrollBox" spacing="true">
@@ -34,7 +36,7 @@
                                 <action id="clear" type="entity_clear"/>
                             </actions>
                         </entityPicker>
-                        <comboBox id="techTypeField" property="techType" required="true"
+                        <entityComboBox id="techTypeField" property="techType" required="true"
                                   optionsContainer="techTypeOptionsDc"/>
                         <textField id="statusField" property="status" editable="false" stylename="borderless"/>
                     </column>
@@ -109,7 +111,7 @@
                     </column>
                 </form>
             </groupBox>
-            <fragment screen="attachments_AttachmentsFragment"/>
+<!--            <fragment screen="attachments_AttachmentsFragment"/>-->
         </scrollBox>
         <hbox id="editActions" spacing="true" width="100%" expand="noUpdatesBox">
             <button action="windowCommitAndClose" caption="msg://button.caption"/>
@@ -126,7 +128,4 @@
             </hbox>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

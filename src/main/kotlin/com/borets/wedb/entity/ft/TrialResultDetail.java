@@ -6,7 +6,10 @@ import io.jmix.core.metamodel.annotation.JmixEntity;
 import javax.persistence.*;
 
 @JmixEntity
-@Table(name = "WEDB_TRIAL_RESULT_DETAIL")
+@Table(name = "WEDB_TRIAL_RESULT_DETAIL", indexes = {
+        @Index(name = "IDX_WEDB_TRIAL_RESULT_DETAIL_CRITERIA_TYPE", columnList = "CRITERIA_TYPE_ID"),
+        @Index(name = "IDX_WEDB_TRIAL_RESULT_DETAIL_FIELD_TRIAL", columnList = "FIELD_TRIAL_ID")
+})
 @Entity(name = "wedb_TrialResultDetail")
 public class TrialResultDetail extends StandardEntity {
     private static final long serialVersionUID = -5093172569958070851L;
@@ -23,7 +26,7 @@ public class TrialResultDetail extends StandardEntity {
     private Boolean isSucceed;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "FIELD_TRIAL_ID")
+    @JoinColumn(name = "FIELD_TRIAL_ID", nullable = false)
     private FieldTrial fieldTrial;
 
     public FieldTrial getFieldTrial() {

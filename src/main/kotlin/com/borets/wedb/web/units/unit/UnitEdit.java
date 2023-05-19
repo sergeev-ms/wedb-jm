@@ -1,48 +1,37 @@
 package com.borets.wedb.web.units.unit;
 
-import com.borets.addon.pn.entity.Part;
-import com.borets.addon.pn.entity.PartType;
-import com.borets.wedb.config.WedbGlobalConfig;
+import com.borets.addons.pna.entity.Part;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Manufacturer;
 import com.borets.wedb.entity.units.Unit;
 import com.borets.wedb.screenoptions.UnitEditScreenOption;
 import com.borets.wedb.service.UnitDataService;
-import com.haulmont.chile.core.model.MetaClass;
-import com.haulmont.cuba.core.global.*;
+import com.haulmont.cuba.core.global.DataManager;
+import com.haulmont.cuba.core.global.PersistenceHelper;
 import com.haulmont.cuba.gui.Dialogs;
-import com.haulmont.cuba.gui.components.*;
-import io.jmix.core.EntityStates;
-import io.jmix.core.LoadContext;
-import io.jmix.core.Messages;
-import io.jmix.core.Metadata;
-import io.jmix.core.QueryUtils;
+import com.haulmont.cuba.gui.components.PickerField;
+import com.haulmont.cuba.gui.components.SuggestionPickerField;
+import io.jmix.core.*;
 import io.jmix.core.common.util.ParamsMap;
+import io.jmix.core.metamodel.model.MetaClass;
 import io.jmix.ui.ScreenBuilders;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.action.DialogAction;
-import io.jmix.ui.component.GroupBoxLayout;
-import io.jmix.ui.component.HasValue;
-import io.jmix.ui.component.Label;
-import io.jmix.ui.component.RadioButtonGroup;
-import io.jmix.ui.component.TextField;
+import io.jmix.ui.component.*;
 import io.jmix.ui.icon.JmixIcon;
 import io.jmix.ui.model.InstanceContainer;
 import io.jmix.ui.model.InstanceLoader;
-import io.jmix.ui.screen.EditedEntityContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.Target;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Value;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @UiDescriptor("unit-edit.xml")
 @EditedEntityContainer("unitDc")
@@ -58,8 +47,6 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     @Inject
     protected ScreenBuilders screenBuilders;
     @Inject
-    protected WedbGlobalConfig wedbGlobalConfig;
-    @Inject
     protected UnitDataService<T> unitDataService;
     @Inject
     protected EntityStates entityStates;
@@ -67,6 +54,8 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     protected Dialogs dialogs;
     @Inject
     protected MessageBundle messageBundle;
+    @Inject
+    private MetadataTools metadataTools;
 
     @Inject
     protected PickerField<CountryExt> countryField;
@@ -85,7 +74,11 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     @Inject
     protected TextField<String> partNumberStringField;
 
+    @Value("${wedb.references.manufacturers.boretsId}")
+    private String manufacturerId;
+
     private String serialNumber;
+
 
     @Subscribe
     public void onInit(InitEvent event) {
@@ -120,7 +113,7 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     @Install(to = "partNumberField", subject = "searchExecutor")
     private List<Part> partNumberFieldSearchExecutor(String searchString, Map<String, Object> searchParams) {
         final Class<? extends Part> partClass = getEditedEntity().getAssociatedPartClass();
-        MetaClass partMetaClass = metadata.getClassNN(partClass);
+        MetaClass partMetaClass = metadata.getClass(partClass);
         searchString = QueryUtils.escapeForLike(searchString);
 
         String queryString;
@@ -138,7 +131,7 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     @Subscribe("manufacturerField")
     protected void onManufacturerFieldValueChange(HasValue.ValueChangeEvent<Manufacturer> event) {
         final Manufacturer manufacturer = event.getValue();
-        final boolean isBorets = manufacturer != null && wedbGlobalConfig.getBoretsManufacturerId().equals(manufacturer.getId());
+        final boolean isBorets = manufacturer != null && UUID.fromString(manufacturerId).equals(manufacturer.getId());
         partNumberField.setValue(null);
         paramsGb.setVisible(!isBorets);
 //        partNumberField.setVisible(isBorets);
@@ -167,7 +160,8 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     private void setCaptions(Unit item) {
         //Необходимо подписать таб и заголовок
         //TODO: Перенести формирование title в метод класса Unit?
-        final String instanceName = metadata.getTools().getInstanceName(item);
+
+        final String instanceName = metadataTools.getInstanceName(item);
         final String unitTypeMessage = messages.getMessage(PartType.class,
                 PartType.class.getSimpleName() + "." + item.getUnitType().toString());
         final boolean isNew = PersistenceHelper.isNew(item);
@@ -179,12 +173,12 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     public void setEntityToEdit(T item) {
         super.setEntityToEdit(item);
         if (!entityStates.isNew(item)) {
-            if (getEditedEntityContainer().getView() != null) {
+            if (getEditedEntityContainer().getFetchPlan() != null) {
                 @SuppressWarnings("unchecked") final InstanceLoader<T> editedEntityLoader = getEditedEntityLoader();
                 editedEntityLoader.setLoadDelegate(loadContext -> {
-                    final MetaClass metaClass = metadata.getClassNN(loadContext.getMetaClass());
+                    final MetaClass metaClass = metadata.getClass(loadContext.getEntityMetaClass());
                     final LoadContext<T> unitLoadContext = new LoadContext<T>(metaClass)
-                            .setView(loadContext.getView())
+                            .setFetchPlan(loadContext.getFetchPlan())
                             .setId(item.getId());
                     return unitDataService.load(unitLoadContext, true);
                 });
@@ -205,7 +199,7 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
                     .filter(unit -> !unit.equals(getEditedEntity()))
                     .findFirst()
                     .ifPresent(unit ->
-                            dialogs.createOptionDialog(Dialogs.MessageType.WARNING)
+                            dialogs.createOptionDialog()
                                     .withCaption(messageBundle.getMessage("UnitCommonAttrFragment.Dialog.caption"))
                                     .withMessage(messageBundle.getMessage("UnitCommonAttrFragment.Dialog.message"))
                                     .withActions(

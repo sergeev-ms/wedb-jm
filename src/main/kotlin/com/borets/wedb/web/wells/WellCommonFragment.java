@@ -8,32 +8,16 @@ import com.borets.wedb.web.location.district.DistrictBrowse;
 import com.borets.wedb.web.location.oilfield.OilfieldBrowse;
 import com.borets.wedb.web.location.pad.PadBrowse;
 import com.borets.wedb.web.location.reservoir.ReservoirBrowse;
-import com.borets.wedb.web.screens.wellmap.WellMapSpecifyScreen;
 import com.borets.wedb.web.servicefacility.ServiceFacilityBrowse;
-import com.haulmont.charts.gui.map.model.Marker;
-import com.haulmont.cuba.gui.components.*;
 import io.jmix.core.Entity;
 import io.jmix.core.common.util.ParamsMap;
 import io.jmix.ui.ScreenBuilders;
-import io.jmix.ui.component.Button;
-import io.jmix.ui.component.EntityComboBox;
-import io.jmix.ui.component.EntityPicker;
-import io.jmix.ui.component.HasValue;
-import io.jmix.ui.component.LinkButton;
-import io.jmix.ui.component.MaskedField;
-import io.jmix.ui.component.TextField;
+import io.jmix.ui.action.Action;
+import io.jmix.ui.component.*;
 import io.jmix.ui.model.CollectionContainer;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.InstanceContainer;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.ScreenFragment;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.Target;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 import org.apache.commons.compress.utils.Lists;
 
 import javax.inject.Inject;
@@ -117,7 +101,7 @@ public class WellCommonFragment extends ScreenFragment {
 
     @Subscribe(target = Target.PARENT_CONTROLLER)
     private void onBeforeShow(Screen.BeforeShowEvent event) {
-        final Entity editedEntity = ((StandardEditor) getHostScreen()).getEditedEntity();
+        final Entity editedEntity = ((Entity) ((StandardEditor) getHostScreen()).getEditedEntity());
         this.country = ((WellSC) editedEntity).getCountry();
         loadData();
         initScreen();
@@ -133,26 +117,26 @@ public class WellCommonFragment extends ScreenFragment {
         }
     }
 
-    @Subscribe("setOnMapBtn")
-    private void onSetOnMapBtnClick(Button.ClickEvent event) {
-        final WellMapSpecifyScreen screen = screenBuilders.screen(this)
-                .withScreenClass(WellMapSpecifyScreen.class)
-                .withOpenMode(OpenMode.DIALOG)
-                .withAfterCloseListener(afterScreenCloseEvent -> {
-                    if (afterScreenCloseEvent.getCloseAction().equals(WINDOW_COMMIT_AND_CLOSE_ACTION)) {
-                        final Marker marker = afterScreenCloseEvent.getScreen().getMarker();
-                        if (marker != null) {
-                            wellDc.getItem().setWellCoordinateLatitude(BigDecimal.valueOf(marker.getPosition().getLatitude()));
-                            wellDc.getItem().setWellCoordinateLongitude(BigDecimal.valueOf(marker.getPosition().getLongitude()));
-                        }
-                    }
-                })
-                .build();
-        screen.setCountry(country);
-        screen.setLatitude(wellDc.getItem().getWellCoordinateLatitude());
-        screen.setLongitude(wellDc.getItem().getWellCoordinateLongitude());
-        screen.show();
-    }
+//    @Subscribe("setOnMapBtn")
+//    private void onSetOnMapBtnClick(Button.ClickEvent event) {
+//        final WellMapSpecifyScreen screen = screenBuilders.screen(this)
+//                .withScreenClass(WellMapSpecifyScreen.class)
+//                .withOpenMode(OpenMode.DIALOG)
+//                .withAfterCloseListener(afterScreenCloseEvent -> {
+//                    if (afterScreenCloseEvent.getCloseAction().equals(WINDOW_COMMIT_AND_CLOSE_ACTION)) {
+//                        final Marker marker = afterScreenCloseEvent.getScreen().getMarker();
+//                        if (marker != null) {
+//                            wellDc.getItem().setWellCoordinateLatitude(BigDecimal.valueOf(marker.getPosition().getLatitude()));
+//                            wellDc.getItem().setWellCoordinateLongitude(BigDecimal.valueOf(marker.getPosition().getLongitude()));
+//                        }
+//                    }
+//                })
+//                .build();
+//        screen.setCountry(country);
+//        screen.setLatitude(wellDc.getItem().getWellCoordinateLatitude());
+//        screen.setLongitude(wellDc.getItem().getWellCoordinateLongitude());
+//        screen.show();
+//    }
 
     private void loadData() {
         if (this.country != null) {

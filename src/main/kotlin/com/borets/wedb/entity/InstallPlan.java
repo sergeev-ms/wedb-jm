@@ -13,7 +13,12 @@ import javax.persistence.*;
 import java.util.Date;
 
 @JmixEntity
-@Table(name = "WEDB_INSTALL_PLAN")
+@Table(name = "WEDB_INSTALL_PLAN", indexes = {
+        @Index(name = "IDX_WEDB_INSTALL_PLAN_WELL", columnList = "WELL_ID"),
+        @Index(name = "IDX_WEDB_INSTALL_PLAN_OILFIELD", columnList = "OILFIELD_ID"),
+        @Index(name = "IDX_WEDB_INSTALL_PLAN_CUSTOMER", columnList = "CUSTOMER_ID"),
+        @Index(name = "IDX_WEDB_INSTALL_PLAN_INSTALL", columnList = "INSTALL_ID")
+})
 @Entity(name = "wedb_InstallPlan")
 public class InstallPlan extends StandardEntity {
     @Column(name = "NAME")

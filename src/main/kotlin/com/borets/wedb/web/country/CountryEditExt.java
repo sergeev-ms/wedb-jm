@@ -1,6 +1,6 @@
 package com.borets.wedb.web.country;
 
-import com.borets.addon.country.web.screens.country.CountryEdit;
+import com.borets.addon.country.screen.country.CountryEdit;
 import io.jmix.ui.screen.UiController;
 import io.jmix.ui.screen.UiDescriptor;
 

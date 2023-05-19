@@ -14,11 +14,16 @@ import javax.persistence.*;
 import java.util.Date;
 
 @JmixEntity
-@Table(name = "WEDB_COMPLETION_TOOL")
+@Table(name = "WEDB_COMPLETION_TOOL", indexes = {
+        @Index(name = "IDX_WEDB_COMPLETION_TOOL_TYPE", columnList = "TYPE_ID"),
+        @Index(name = "IDX_WEDB_COMPLETION_TOOL_MANUFACTURER", columnList = "MANUFACTURER_ID"),
+        @Index(name = "IDX_WEDB_COMPLETION_TOOL_SYSTEM", columnList = "SYSTEM_ID")
+})
 @Entity(name = "wedb$CompletionTool")
 public class CompletionTool extends BaseUuidEntity implements SoftDelete, Creatable {
     private static final long serialVersionUID = 983570941328658281L;
 
+    @Temporal(TemporalType.DATE)
     @DeletedDate
     @Column(name = "DELETE_TS")
     protected Date deleteTs;

@@ -9,6 +9,7 @@ import com.borets.wedb.service.report.dto.DataHeader;
 import com.haulmont.chile.core.datatypes.Datatype;
 import com.haulmont.chile.core.datatypes.DatatypeRegistry;
 import com.haulmont.cuba.core.global.AppBeans;
+import io.jmix.core.metamodel.datatype.Datatype;
 import org.mapstruct.*;
 
 import java.util.List;

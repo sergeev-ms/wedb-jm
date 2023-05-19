@@ -1,7 +1,6 @@
 package com.borets.wedb.entity;
 
 import com.borets.wedb.entity.enums.ContractType;
-import com.haulmont.chile.core.annotations.NamePattern;
 import com.haulmont.cuba.core.entity.BaseIntegerIdEntity;
 import com.haulmont.cuba.core.entity.Creatable;
 import com.haulmont.cuba.core.entity.SoftDelete;
@@ -16,11 +15,14 @@ import javax.persistence.*;
 import java.util.Date;
 
 @JmixEntity
-@Table(name = "WEDB_CONTRACT")
+@Table(name = "WEDB_CONTRACT", indexes = {
+        @Index(name = "IDX_WEDB_CONTRACT_CUSTOMER", columnList = "CUSTOMER_ID")
+})
 @Entity(name = "wedb$Contract")
 public class Contract extends BaseIntegerIdEntity implements SoftDelete, Creatable {
     private static final long serialVersionUID = -1386864046624053739L;
 
+    @Temporal(TemporalType.DATE)
     @CreatedDate
     @Column(name = "CREATE_TS")
     protected Date createTs;

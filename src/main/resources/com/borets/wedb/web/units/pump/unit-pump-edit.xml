@@ -7,12 +7,12 @@
         <instance id="unitDc" class="com.borets.wedb.entity.units.UnitPump"
                   fetchPlan="unit-edit-view">
         </instance>
-        <collection id="sizesDc" class="com.borets.wedb.entity.system.PumpSize" fetchPlan="_minimal">
+        <collection id="sizesDc" class="com.borets.wedb.entity.system.PumpSize" fetchPlan="_instance_name">
             <loader id="sizesDl">
                 <query>select e from wedb_PumpSize e</query>
             </loader>
         </collection>
-        <collection id="flowratesDc" class="com.borets.wedb.entity.system.PumpFlowrate" fetchPlan="_minimal">
+        <collection id="flowratesDc" class="com.borets.wedb.entity.system.PumpFlowrate" fetchPlan="_instance_name">
             <loader id="flowratesDl">
                 <query>select e from wedb_PumpFlowrate e</query>
             </loader>
@@ -29,9 +29,9 @@
                             <form width="300px">
                                 <column width="100%">
                                     <comboBox id="systemTypeType" property="systemType" required="true"/>
-                                    <comboBox id="unitSizeField" optionsContainer="sizesDc" property="unitSize"
+                                    <entityComboBox id="unitSizeField" optionsContainer="sizesDc" property="unitSize"
                                               required="true"/>
-                                    <comboBox id="flowrateField" optionsContainer="flowratesDc" property="flowrate"
+                                    <entityComboBox id="flowrateField" optionsContainer="flowratesDc" property="flowrate"
                                               required="true"/>
                                     <textField id="rotationField" property="rotation"/>
                                     <textField id="materialSpecField" property="materialSpec"/>
@@ -51,7 +51,4 @@
             </tab>
         </tabSheet>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

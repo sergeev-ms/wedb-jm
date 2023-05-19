@@ -10,5 +10,4 @@ import io.jmix.ui.screen.StandardLookup
 @UiController("wedb_SuccessCriterionType.browse")
 @UiDescriptor("success-criteria-type-browse.xml")
 @LookupComponent("successCriteriaTable")
-@LoadDataBeforeShow
 class SuccessCriterionTypeBrowse : StandardLookup<SuccessCriterionType>()

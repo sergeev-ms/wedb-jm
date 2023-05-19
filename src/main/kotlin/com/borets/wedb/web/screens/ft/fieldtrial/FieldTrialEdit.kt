@@ -11,42 +11,30 @@ import com.borets.wedb.entity.system.System
 import com.borets.wedb.web.system.SystemLookup
 import com.haulmont.cuba.gui.components.*
 import com.haulmont.cuba.gui.screen.*
-import javax.inject.Inject
-import io.jmix.ui.component.ComboBox
-import io.jmix.ui.component.EntityPicker
 import io.jmix.core.EntityStates
 import io.jmix.core.MetadataTools
 import io.jmix.ui.ScreenBuilders
 import io.jmix.ui.UiComponents
-import io.jmix.ui.component.Label
-import io.jmix.ui.component.LinkButton
+import io.jmix.ui.action.Action
+import io.jmix.ui.component.*
+import io.jmix.ui.component.CheckBox
+import io.jmix.ui.component.Component
 import io.jmix.ui.component.DataGrid
+import io.jmix.ui.component.Label
 import io.jmix.ui.component.TextArea
 import io.jmix.ui.component.TextField
-import io.jmix.ui.component.HasValue
-import io.jmix.ui.component.Component
-import io.jmix.ui.component.ValidationErrors
 import io.jmix.ui.icon.JmixIcon
 import io.jmix.ui.model.CollectionContainer
 import io.jmix.ui.model.DataContext
 import io.jmix.ui.model.InstanceContainer
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.EditedEntityContainer
-import io.jmix.ui.screen.StandardEditor
-import io.jmix.ui.screen.MessageBundle
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.Target
-import io.jmix.ui.screen.Install
-import io.jmix.ui.screen.ScreenOptions
-import io.jmix.ui.screen.MapScreenOptions
+import io.jmix.ui.screen.*
 import io.jmix.ui.screen.OpenMode
 import io.jmix.ui.screen.Target
+import javax.inject.Inject
 
 @UiController("wedb_FieldTrial.edit")
 @UiDescriptor("field-trial-edit.xml")
 @EditedEntityContainer("fieldTrialDc")
-@LoadDataBeforeShow
 class FieldTrialEdit : StandardEditor<FieldTrial>() {
     @Inject
     private lateinit var metadataTools: MetadataTools
@@ -164,8 +152,8 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
     @Install(to = "trialResultField", subject = "optionIconProvider")
     private fun trialResultFieldOptionIconProvider(unitTestingResult: UnitTestingResult?): String {
         return if (unitTestingResult == UnitTestingResult.PASSED) {
-            CubaIcon.CHECK.source()
-        } else CubaIcon.REMOVE.source()
+            JmixIcon.CHECK.source()
+        } else JmixIcon.REMOVE.source()
     }
 
     @Subscribe("systemField.lookup")
@@ -252,7 +240,6 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
 
     @Install(to = "successCriteriaTable.primaryColumn", subject = "columnGenerator")
     private fun successCriteriaTablePrimaryColumnColumnGenerator(event: DataGrid.ColumnGeneratorEvent<SuccessCriterion>): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(CheckBox::class.java).apply {
             this.setWidthAuto()
             this.value = event.item.primary
@@ -265,7 +252,6 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
 
     @Install(to = "successCriteriaTable.clarificationColumn", subject = "columnGenerator")
     private fun successCriteriaTableClarificationColumnColumnGenerator(event: DataGrid.ColumnGeneratorEvent<SuccessCriterion>): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(TextField.TYPE_STRING).apply {
 //            this.setWidthAuto()
             this.value = event.item.description
@@ -286,7 +272,6 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
 
     @Install(to = "trialResultsTable.commentArea", subject = "columnGenerator")
     private fun trialResultsTableCommentAreaColumnGenerator(event: DataGrid.ColumnGeneratorEvent<TrialResultDetail>): Component {
-        @Suppress("UnstableApiUsage")
         val textArea = uiComponents.create(TextArea.TYPE_STRING).apply {
             this.rows = 3
             this.setWidthFull()
@@ -300,7 +285,6 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
 
     @Install(to = "trialResultsTable.isSucceedColumn", subject = "columnGenerator")
     private fun trialResultsTableIsSucceedColumnGenerator(event: DataGrid.ColumnGeneratorEvent<TrialResultDetail>): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(LookupField::class.java).apply {
             this.setWidth("100px")
             val options: Map<String, Boolean> = mapOf(Pair("Succeed", true), Pair("Failed", false))

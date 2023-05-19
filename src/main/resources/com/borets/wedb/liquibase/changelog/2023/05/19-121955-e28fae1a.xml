@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+<!--    recreate fks w/o on delete cascade-->
+    <changeSet author="wedb"
+               id="3">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_COMMISSIONING"
+                                  constraintName="FK_WEDB_ACTIVITY_COMMISSIONING_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="4">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_COMMISSIONING"
+                                 constraintName="FK_WEDB_ACTIVITY_COMMISSIONING_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="5">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_DIFA"
+                                  constraintName="FK_WEDB_ACTIVITY_DIFA_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="6">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_DIFA"
+                                 constraintName="FK_WEDB_ACTIVITY_DIFA_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="7">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_FAILURE"
+                                  constraintName="FK_WEDB_ACTIVITY_FAILURE_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="8">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_FAILURE"
+                                 constraintName="FK_WEDB_ACTIVITY_FAILURE_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="9">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_INSTALL"
+                                  constraintName="FK_WEDB_ACTIVITY_INSTALL_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="10">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_INSTALL"
+                                 constraintName="FK_WEDB_ACTIVITY_INSTALL_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="11">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_PULL"
+                                  constraintName="FK_WEDB_ACTIVITY_PULL_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="12">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_PULL"
+                                 constraintName="FK_WEDB_ACTIVITY_PULL_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="13">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_STOP"
+                                  constraintName="FK_WEDB_ACTIVITY_STOP_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="14">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_STOP"
+                                 constraintName="FK_WEDB_ACTIVITY_STOP_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="15">
+        <dropForeignKeyConstraint baseTableName="WEDB_ACTIVITY_TESTING"
+                                  constraintName="FK_WEDB_ACTIVITY_TESTING_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="16">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_ACTIVITY_TESTING"
+                                 constraintName="FK_WEDB_ACTIVITY_TESTING_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_ACTIVITY"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="17">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_BOLT_DISCHARGE_HEAD"
+                                  constraintName="FK_WEDB_UNIT_BOLT_DISCHARGE_HEAD_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="18">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_BOLT_DISCHARGE_HEAD"
+                                 constraintName="FK_WEDB_UNIT_BOLT_DISCHARGE_HEAD_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="19">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_BOLT_INTAKE"
+                                  constraintName="FK_WEDB_UNIT_BOLT_INTAKE_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="20">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_BOLT_INTAKE"
+                                 constraintName="FK_WEDB_UNIT_BOLT_INTAKE_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="21">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_CABLE"
+                                  constraintName="FK_WEDB_UNIT_CABLE_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="22">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_CABLE"
+                                 constraintName="FK_WEDB_UNIT_CABLE_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="23">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_DRIVE"
+                                  constraintName="FK_WEDB_UNIT_DRIVE_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="24">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_DRIVE"
+                                 constraintName="FK_WEDB_UNIT_DRIVE_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="25">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_GC"
+                                  constraintName="FK_WEDB_UNIT_GC_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="26">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_GC"
+                                 constraintName="FK_WEDB_UNIT_GC_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="27">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_GH"
+                                  constraintName="FK_WEDB_UNIT_GH_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="28">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_GH"
+                                 constraintName="FK_WEDB_UNIT_GH_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="29">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_GS"
+                                  constraintName="FK_WEDB_UNIT_GS_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="30">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_GS"
+                                 constraintName="FK_WEDB_UNIT_GS_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="31">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_MLE"
+                                  constraintName="FK_WEDB_UNIT_MLE_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="32">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_MLE"
+                                 constraintName="FK_WEDB_UNIT_MLE_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="33">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_MOTOR"
+                                  constraintName="FK_WEDB_UNIT_MOTOR_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="34">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_MOTOR"
+                                 constraintName="FK_WEDB_UNIT_MOTOR_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="35">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_MOTOR_SEAL"
+                                  constraintName="FK_WEDB_UNIT_MOTOR_SEAL_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="36">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_MOTOR_SEAL"
+                                 constraintName="FK_WEDB_UNIT_MOTOR_SEAL_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="37">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_PUMP"
+                                  constraintName="FK_WEDB_UNIT_PUMP_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="38">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_PUMP"
+                                 constraintName="FK_WEDB_UNIT_PUMP_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="39">
+        <dropForeignKeyConstraint baseTableName="WEDB_UNIT_SENSOR"
+                                  constraintName="FK_WEDB_UNIT_SENSOR_ON_ID"/>
+    </changeSet>
+    <changeSet author="wedb"
+               id="40">
+        <addForeignKeyConstraint baseColumnNames="ID"
+                                 baseTableName="WEDB_UNIT_SENSOR"
+                                 constraintName="FK_WEDB_UNIT_SENSOR_ON_ID"
+                                 referencedColumnNames="ID"
+                                 referencedTableName="WEDB_UNIT"/>
+    </changeSet>
+</databaseChangeLog>

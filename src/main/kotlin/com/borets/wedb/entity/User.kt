@@ -1,6 +1,8 @@
 package com.borets.wedb.entity
 
 import io.jmix.core.HasTimeZone
+import io.jmix.core.annotation.DeletedBy
+import io.jmix.core.annotation.DeletedDate
 import io.jmix.core.annotation.Secret
 import io.jmix.core.entity.annotation.JmixGeneratedValue
 import io.jmix.core.entity.annotation.SystemLevel
@@ -8,6 +10,10 @@ import io.jmix.core.metamodel.annotation.DependsOnProperties
 import io.jmix.core.metamodel.annotation.InstanceName
 import io.jmix.core.metamodel.annotation.JmixEntity
 import io.jmix.security.authentication.JmixUserDetails
+import org.springframework.data.annotation.CreatedBy
+import org.springframework.data.annotation.CreatedDate
+import org.springframework.data.annotation.LastModifiedBy
+import org.springframework.data.annotation.LastModifiedDate
 import org.springframework.security.core.GrantedAuthority
 import java.util.*
 import javax.persistence.*
@@ -27,7 +33,7 @@ open class User : JmixUserDetails, HasTimeZone {
     @Column(name = "VERSION", nullable = false)
     var version: Int? = null
 
-    @Column(name = "USERNAME", nullable = false)
+    @Column(name = "LOGIN", nullable = false, length = 50)
     @get:JvmName("getUsername_")
     var username: String? = null
 
@@ -53,6 +59,36 @@ open class User : JmixUserDetails, HasTimeZone {
     @Column(name = "TIME_ZONE_ID")
     @get:JvmName("getTimeZoneId_")
     var timeZoneId: String? = null;
+
+    @CreatedBy
+    @Column(name = "CREATED_BY", length = 50)
+    var createdBy: String? = null
+
+    @CreatedDate
+    @Column(name = "CREATE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var createdDate: Date? = null
+
+    @LastModifiedBy
+    @Column(name = "UPDATED_BY", length = 50)
+    var lastModifiedBy: String? = null
+
+    @LastModifiedDate
+    @Column(name = "UPDATE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var lastModifiedDate: Date? = null
+
+    @DeletedBy
+    @Column(name = "DELETED_BY", length = 50)
+    var deletedBy: String? = null
+
+    @DeletedDate
+    @Column(name = "DELETE_TS")
+    @Temporal(TemporalType.TIMESTAMP)
+    var deletedDate: Date? = null
+
+    @Column(name = "POSITION_")
+    var position: String? = null
 
     @Transient
     protected var userAuthorities: Collection<GrantedAuthority?>? = null

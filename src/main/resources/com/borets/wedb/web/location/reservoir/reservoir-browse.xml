@@ -15,10 +15,8 @@
             </loader>
         </collection>
     </data>
-    <dialogMode height="600"
-                width="800"/>
-    <layout expand="reservoirsTable"
-            spacing="true">
+    <dialogMode height="600" width="800"/>
+    <layout expand="reservoirsTable" spacing="true">
         <cuba:cubaFilter id="filter"
                          applyTo="reservoirsTable"
                          dataLoader="reservoirsDl">
@@ -49,7 +47,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

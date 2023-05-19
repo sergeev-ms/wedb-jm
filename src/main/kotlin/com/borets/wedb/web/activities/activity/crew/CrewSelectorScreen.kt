@@ -2,19 +2,13 @@ package com.borets.wedb.web.activities.activity.crew
 
 import com.borets.wedb.entity.activities.Activity
 import com.haulmont.cuba.gui.screen.*
-import javax.inject.Inject
 import io.jmix.ui.component.Button
 import io.jmix.ui.model.InstanceContainer
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.Screen
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.MapScreenOptions
-import io.jmix.ui.screen.StandardOutcome
+import io.jmix.ui.screen.*
+import javax.inject.Inject
 
 @UiController("wedb_CrewSelectorScreen")
 @UiDescriptor("crew-selector-screen.xml")
-@LoadDataBeforeShow
 class CrewSelectorScreen : Screen() {
     @Inject
     private lateinit var activityDc: InstanceContainer<Activity>

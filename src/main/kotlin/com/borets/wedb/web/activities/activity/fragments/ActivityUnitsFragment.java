@@ -9,39 +9,24 @@ import com.borets.wedb.entity.units.*;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.View;
 import com.haulmont.cuba.gui.Dialogs;
-import com.haulmont.cuba.gui.RemoveOperation;
-import com.haulmont.cuba.gui.components.*;
 import io.jmix.core.Entity;
 import io.jmix.core.Messages;
 import io.jmix.core.Metadata;
 import io.jmix.core.common.util.ParamsMap;
+import io.jmix.ui.RemoveOperation;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.UiComponents;
+import io.jmix.ui.action.Action;
 import io.jmix.ui.action.BaseAction;
 import io.jmix.ui.action.DialogAction;
 import io.jmix.ui.action.list.AddAction;
 import io.jmix.ui.action.list.RemoveAction;
-import io.jmix.ui.component.CheckBox;
-import io.jmix.ui.component.ComboBox;
-import io.jmix.ui.component.Component;
-import io.jmix.ui.component.PopupButton;
-import io.jmix.ui.component.Table;
-import io.jmix.ui.component.TextField;
+import io.jmix.ui.component.*;
 import io.jmix.ui.component.data.value.ContainerValueSource;
 import io.jmix.ui.icon.JmixIcon;
 import io.jmix.ui.model.CollectionPropertyContainer;
 import io.jmix.ui.model.DataContext;
-import io.jmix.ui.screen.Install;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.MessageBundle;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.ScreenFragment;
-import io.jmix.ui.screen.StandardEditor;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.Target;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
@@ -92,9 +77,9 @@ public class ActivityUnitsFragment extends ScreenFragment {
 
     @Subscribe(target = Target.PARENT_CONTROLLER)
     private void onBeforeShow(Screen.BeforeShowEvent event) {
-        final StandardEditor<? extends Entity<?>> hostController =
-                (StandardEditor<? extends Entity<?>>) getHostController();
-        Entity<?> editedEntity = (hostController.getEditedEntity());
+        final StandardEditor<? extends Entity> hostController =
+                (StandardEditor<? extends Entity>) getHostController();
+        Entity editedEntity = (hostController.getEditedEntity());
         this.activity = ((Activity) editedEntity);
 
         createMainActions();
@@ -134,7 +119,7 @@ public class ActivityUnitsFragment extends ScreenFragment {
     }
 
     private <T extends Unit> void showDialog(Consumer<Action.ActionPerformedEvent> createActionConsumer, List<T> existingUnits) {
-        dialogs.createOptionDialog(Dialogs.MessageType.WARNING)
+        dialogs.createOptionDialog()
                 .withCaption(messageBundle.getMessage("Dialog.caption"))
                 .withMessage(messageBundle.getMessage("Dialog.message"))
                 .withActions(
@@ -161,7 +146,7 @@ public class ActivityUnitsFragment extends ScreenFragment {
     }
 
     private <T extends Unit> List<T> findExistingUnit(Class<T> aClass, String serial) {
-        String queryString = String.format("select e from %s e where e.serialNumber = :serial", metadata.getClassNN(aClass).getName());
+        String queryString = String.format("select e from %s e where e.serialNumber = :serial", metadata.getClass(aClass).getName());
         return dataManager.load(aClass)
                 .query(queryString)
                 .parameter("serial", serial)

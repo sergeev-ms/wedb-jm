@@ -2,21 +2,12 @@ package com.borets.wedb.web.screens.wellmap;
 
 import com.borets.wedb.entity.ServiceFacility;
 import com.borets.wedb.entity.Well;
-import com.borets.wedb.helper.WellMapScreenHelper;
-import com.haulmont.charts.gui.components.map.MapViewer;
-import com.haulmont.charts.gui.map.model.GeoPoint;
-import com.haulmont.charts.gui.map.model.Marker;
-import com.haulmont.cuba.gui.UrlRouting;
-import com.haulmont.cuba.gui.screen.*;
+import com.haulmont.cuba.gui.screen.LoadDataBeforeShow;
 import io.jmix.ui.model.CollectionContainer;
-import io.jmix.ui.screen.Screen;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.Target;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.navigation.UrlRouting;
+import io.jmix.ui.screen.*;
 
 import javax.inject.Inject;
-import java.util.Map;
 
 @UiController("wedb_WellMapScreen")
 @UiDescriptor("well-map-screen.xml")
@@ -29,21 +20,21 @@ public class WellMapScreen extends Screen {
     private CollectionContainer<Well> wellsDc;
     @Inject
     private CollectionContainer<ServiceFacility> serviceFacilitiesDc;
-    @Inject
-    private MapViewer wellsMap;
-
-    private Map<Marker, Well> markerWellMap;
+//    @Inject
+//    private MapViewer wellsMap;
+//
+//    private Map<Marker, Well> markerWellMap;
 
     @Subscribe
     private void onBeforeShow(BeforeShowEvent event) {
-        wellsMap.setZoom(2);
-        GeoPoint center = wellsMap.createGeoPoint(40, 4);
-        wellsMap.setCenter(center);
+//        wellsMap.setZoom(2);
+//        GeoPoint center = wellsMap.createGeoPoint(40, 4);
+//        wellsMap.setCenter(center);
     }
 
     @Subscribe
     private void onAfterShow(AfterShowEvent event) {
-        WellMapScreenHelper.initClickEvent(wellsMap, markerWellMap, urlRouting);
+//        WellMapScreenHelper.initClickEvent(wellsMap, markerWellMap, urlRouting);
     }
 
     @Subscribe(id = "wellsDc", target = Target.DATA_CONTAINER)
@@ -52,10 +43,10 @@ public class WellMapScreen extends Screen {
     }
 
     private void initMap() {
-        wellsMap.clearMarkers();
-        markerWellMap = WellMapScreenHelper.initMarkers(wellsMap, wellsDc.getItems());
-        WellMapScreenHelper.initClickEvent(wellsMap, markerWellMap, urlRouting);
-
-        WellMapScreenHelper.initMarkers(wellsMap, serviceFacilitiesDc.getItems());
+//        wellsMap.clearMarkers();
+//        markerWellMap = WellMapScreenHelper.initMarkers(wellsMap, wellsDc.getItems());
+//        WellMapScreenHelper.initClickEvent(wellsMap, markerWellMap, urlRouting);
+//
+//        WellMapScreenHelper.initMarkers(wellsMap, serviceFacilitiesDc.getItems());
     }
 }

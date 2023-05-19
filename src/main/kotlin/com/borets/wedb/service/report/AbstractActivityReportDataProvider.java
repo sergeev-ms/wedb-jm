@@ -1,12 +1,13 @@
 package com.borets.wedb.service.report;
 
-import com.borets.addon.pn.entity.PartType;
+import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.service.report.mapper.ReportDataMapper;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.View;
 import com.haulmont.cuba.core.global.ViewBuilder;
+import io.jmix.core.FetchPlan;
 import org.jetbrains.annotations.NotNull;
 
 import javax.inject.Inject;
@@ -26,9 +27,9 @@ public abstract class AbstractActivityReportDataProvider {
 
         return dataManager.load(SystemUnit.class)
                 .query("select su from wedb_SystemUnit su join su.unit u where su.system = :system and u.unitType IN :types")
-                .view(vb -> vb.addView(View.LOCAL)
+                .view(vb -> vb.addFetchPlan(FetchPlan.LOCAL)
                         .add("unit", unitVb ->
-                                unitVb.addView(View.LOCAL)
+                                unitVb.addFetchPlan(FetchPlan.LOCAL)
                                         .add("partNumber")
                                         .add("manufacturer")))
                 .parameter("system", activity.getSystem())

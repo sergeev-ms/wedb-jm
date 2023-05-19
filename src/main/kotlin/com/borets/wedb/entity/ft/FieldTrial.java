@@ -8,7 +8,6 @@ import com.borets.wedb.entity.newtech.TechType;
 import com.borets.wedb.entity.newtech.Tracker;
 import com.borets.wedb.entity.system.System;
 import com.haulmont.cuba.core.entity.StandardEntity;
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents;
 import com.haulmont.cuba.core.global.AppBeans;
 import io.jmix.core.DeletePolicy;
 import io.jmix.core.EntityStates;
@@ -23,8 +22,14 @@ import javax.persistence.*;
 import java.util.List;
 
 @JmixEntity
-@PublishEntityChangedEvents
-@Table(name = "WEDB_FIELD_TRIAL")
+@Table(name = "WEDB_FIELD_TRIAL", indexes = {
+        @Index(name = "IDX_WEDB_FIELD_TRIAL_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_FIELD_TRIAL_CUSTOMER", columnList = "CUSTOMER_ID"),
+        @Index(name = "IDX_WEDB_FIELD_TRIAL_WELL", columnList = "WELL_ID"),
+        @Index(name = "IDX_WEDB_FIELD_TRIAL_TECHNOLOGY_TYPE", columnList = "TECHNOLOGY_TYPE_ID"),
+        @Index(name = "IDX_WEDB_FIELD_TRIAL_SYSTEM", columnList = "SYSTEM_ID"),
+        @Index(name = "IDX_WEDB_FIELD_TRIAL_SUCCESS_CRITERIA", columnList = "")
+})
 @Entity(name = "wedb_FieldTrial")
 public class FieldTrial extends StandardEntity {
     private static final long serialVersionUID = -4016339501644101838L;
@@ -69,13 +74,21 @@ public class FieldTrial extends StandardEntity {
     @JoinColumn(name = "SYSTEM_ID")
     private System system;
 
+    @OneToMany(mappedBy = "fieldTrial")
     @Composition
     @OnDelete(DeletePolicy.CASCADE)
-    @OneToMany(mappedBy = "fieldTrial")
     private List<SuccessCriterion> successCriteria;
 
     @Column(name = "DURATION")
     private Integer duration;
+
+    public void setSuccessCriteria(List<SuccessCriterion> successCriteria) {
+        this.successCriteria = successCriteria;
+    }
+
+    public List<SuccessCriterion> getSuccessCriteria() {
+        return successCriteria;
+    }
 
     public Integer getDuration() {
         return duration;
@@ -83,14 +96,6 @@ public class FieldTrial extends StandardEntity {
 
     public void setDuration(Integer duration) {
         this.duration = duration;
-    }
-
-    public List<SuccessCriterion> getSuccessCriteria() {
-        return successCriteria;
-    }
-
-    public void setSuccessCriteria(List<SuccessCriterion> successCriteria) {
-        this.successCriteria = successCriteria;
     }
 
     public System getSystem() {
@@ -184,8 +189,8 @@ public class FieldTrial extends StandardEntity {
     @DependsOnProperties({"number"})
     @InstanceName
     public String getInstanceTitle() {
-        final Messages messages = AppBeans.get(Messages.NAME, Messages.class);
-        final EntityStates entityStates = AppBeans.get(EntityStates.NAME, EntityStates.class);
+        final Messages messages = AppBeans.get(Messages.class);
+        final EntityStates entityStates = AppBeans.get(EntityStates.class);
         if (entityStates.isNew(this))
             return messages.getMessage(this.getClass(), "newFieldTrialTitle");
         else

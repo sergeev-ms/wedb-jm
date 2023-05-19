@@ -8,11 +8,11 @@
     <data readOnly="true">
         <collection id="trackersDc" class="com.borets.wedb.entity.newtech.Tracker">
             <fetchPlan extends="_local">
-                <property name="country" fetchPlan="_minimal"/>
-                <property name="techType" fetchPlan="_minimal"/>
-                <property name="part" fetchPlan="_minimal"/>
-                <property name="unit" fetchPlan="_minimal"/>
-                <property name="author" fetchPlan="_minimal"/>
+                <property name="country" fetchPlan="_instance_name"/>
+                <property name="techType" fetchPlan="_instance_name"/>
+                <property name="part" fetchPlan="_instance_name"/>
+                <property name="unit" fetchPlan="_instance_name"/>
+                <property name="author" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader id="trackersDl">
                 <query>
@@ -29,6 +29,9 @@
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout expand="trackersTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="trackersTable" dataLoader="trackersDl">
             <properties include=".*"/>
@@ -80,7 +83,4 @@
             <button action="lookupCancelAction"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

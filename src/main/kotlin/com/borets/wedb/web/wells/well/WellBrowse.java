@@ -1,21 +1,18 @@
 package com.borets.wedb.web.wells.well;
 
+import com.borets.addon.mu.app.MeasurementUnitsBean;
 import com.borets.addon.mu.datatypes.HasType;
 import com.borets.addon.mu.entity.MeasurementUnit;
-import com.borets.addon.mu.service.MeasurementService;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Well;
-import com.haulmont.chile.core.datatypes.Datatype;
-import com.haulmont.chile.core.model.MetaPropertyPath;
+import io.jmix.core.metamodel.datatype.Datatype;
+import io.jmix.core.metamodel.model.MetaPropertyPath;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.component.Table;
 import io.jmix.ui.model.CollectionLoader;
-import io.jmix.ui.screen.DialogMode;
-import io.jmix.ui.screen.LookupComponent;
-import io.jmix.ui.screen.StandardLookup;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 
 import javax.inject.Inject;
 import java.util.Arrays;
@@ -26,10 +23,10 @@ import java.util.List;
 @UiDescriptor("well-browse.xml")
 @LookupComponent("wellsTable")
 public class WellBrowse extends StandardLookup<Well> {
+    @Autowired
+    ApplicationContext applicationContext;
     @Inject
     private GroupTable<Well> wellsTable;
-    @Inject
-    private MeasurementService measurementService;
 
     @Inject
     private CollectionLoader<Well> wellsDl;
@@ -61,11 +58,11 @@ public class WellBrowse extends StandardLookup<Well> {
         fields.forEach(fieldID -> {
             Table.Column column = wellsTable.getColumn(fieldID);
             if (column != null) {
-                final MetaPropertyPath property = column.getBoundProperty();
+                final MetaPropertyPath property = column.getMetaPropertyPathNN();
                 if (property != null) {
                     final Datatype<Object> dataType = property.getRange().asDatatype();
                     if (dataType instanceof HasType) {
-                        final MeasurementUnit mu = measurementService.getMeasurementUnit(((HasType) dataType).getType());
+                        MeasurementUnit mu = applicationContext.getBean(MeasurementUnitsBean.class).getMeasurementUnit(((HasType) dataType).getType());
                         column.setCaption(String.format(
                                 column.getCaption(), mu != null ? mu.getName() : null));
                     }

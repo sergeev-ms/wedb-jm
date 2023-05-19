@@ -8,27 +8,30 @@
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityDIFA"
                   fetchPlan="activity-edit-view"/>
-        <collection id="ffUnitDc" class="com.borets.wedb.entity.DifaFfUnit" fetchPlan="_minimal">
+        <collection id="ffUnitDc" class="com.borets.wedb.entity.DifaFfUnit" fetchPlan="_instance_name">
             <loader id="ffUnitDl">
                 <query><![CDATA[select e from wedb$DifaFfUnit e order by e.name]]></query>
             </loader>
         </collection>
-        <collection id="rootCausesDc" class="com.borets.wedb.entity.DifaRootCause" fetchPlan="_minimal">
+        <collection id="rootCausesDc" class="com.borets.wedb.entity.DifaRootCause" fetchPlan="_instance_name">
             <loader id="rootCausesDl">
                 <query><![CDATA[select e from wedb$DifaRootCause e order by e.name]]></query>
             </loader>
         </collection>
-        <collection id="immediateCausesDc" class="com.borets.wedb.entity.DifaImmediateCause" fetchPlan="_minimal">
+        <collection id="immediateCausesDc" class="com.borets.wedb.entity.DifaImmediateCause" fetchPlan="_instance_name">
             <loader id="immediateCausesDl">
                 <query><![CDATA[select e from wedb$DifaImmediateCause e order by e.name]]></query>
             </loader>
         </collection>
-        <collection id="failureGroupsDc" class="com.borets.wedb.entity.DifaFailureGroup" fetchPlan="_minimal">
+        <collection id="failureGroupsDc" class="com.borets.wedb.entity.DifaFailureGroup" fetchPlan="_instance_name">
             <loader id="failureGroupsDl">
                 <query><![CDATA[select e from wedb$DifaFailureGroup e order by e.name]]></query>
             </loader>
         </collection>
     </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
     <layout>
         <tabSheet id="tabSheet">
             <tab id="mainTab">
@@ -41,14 +44,14 @@
                                     <cssLayout stylename="margin" width="100%">
                                         <form dataContainer="activityDc" width="100%">
                                             <column width="94%" childrenCaptionWidth="115px">
-                                                <comboBox id="ffUnitField" property="ffUnit"
+                                                <entityComboBox id="ffUnitField" property="ffUnit"
                                                           optionsContainer="ffUnitDc"/>
-                                                <comboBox id="failureGroupField" property="failureGroup" required="true"
+                                                <entityComboBox id="failureGroupField" property="failureGroup" required="true"
                                                           optionsContainer="failureGroupsDc"/>
-                                                <comboBox id="immediateCauseField" property="immediateCause"
+                                                <entityComboBox id="immediateCauseField" property="immediateCause"
                                                           required="true"
                                                           optionsContainer="immediateCausesDc"/>
-                                                <comboBox id="rootCauseField" property="rootCause" required="true"
+                                                <entityComboBox id="rootCauseField" property="rootCause" required="true"
                                                           optionsContainer="rootCausesDc"/>
                                                 <comboBox id="responsiblePartyField" property="responsibleParty"
                                                           required="true"/>
@@ -91,7 +94,4 @@
             </tab>
         </tabSheet>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

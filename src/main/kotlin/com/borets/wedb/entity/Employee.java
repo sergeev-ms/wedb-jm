@@ -1,7 +1,5 @@
 package com.borets.wedb.entity;
 
-import com.borets.wedb.entity.User;
-import com.haulmont.chile.core.annotations.NamePattern;
 import com.haulmont.cuba.core.entity.StandardEntity;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
@@ -9,7 +7,10 @@ import io.jmix.core.metamodel.annotation.JmixEntity;
 import javax.persistence.*;
 
 @JmixEntity
-@Table(name = "WEDB_EMPLOYEE")
+@Table(name = "WEDB_EMPLOYEE", indexes = {
+        @Index(name = "IDX_WEDB_EMPLOYEE_COUNTRY", columnList = "COUNTRY_ID"),
+        @Index(name = "IDX_WEDB_EMPLOYEE_USER", columnList = "USER_ID")
+})
 @Entity(name = "wedb$Employee")
 public class Employee extends StandardEntity {
     private static final long serialVersionUID = -6116151616359264001L;

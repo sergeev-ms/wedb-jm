@@ -4,19 +4,13 @@ import com.borets.wedb.entity.CountryExt
 import com.borets.wedb.entity.Well
 import com.borets.wedb.entity.system.System
 import com.haulmont.cuba.gui.screen.*
-import javax.inject.Inject
 import io.jmix.ui.model.CollectionLoader
-import io.jmix.ui.screen.UiController
-import io.jmix.ui.screen.UiDescriptor
-import io.jmix.ui.screen.LookupComponent
-import io.jmix.ui.screen.StandardLookup
-import io.jmix.ui.screen.Subscribe
-import io.jmix.ui.screen.MapScreenOptions
+import io.jmix.ui.screen.*
+import javax.inject.Inject
 
 @UiController("wedb_System.lookup")
 @UiDescriptor("system-lookup.xml")
 @LookupComponent("systemsTable")
-@LoadDataBeforeShow
 class SystemLookup : StandardLookup<System>() {
     var country: CountryExt? = null
     var well: Well? = null

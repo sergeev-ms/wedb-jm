@@ -4,7 +4,10 @@ import com.borets.wedb.entity.enums.*;
 import com.haulmont.cuba.core.entity.StandardEntity;
 import io.jmix.core.DeletePolicy;
 import io.jmix.core.entity.annotation.OnDelete;
-import io.jmix.core.metamodel.annotation.*;
+import io.jmix.core.metamodel.annotation.Composition;
+import io.jmix.core.metamodel.annotation.JmixEntity;
+import io.jmix.core.metamodel.annotation.NumberFormat;
+import io.jmix.core.metamodel.annotation.PropertyDatatype;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -17,45 +20,41 @@ import java.util.List;
 public class WellGeologyFluid extends StandardEntity {
     private static final long serialVersionUID = -2265746206940633698L;
 
-    @Column(name = "WELL_CLASS")
+    @Column(name = "WELL_CLASS", length = 50)
     protected String wellClass;
 
-    @Column(name = "APPLICATION_TYPE")
+    @Column(name = "APPLICATION_TYPE", length = 50)
     protected String applicationType;
 
-    @Column(name = "FIELD_TYPE")
+    @Column(name = "FIELD_TYPE", length = 50)
     protected String fieldType;
 
-    @Column(name = "CASING_SIZE")
+    @Column(name = "CASING_SIZE", length = 50)
     protected String casingSize;
 
-    @Column(name = "CASING_WEIGHT")
+    @Column(name = "CASING_WEIGHT", length = 50)
     protected String casingWeight;
 
-    @Column(name = "TUBE_SIZE")
+    @Column(name = "TUBE_SIZE", length = 50)
     protected String tubeSize;
 
-    @Column(name = "GEOMETRY")
+    @Column(name = "GEOMETRY", length = 50)
     protected String geometry;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "TVD", precision = 19, scale = 2)
+    @PropertyDatatype("Length")
+    @Column(name = "TVD")
     protected BigDecimal tvd;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "DEPTH", precision = 19, scale = 2)
+    @PropertyDatatype("Length")
+    @Column(name = "DEPTH")
     protected BigDecimal depth;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "LENGTH", precision = 19, scale = 2)
+    @PropertyDatatype("Length")
+    @Column(name = "LENGTH")
     protected BigDecimal length;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "TOP_PERFS", precision = 19, scale = 2)
+    @PropertyDatatype("Length")
+    @Column(name = "TOP_PERFS")
     protected BigDecimal topPerfs;
 
     @Column(name = "ENERGY_SOURCE")
@@ -65,12 +64,11 @@ public class WellGeologyFluid extends StandardEntity {
     @Column(name = "AGE")
     protected Date age;
 
-    @Column(name = "DEPTH_GROUP")
+    @Column(name = "DEPTH_GROUP", length = 50)
     protected String depthGroup;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "PRODUCTIVITY_INDEX", precision = 19, scale = 2)
+    @PropertyDatatype("ProductivityIndex")
+    @Column(name = "PRODUCTIVITY_INDEX")
     protected BigDecimal productivityIndex;
 
     @NumberFormat(pattern = "0.##", decimalSeparator = ".")
@@ -81,32 +79,29 @@ public class WellGeologyFluid extends StandardEntity {
     @Column(name = "VISCOSITY", precision = 19, scale = 2)
     protected BigDecimal viscosity;
 
-    @Column(name = "SCALE")
+    @Column(name = "SCALE", length = 50)
     protected String scale;
 
     @NumberFormat(pattern = "0.##", decimalSeparator = ".")
     @Column(name = "GAS_CONTENT", precision = 19, scale = 2)
     protected BigDecimal gasContent;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "GAS_OIL_RATIO", precision = 19, scale = 2)
+    @PropertyDatatype("GasOilRatio")
+    @Column(name = "GAS_OIL_RATIO")
     protected BigDecimal gasOilRatio;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "GAS_LIQUID_RATIO", precision = 19, scale = 2)
+    @PropertyDatatype("GasOilRatio")
+    @Column(name = "GAS_LIQUID_RATIO")
     private BigDecimal gasLiquidRatio;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "TEMPERATURE", precision = 19, scale = 2)
+    @PropertyDatatype("Temperature")
+    @Column(name = "TEMPERATURE")
     protected BigDecimal temperature;
 
-    @Column(name = "PARAFINES")
+    @Column(name = "PARAFINES", length = 50)
     protected String parafines;
 
-    @Column(name = "CORROSION")
+    @Column(name = "CORROSION", length = 50)
     protected String corrosion;
 
     @NumberFormat(pattern = "0.###", decimalSeparator = ".")
@@ -125,19 +120,16 @@ public class WellGeologyFluid extends StandardEntity {
     @Column(name = "WATERCUT", precision = 19, scale = 3)
     protected BigDecimal watercut;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "BOTTOM_PRESSURE", precision = 19, scale = 2)
+    @PropertyDatatype("Pressure")
+    @Column(name = "BOTTOM_PRESSURE")
     protected BigDecimal bottomPressure;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "BUBBLE_PRESSURE", precision = 19, scale = 2)
+    @PropertyDatatype("Pressure")
+    @Column(name = "BUBBLE_PRESSURE")
     protected BigDecimal bubblePressure;
 
-    @DependsOnProperties(value = {""})
-    @JmixProperty
-    @Column(name = "RESERVOIR_PRESSURE", precision = 19, scale = 2)
+    @PropertyDatatype("Pressure")
+    @Column(name = "RESERVOIR_PRESSURE")
     protected BigDecimal reservoirPressure;
 
     @Composition

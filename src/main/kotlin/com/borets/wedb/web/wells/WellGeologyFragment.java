@@ -1,8 +1,8 @@
 package com.borets.wedb.web.wells;
 
+import com.borets.addon.mu.app.MeasurementUnitsBean;
 import com.borets.addon.mu.entity.MeasurementUnit;
 import com.borets.addon.mu.entity.MuType;
-import com.borets.addon.mu.service.MeasurementService;
 import com.borets.wedb.entity.WellGeologyFluid;
 import com.borets.wedb.web.screens.wellgeologyfluid.CasingDetailsEdit;
 import io.jmix.ui.ScreenBuilders;
@@ -10,12 +10,8 @@ import io.jmix.ui.component.Button;
 import io.jmix.ui.component.TextField;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceContainer;
-import io.jmix.ui.screen.MapScreenOptions;
-import io.jmix.ui.screen.OpenMode;
-import io.jmix.ui.screen.ScreenFragment;
-import io.jmix.ui.screen.Subscribe;
-import io.jmix.ui.screen.UiController;
-import io.jmix.ui.screen.UiDescriptor;
+import io.jmix.ui.screen.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -25,8 +21,8 @@ import java.util.Map;
 @UiController("wedb_WellGeologyFragment")
 @UiDescriptor("well-geology-fragment.xml")
 public class WellGeologyFragment extends ScreenFragment {
-    @Inject
-    private MeasurementService measurementService;
+    @Autowired
+    private MeasurementUnitsBean measurementUnitsBean;
     @Inject
     private DataContext dataContext;
     @Inject
@@ -76,7 +72,7 @@ public class WellGeologyFragment extends ScreenFragment {
     }
 
     private void setFieldCaption(List<TextField<BigDecimal>> fieldsLength, MuType type) {
-        MeasurementUnit measurementUnit = measurementService.getMeasurementUnit(type);
+        MeasurementUnit measurementUnit = measurementUnitsBean.getMeasurementUnit(type);
         fieldsLength.forEach(field -> {
             if (field == null || measurementUnit == null)
                 return;
