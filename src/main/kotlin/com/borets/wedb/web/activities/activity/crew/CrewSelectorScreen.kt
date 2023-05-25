@@ -21,7 +21,7 @@ class CrewSelectorScreen : Screen() {
     }
 
     @Subscribe("okBtn")
-    private fun onOkBtnClick(event: Button.ClickEvent) {
+    private fun onOkBtnClick(@Suppress("UNUSED_PARAMETER") event: Button.ClickEvent) {
         close(StandardOutcome.COMMIT)
     }
 }

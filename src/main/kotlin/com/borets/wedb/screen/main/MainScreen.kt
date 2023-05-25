@@ -80,7 +80,7 @@ open class MainScreen : Screen(), HasWorkArea {
     override fun getWorkArea(): AppWorkArea = workArea
 
     @Subscribe
-    private fun onInit(event: InitEvent) {
+    fun onInit(@Suppress("UNUSED_PARAMETER") event: InitEvent) {
         val accessContext = SpecificOperationAccessContext("wedb.mainDashboardAvailable")
         accessManager.applyRegisteredConstraints(accessContext)
         if (accessContext.isPermitted) {
@@ -98,7 +98,7 @@ open class MainScreen : Screen(), HasWorkArea {
 
 
     @Subscribe("collapseDrawerButton")
-    private fun onCollapseDrawerButtonClick(event: Button.ClickEvent) {
+    fun onCollapseDrawerButtonClick(@Suppress("UNUSED_PARAMETER") event: Button.ClickEvent) {
         drawer.run {
             toggle()
             if (isCollapsed) {
@@ -110,7 +110,7 @@ open class MainScreen : Screen(), HasWorkArea {
     }
 
     @Subscribe
-    fun onAfterShow(event: AfterShowEvent?) {
+    fun onAfterShow(@Suppress("UNUSED_PARAMETER") event: AfterShowEvent?) {
         screenTools.run {
             openDefaultScreen(
                 UiControllerUtils.getScreenContext(this@MainScreen).screens
@@ -120,7 +120,7 @@ open class MainScreen : Screen(), HasWorkArea {
     }
 
     @Subscribe("searchBtn")
-    private fun onSearchBtnClick(event: Button.ClickEvent) {
+    fun onSearchBtnClick(@Suppress("UNUSED_PARAMETER") event: Button.ClickEvent) {
         if (!setDashboardParameters()) return
         mainDash.refresh()
     }

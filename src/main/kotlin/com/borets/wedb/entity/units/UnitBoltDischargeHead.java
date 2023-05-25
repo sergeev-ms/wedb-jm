@@ -50,8 +50,7 @@ public class UnitBoltDischargeHead extends Unit {
     }
 
     @DependsOnProperties({"unitType", "serialNumber"})
-    @InstanceName
     public String getInstanceName() {
-        return String.format("%s (%s)", unitType, serialNumber);
+        return String.format("%s (%s)", getUnitType(), getSerialNumber());
     }
 }

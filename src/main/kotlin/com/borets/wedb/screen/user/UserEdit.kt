@@ -46,12 +46,12 @@ open class UserEdit : StandardEditor<User>() {
     private var isNewEntity: Boolean = false
 
     @Subscribe
-    open fun onInit(event: InitEvent?) {
+    open fun onInit(event: InitEvent) {
         timeZoneField.setOptionsList(listOf(*TimeZone.getAvailableIDs()))
     }
 
     @Subscribe
-    fun onInitEntity(event: InitEntityEvent<User>?) {
+    fun onInitEntity(@Suppress("UNUSED_PARAMETER") event: InitEntityEvent<User>) {
         usernameField.isEditable = true
         passwordField.isVisible = true
         confirmPasswordField.isVisible = true
@@ -59,7 +59,7 @@ open class UserEdit : StandardEditor<User>() {
     }
 
     @Subscribe
-    fun onAfterShow(event: AfterShowEvent?) {
+    fun onAfterShow(@Suppress("UNUSED_PARAMETER") event: AfterShowEvent) {
         if (entityStates.isNew(editedEntity)) {
             usernameField.focus()
         }
@@ -79,7 +79,7 @@ open class UserEdit : StandardEditor<User>() {
     }
 
     @Subscribe
-    private fun onAfterCommitChanges(event: AfterCommitChangesEvent) {
+    private fun onAfterCommitChanges(@Suppress("UNUSED_PARAMETER") event: AfterCommitChangesEvent) {
         if (isNewEntity) {
             applicationContext.publishEvent(SingleUserPasswordChangeEvent(editedEntity.username!!, passwordField.value))
         }

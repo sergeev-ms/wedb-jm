@@ -53,18 +53,19 @@ class RepresentativeSelectorScreen : StandardEditor<Activity>() {
     }
 
     @Install(to = "activityDl", target = Target.DATA_LOADER)
-    private fun activityDlLoadDelegate(loadContext: LoadContext<Activity>?): Activity {
+    private fun activityDlLoadDelegate(@Suppress("UNUSED_PARAMETER") loadContext:
+                                           LoadContext<Activity>?): Activity {
         return editedActivity
     }
 
     @Subscribe
-    private fun onAfterInit(event: AfterInitEvent) {
+    private fun onAfterInit(@Suppress("UNUSED_PARAMETER") event: AfterInitEvent) {
         activityDl.load()
         isCrossFieldValidate = false //avoid cross-filed validation
     }
 
     @Subscribe("clientRepresentativesTable.create")
-    private fun onClientRepresentativesDgCreate(event: Action.ActionPerformedEvent) {
+    private fun onClientRepresentativesDgCreate(@Suppress("UNUSED_PARAMETER") event: Action.ActionPerformedEvent) {
         val clientRepresentative = dataContext.create(ClientRepresentative::class.java).apply {
             this.activity = activityDc.item
         }
@@ -73,7 +74,7 @@ class RepresentativeSelectorScreen : StandardEditor<Activity>() {
     }
 
     @Subscribe("clientRepresentativesTable.remove")
-    private fun onClientRepresentativesDgRemove(event: Action.ActionPerformedEvent) {
+    private fun onClientRepresentativesDgRemove(@Suppress("UNUSED_PARAMETER") event: Action.ActionPerformedEvent) {
         dataContext.remove(clientRepresentativesTable.singleSelected!!)
         clientRepresentativesDc.mutableItems.remove(clientRepresentativesTable.singleSelected!!)
     }

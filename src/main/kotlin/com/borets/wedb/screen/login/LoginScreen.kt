@@ -59,7 +59,7 @@ open class LoginScreen : Screen() {
     private val log = LoggerFactory.getLogger(LoginScreen::class.java)
 
     @Subscribe
-    private fun onInit(event: InitEvent) {
+    fun onInit(@Suppress("UNUSED_PARAMETER") event: InitEvent) {
         usernameField.focus()
         initLocalesField()
         initDefaultCredentials()
@@ -95,11 +95,10 @@ open class LoginScreen : Screen() {
         }
     }
 
-    private fun getMessage(key: String) =
-        messages.getMessage(javaClass, key) ?: ""
+    private fun getMessage(key: String) = messages.getMessage(javaClass, key) ?: ""
 
     @Subscribe("submit")
-    private fun onSubmitActionPerformed(event: ActionPerformedEvent) {
+    fun onSubmitActionPerformed(@Suppress("UNUSED_PARAMETER") event: ActionPerformedEvent) {
         login()
     }
 

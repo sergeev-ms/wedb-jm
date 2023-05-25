@@ -1,5 +1,6 @@
 package com.borets.wedb.entity.activities
 
+import com.borets.wedb.AppBeans
 import com.borets.wedb.constraints.CheckActivityDate
 import com.borets.wedb.entity.*
 import com.borets.wedb.entity.activities.representative.ClientRepresentative
@@ -9,7 +10,6 @@ import com.borets.wedb.entity.enums.ContractType
 import com.borets.wedb.entity.system.System
 import com.haulmont.cuba.core.entity.FileDescriptor
 import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents
-import com.haulmont.cuba.core.global.AppBeans
 import com.haulmont.cuba.core.global.UserSessionSource
 import io.jmix.core.*
 import io.jmix.core.annotation.DeletedBy
@@ -192,10 +192,10 @@ abstract class Activity {
     @get:DependsOnProperties("numberAct", "dateAct")
     val namePattern: String
         get() {
-            val messageTools = AppBeans.get(MessageTools::class.java)
-            val metadata = AppBeans.get(Metadata::class.java)
-            val formatter = AppBeans.get(DatatypeFormatter::class.java)
-            val entityStates = AppBeans.get(EntityStates::class.java)
+            val messageTools = AppBeans.getBean(MessageTools::class.java)
+            val metadata = AppBeans.getBean(Metadata::class.java)
+            val formatter = AppBeans.getBean(DatatypeFormatter::class.java)
+            val entityStates = AppBeans.getBean(EntityStates::class.java)
             val isNew = entityStates.isNew(this)
             val namePattern: String
             val instanceName: String

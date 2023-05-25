@@ -35,12 +35,14 @@ class ProliftProjectBrowse : StandardLookup<ProliftProject>() {
     private lateinit var equipmentDl: CollectionLoader<ProliftEquipment>
 
     @Install(to = "proliftProjectsDl", target = Target.DATA_LOADER)
-    private fun proliftProjectsDlLoadDelegate(loadContext: LoadContext<ProliftProject>?): MutableList<ProliftProject> {
+    private fun proliftProjectsDlLoadDelegate(@Suppress("UNUSED_PARAMETER") loadContext:
+                                                  LoadContext<ProliftProject>?): MutableList<ProliftProject> {
         return proliftIntegrationService.getProjects().toMutableList()
     }
 
     @Install(to = "proliftCasesDl", target = Target.DATA_LOADER)
-    private fun proliftCasesDlLoadDelegate(loadContext: LoadContext<ProliftCase>?): MutableList<ProliftCase> {
+    private fun proliftCasesDlLoadDelegate(@Suppress("UNUSED_PARAMETER") loadContext:
+                                               LoadContext<ProliftCase>?): MutableList<ProliftCase> {
         val item = proliftProjectsDc.itemOrNull
 
         return if (item != null) proliftIntegrationService.getCases(item.id).toMutableList()
@@ -49,25 +51,28 @@ class ProliftProjectBrowse : StandardLookup<ProliftProject>() {
 
 
     @Install(to = "equipmentDl", target = Target.DATA_LOADER)
-    private fun equipmentDlLoadDelegate(loadContext: LoadContext<ProliftEquipment>?): MutableList<ProliftEquipment> {
+    private fun equipmentDlLoadDelegate(@Suppress("UNUSED_PARAMETER") loadContext:
+                                            LoadContext<ProliftEquipment>?): MutableList<ProliftEquipment> {
         val item = proliftCasesDc.itemOrNull
         return if (item != null) proliftIntegrationService.getEquipment(item.id).toMutableList()
         else mutableListOf()
     }
 
     @Subscribe(id = "proliftProjectsDc", target = Target.DATA_CONTAINER)
-    private fun onProliftProjectsDcItemChange(event: InstanceContainer.ItemChangeEvent<ProliftProject>) {
+    private fun onProliftProjectsDcItemChange(@Suppress("UNUSED_PARAMETER") event:
+                                                  InstanceContainer.ItemChangeEvent<ProliftProject>) {
         proliftCasesDl.load()
     }
 
     @Subscribe(id = "proliftCasesDc", target = Target.DATA_CONTAINER)
-    private fun onProliftCasesDcItemChange(event: InstanceContainer.ItemChangeEvent<ProliftCase>) {
+    private fun onProliftCasesDcItemChange(@Suppress("UNUSED_PARAMETER") event:
+                                               InstanceContainer.ItemChangeEvent<ProliftCase>) {
         equipmentDl.load()
     }
 
 
     @Subscribe("caseTable.showEquipment")
-    private fun onCaseTableShowEquipment(event: Action.ActionPerformedEvent) {
+    private fun onCaseTableShowEquipment(@Suppress("UNUSED_PARAMETER") event: Action.ActionPerformedEvent) {
 
     }
 

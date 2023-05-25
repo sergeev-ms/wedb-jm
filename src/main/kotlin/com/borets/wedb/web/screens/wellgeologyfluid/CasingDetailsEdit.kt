@@ -71,19 +71,19 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
     }
 
     @Subscribe
-    private fun onAfterInit(event: AfterInitEvent) {
+    private fun onAfterInit(@Suppress("UNUSED_PARAMETER") event: AfterInitEvent) {
 
     }
 
     @Subscribe
-    private fun onBeforeShow(event: BeforeShowEvent) {
+    private fun onBeforeShow(@Suppress("UNUSED_PARAMETER") event: BeforeShowEvent) {
         wellGeologyFluidDl.load()
         isCrossFieldValidate = false //avoid cross-filed validation
     }
 
 
     @Subscribe("casingDetailTable.create")
-    private fun onCasingDetailTableCreate(event: Action.ActionPerformedEvent) {
+    private fun onCasingDetailTableCreate(@Suppress("UNUSED_PARAMETER") event: Action.ActionPerformedEvent) {
         dataContext.create(WellCasingDetail::class.java).apply {
             this.wellGeologyFluid = geologyFluid
             this.order = casingDetailsDc.items.size + 1
@@ -153,7 +153,7 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
     }
 
     @Subscribe("tubingDetailTable.create")
-    private fun onTubingDetailTableCreate(event: Action.ActionPerformedEvent) {
+    private fun onTubingDetailTableCreate(@Suppress("UNUSED_PARAMETER") event: Action.ActionPerformedEvent) {
         dataContext.create(WellTubingDetail::class.java).apply {
             this.wellGeologyFluid = geologyFluid
             this.order = tubingDetailsDc.items.size + 1

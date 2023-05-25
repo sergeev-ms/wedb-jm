@@ -1,10 +1,10 @@
 package com.borets.wedb.prolift.worker
 
-import com.borets.wedb.config.ProliftConfig
 import com.borets.wedb.prolift.dto.Case
 import com.borets.wedb.prolift.dto.Equipment
 import com.borets.wedb.prolift.dto.Project
 import org.slf4j.Logger
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.core.ParameterizedTypeReference
 import org.springframework.http.*
 import org.springframework.stereotype.Component
@@ -13,8 +13,13 @@ import javax.inject.Inject
 
 @Component
 class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
-    @Inject
-    private lateinit var proliftConfig: ProliftConfig
+
+    @Value("\${wedb.prolift.uri}")
+    private lateinit var proliftUri : String
+
+    @Value("\${wedb.prolift.apiKey}")
+    private lateinit var proliftApiKey : String
+
 
     @Inject
     private lateinit var log: Logger
@@ -24,7 +29,7 @@ class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
         val restTemplate = RestTemplate()
 
         val response: ResponseEntity<List<Project>> = restTemplate.exchange(
-            "${proliftConfig.getUri()}/projects",
+            "${proliftUri}/projects",
             HttpMethod.GET,
             requestEntity,
             object : ParameterizedTypeReference<List<Project>>() {}
@@ -33,7 +38,7 @@ class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
         log.info("Response Projects size: ${response.body?.size}")
 
         return if (response.statusCode == HttpStatus.OK && response.body != null) {
-            response.body
+            response.body!!
         } else listOf()
     }
 
@@ -42,7 +47,7 @@ class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
         val restTemplate = RestTemplate()
 
         val response: ResponseEntity<List<Case>> = restTemplate.exchange(
-            "${proliftConfig.getUri()}/projects/$projectId/cases",
+            "${proliftUri}/projects/$projectId/cases",
             HttpMethod.GET,
             requestEntity,
             object : ParameterizedTypeReference<List<Case>>() {}
@@ -51,7 +56,7 @@ class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
         log.info("Response Cases size: ${response.body?.size}")
 
         return if (response.statusCode == HttpStatus.OK && response.body != null) {
-            response.body
+            response.body!!
         } else listOf()
     }
 
@@ -60,7 +65,7 @@ class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
         val restTemplate = RestTemplate()
 
         val response: ResponseEntity<List<Equipment>> = restTemplate.exchange(
-            "${proliftConfig.getUri()}/cases/$caseId",
+            "${proliftUri}/cases/$caseId",
             HttpMethod.GET,
             requestEntity,
             object : ParameterizedTypeReference<List<Equipment>>() {}
@@ -69,13 +74,13 @@ class ProliftIntegrationWorkerImpl : ProliftIntegrationWorker {
         log.info("Response Cases size: ${response.body?.size}")
 
         return if (response.statusCode == HttpStatus.OK && response.body != null) {
-            response.body
+            response.body!!
         } else listOf()
     }
 
     private fun getAuthHeaders(): HttpHeaders {
         val httpHeaders = HttpHeaders()
-        httpHeaders.add("api-key", proliftConfig.getDefaultApiKey())
+        httpHeaders.add("api-key", proliftApiKey)
         httpHeaders.add(HttpHeaders.ACCEPT, "application/json")
         return httpHeaders
     }
