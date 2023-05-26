@@ -184,74 +184,74 @@ open class WellGeologyFluid {
     @Temporal(TemporalType.TIMESTAMP)
     var deletedDate: Date? = null
 
-    fun getCasingSize(): WellCasingSize? = casingSize?.let { WellCasingSize.fromId(casingSize) }
+    fun getCasingSize(): WellCasingSize? = casingSize?.let { WellCasingSize.fromId(casingSize!!) }
 
     fun setCasingSize(casingSize: WellCasingSize?) {
         this.casingSize = casingSize?.id
     }
 
-    fun getWellClass(): WellClass? = wellClass?.let { WellClass.fromId(wellClass) }
+    fun getWellClass(): WellClass? = wellClass?.let { WellClass.fromId(wellClass!!) }
 
     fun setWellClass(wellClass: WellClass?) {
         this.wellClass = wellClass?.id
     }
 
-    fun getApplicationType(): WellApplicationType? = applicationType?.let { WellApplicationType.fromId(applicationType) }
+    fun getApplicationType(): WellApplicationType? = applicationType?.let { WellApplicationType.fromId(applicationType!!) }
 
     fun setApplicationType(applicationType: WellApplicationType?) {
         this.applicationType = applicationType?.id
     }
 
-    fun getFieldType(): WellFieldType? = fieldType?.let { WellFieldType.fromId(fieldType) }
+    fun getFieldType(): WellFieldType? = fieldType?.let { WellFieldType.fromId(fieldType!!) }
 
     fun setFieldType(fieldType: WellFieldType?) {
         this.fieldType = fieldType?.id
     }
 
-    fun getCasingWeight(): WellCasingWeight? = casingWeight?.let { WellCasingWeight.fromId(casingWeight) }
+    fun getCasingWeight(): WellCasingWeight? = casingWeight?.let { WellCasingWeight.fromId(casingWeight!!) }
 
     fun setCasingWeight(casingWeight: WellCasingWeight?) {
         this.casingWeight = casingWeight?.id
     }
 
-    fun getTubeSize(): WellTubeSize? = tubeSize.let { WellTubeSize.fromId(tubeSize) }
+    fun getTubeSize(): WellTubeSize? = tubeSize.let { WellTubeSize.fromId(tubeSize!!) }
 
 
     fun setTubeSize(tubeSize: WellTubeSize?) {
         this.tubeSize = tubeSize?.id
     }
 
-    fun getGeometry(): WellGeometry? = geometry.let { WellGeometry.fromId(geometry) }
+    fun getGeometry(): WellGeometry? = geometry.let { WellGeometry.fromId(geometry!!) }
 
     fun setGeometry(geometry: WellGeometry?) {
         this.geometry = geometry?.id
     }
 
-    fun getEnergySource(): WellEnergySource? = energySource.let { WellEnergySource.fromId(energySource) }
+    fun getEnergySource(): WellEnergySource? = energySource.let { WellEnergySource.fromId(energySource!!) }
 
     fun setEnergySource(energySource: WellEnergySource?) {
         this.energySource = energySource?.id
     }
 
-    fun getScale(): WellScale? = scale?.let { WellScale.fromId(scale) }
+    fun getScale(): WellScale? = scale?.let { WellScale.fromId(scale!!) }
 
     fun setScale(scale: WellScale?) {
         this.scale = scale?.id
     }
 
-    fun getParafines(): WellParaffines? = parafines.let { WellParaffines.fromId(parafines) }
+    fun getParafines(): WellParaffines? = parafines.let { WellParaffines.fromId(parafines!!) }
 
     fun setParafines(parafines: WellParaffines?) {
         this.parafines = parafines?.id
     }
 
-    fun getCorrosion(): WellCorrosion? = corrosion?.let { WellCorrosion.fromId(corrosion) }
+    fun getCorrosion(): WellCorrosion? = corrosion?.let { WellCorrosion.fromId(corrosion!!) }
 
     fun setCorrosion(corrosion: WellCorrosion?) {
         this.corrosion = corrosion?.id
     }
 
-    fun getDepthGroup(): WellDepthGroup? = depthGroup?.let { WellDepthGroup.fromId(depthGroup) }
+    fun getDepthGroup(): WellDepthGroup? = depthGroup?.let { WellDepthGroup.fromId(depthGroup!!) }
 
     fun setDepthGroup(depthGroup: WellDepthGroup?) {
         this.depthGroup = depthGroup?.id

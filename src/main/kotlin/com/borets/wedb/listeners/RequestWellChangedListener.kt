@@ -17,7 +17,7 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
         var request = dataManager.load(event.entityId)
             .fetchPlan { it.add("requestStatus") }
             .one()
-        if (request.requestStatus != WellRequestStatus.APPROVED) return
+        if (request.getRequestStatus() != WellRequestStatus.APPROVED) return
 
 
         when (request) {
@@ -37,7 +37,7 @@ open class RequestWellChangedListener(private val dataManager: io.jmix.core.Data
                     }
                     .one()
                 if ((request as RequestEditWell).wellToEdit == null) return
-                setupWellAttributesFromRequest(request, request.wellToEdit)
+                setupWellAttributesFromRequest(request, request.wellToEdit!!)
             }
         }
     }

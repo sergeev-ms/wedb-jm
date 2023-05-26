@@ -9,7 +9,8 @@ import com.borets.wedb.entity.enums.WellStatus;
 import com.borets.wedb.entity.system.System;
 import com.haulmont.cuba.core.TransactionalDataManager;
 import com.haulmont.cuba.core.app.events.EntityChangedEvent;
-import com.haulmont.cuba.core.entity.contracts.Id;
+import io.jmix.core.DataManager;
+import io.jmix.core.Id;
 import org.slf4j.Logger;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -20,39 +21,38 @@ import java.util.UUID;
 
 @Component("wedb_ActivityCommissioningChangedListener")
 public class ActivityCommissioningChangedListener {
-
-    @Inject
-    private TransactionalDataManager transactionalDataManager;
+    private final DataManager dataManager;
     @Inject
     private Logger log;
     @Inject
     private ActivityListenerHelper activityListenerHelper;
 
+    public ActivityCommissioningChangedListener(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
+
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
-    public void beforeCommit(EntityChangedEvent<ActivityCommissioning, UUID> event) {
+    public void beforeCommit(io.jmix.core.event.EntityChangedEvent<ActivityCommissioning> event) {
         log.info("ActivityCommissioning:beforeCommit {} _started_ for {}", event.getType().name(), event.getEntityId());
         System system = null;
         switch (event.getType()) {
-            case CREATED:
-            case UPDATED: {
-                ActivityCommissioning activity = transactionalDataManager.load(event.getEntityId())
-                        .view(viewBuilder ->
-                                viewBuilder
-                                        .addAll("dateAct", "state")
-                                        .add("system", vb -> vb
-                                                .addAll("dateCommissioning", "commissioning", "status")
-                                                .add("systemUnits", systemUnitsVb -> systemUnitsVb
-                                                        .add("unit", unitVb -> unitVb
-                                                                .add("status")
-                                                        )
+            case CREATED, UPDATED -> {
+                ActivityCommissioning activity = dataManager.load(event.getEntityId())
+                        .fetchPlan(fp -> fp.addAll("dateAct", "state")
+                                .add("system", vb -> vb
+                                        .addAll("dateCommissioning", "commissioning", "status")
+                                        .add("systemUnits", systemUnitsVb -> systemUnitsVb
+                                                .add("unit", unitVb -> unitVb
+                                                        .add("status")
                                                 )
                                         )
+                                )
                         )
                         .one();
 
                 if (event.getChanges().isChanged("prevActivity")) {
                     activityListenerHelper.setRootActivity(activity);
-                    transactionalDataManager.save(activity);
+                    dataManager.save(activity);
                 } else log.info("PrevActivity was not changed");
 
                 system = activity.getSystem();
@@ -76,28 +76,26 @@ public class ActivityCommissioningChangedListener {
                     activityListenerHelper.processLogs(activity);
                 }
 
-                if (EntityChangedEvent.Type.CREATED.equals(event.getType())) {
+                if (io.jmix.core.event.EntityChangedEvent.Type.CREATED.equals(event.getType())) {
                     activityListenerHelper.processTracking(activity);
                 }
 
             }
-            break;
-            case DELETED: {
-                final Id<System, UUID> systemId = event.getChanges().getOldValue("system");
+            case DELETED -> {
+                final Id<System> systemId = event.getChanges().getOldValue("system");
                 if (systemId != null) {
-                    system = transactionalDataManager.load(systemId)
-                            .view(vb -> vb.addAll("dateCommissioning", "commissioning", "status"))
+                    system = dataManager.load(systemId)
+                            .fetchPlan(vb -> vb.addAll("dateCommissioning", "commissioning", "status"))
                             .one();
                     if (event.getEntityId().getValue().equals(system.getCommissioning().getId())) {
                         system.setDateCommissioning(null);
                         system.setCommissioning(null);
                     }
                 }
-                break;
             }
         }
         if (system != null)
-            transactionalDataManager.save(system);
+            dataManager.save(system);
         log.info("ActivityCommissioning:beforeCommit {} _finished_ for {}", event.getType().name(), event.getEntityId());
     }
 }

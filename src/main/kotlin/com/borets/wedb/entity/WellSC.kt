@@ -98,22 +98,20 @@ open class WellSC : HasGeoCoordinates {
     @CreatedDate
     @Column(name = "CREATE_TS")
     var createdDate: Date? = null
-        private set
 
     @CreatedBy
     @Column(name = "CREATED_BY", length = 50)
     var createdBy: String? = null
-        private set
 
 
-    fun getRemovalReason(): WellRemovalReason? = removalReason?.let { WellRemovalReason.fromId(removalReason) }
+    fun getRemovalReason(): WellRemovalReason? = removalReason?.let { WellRemovalReason.fromId(removalReason!!) }
 
     fun setRemovalReason(removalReason: WellRemovalReason?) {
         this.removalReason = removalReason?.id
     }
 
 
-    override fun getLatitude(): BigDecimal {
+    override fun getLatitude(): BigDecimal? {
         return wellCoordinateLatitude!!
     }
 

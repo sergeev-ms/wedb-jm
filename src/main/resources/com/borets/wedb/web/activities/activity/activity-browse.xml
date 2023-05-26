@@ -32,7 +32,7 @@
             <properties include=".*"/>
             <custom name="installType" caption="msg://filter.installType.caption"
                     join="wedb$ActivityInstall ai ON ai.id = {E}.id"
-                    paramClass="com.borets.wedb.entity.enums.InstallType">
+                    paramClass="com.borets.wedb.com.borets.wedb.entity.enums.InstallType">
                 ai.installType = ?
             </custom>
             <custom name="ehsNumberIsEmpty" caption="msg://filter.ehsNumberIsEmpty.caption"

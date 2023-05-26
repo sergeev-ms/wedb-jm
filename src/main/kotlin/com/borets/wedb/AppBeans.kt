@@ -11,6 +11,7 @@ class AppBeans {
     companion object {
         lateinit var applicationContext: ApplicationContext
 
+        @JvmStatic
         fun <T> getBean(beanClass: Class<T>): T {
             return applicationContext.getBean(beanClass)
         }

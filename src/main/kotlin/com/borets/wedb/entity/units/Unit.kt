@@ -75,7 +75,7 @@ abstract class Unit : StandardEntity() {
 
     @OrderBy("activityDate DESC, createTs DESC")
     @OneToMany(mappedBy = "unit")
-    var activityLog: MutableList<ActivityLog>? = NotInstantiatedList()
+    var activityLog: MutableList<ActivityLog> = NotInstantiatedList()
 
     @OneToMany(mappedBy = "unit")
     var systemUnits: MutableCollection<SystemUnit> = NotInstantiatedList()
@@ -139,7 +139,7 @@ abstract class Unit : StandardEntity() {
     }
 
     fun getSystemType(): SystemType? {
-        return if (systemType == null) null else SystemType.fromId(systemType)
+        return if (systemType == null) null else SystemType.fromId(systemType!!)
     }
 
     fun setUnitType(unitType: PartType?) {
@@ -155,17 +155,17 @@ abstract class Unit : StandardEntity() {
     }
 
     fun getStatus(): UnitStatus? {
-        return if (status == null) null else UnitStatus.fromId(status)
+        return if (status == null) null else UnitStatus.fromId(status!!)
     }
 
     abstract val associatedPartClass: Class<out Part?>?
 
-    protected fun getOwn() = own?.let { UnitOwner.fromId(own) }
+    protected fun getOwn() = own?.let { UnitOwner.fromId(own!!) }
     protected fun set(unitOwner: UnitOwner?) {
         own = unitOwner?.id
     }
 
-    protected fun getUnitCondition() : UnitCondition? = unitCondition?.let { UnitCondition.fromId(unitCondition) }
+    protected fun getUnitCondition() : UnitCondition? = unitCondition?.let { UnitCondition.fromId(unitCondition!!) }
     protected fun setUnitCondition(unitCondition: UnitCondition?) {
         this.unitCondition = unitCondition?.id
     }

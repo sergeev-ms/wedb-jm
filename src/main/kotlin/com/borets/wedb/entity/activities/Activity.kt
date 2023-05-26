@@ -170,7 +170,7 @@ abstract class Activity {
     @Column(name = "DELETED_BY", length = 50)
     var deletedBy: String? = null
 
-    fun getContractType(): ContractType? = contractType?.let { ContractType.fromId(contractType) }
+    fun getContractType(): ContractType? = contractType?.let { ContractType.fromId(contractType!!) }
 
     fun setContractType(contractType: ContractType?) {
         this.contractType = contractType?.id
@@ -180,7 +180,7 @@ abstract class Activity {
         this.typeAct = typeAct?.id
     }
 
-    fun getTypeAct(): ActivityType? = typeAct?.let { ActivityType.fromId(typeAct) }
+    fun getTypeAct(): ActivityType? = typeAct?.let { ActivityType.fromId(typeAct!!) }
 
 
     @DeletedDate

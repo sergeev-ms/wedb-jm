@@ -102,7 +102,7 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
     private lateinit var npdNumberField: TextField<String>
 
     @Subscribe
-    private fun onAfterInit(event: AfterInitEvent) {
+    private fun onAfterInit(@Suppress("UNUSED_PARAMETER") event: AfterInitEvent) {
         typeField.addValueChangeListener {
             if (it.value == TrialType.QUALIFICATION) {
                 technologyTypeField.isVisible = true

@@ -58,13 +58,13 @@ open class ActivityLog : StandardEntity() {
         this.unitCondition = unitCondition?.id
     }
 
-    fun getUnitCondition(): UnitCondition? = unitCondition?.let { UnitCondition.fromId(unitCondition) }
+    fun getUnitCondition(): UnitCondition? = unitCondition?.let { UnitCondition.fromId(unitCondition!!) }
 
     fun setActivityType(activityType: ActivityType?) {
         this.activityType = activityType?.id
     }
 
-    fun getActivityType(): ActivityType? = activityType?.let { ActivityType.fromId(activityType) }
+    fun getActivityType(): ActivityType? = activityType?.let { ActivityType.fromId(activityType!!) }
 
     @get:InstanceName
     @get:DependsOnProperties("activityType", "unit")

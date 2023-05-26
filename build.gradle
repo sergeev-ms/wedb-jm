@@ -86,3 +86,14 @@ test {
 compileWidgets {
     generate "com.borets.wedb.widgets.CustomWidgetSet"
 }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+compileKotlin {
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}

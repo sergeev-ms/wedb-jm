@@ -3,7 +3,7 @@
         class="com.borets.wedb.web.screens.widgets.lastactivities.LastPullReasonsWidget"
         >
     <dsContext>
-        <collectionDatasource id="pullDs" class="com.borets.wedb.entity.activities.ActivityPull" fetchPlan="activityPull-dash"
+        <collectionDatasource id="pullDs" class="com.borets.wedb.com.borets.wedb.entity.activities.ActivityPull" fetchPlan="activityPull-dash"
                               maxResults="10" refreshMode="ALWAYS">
             <query>
                 <![CDATA[select e

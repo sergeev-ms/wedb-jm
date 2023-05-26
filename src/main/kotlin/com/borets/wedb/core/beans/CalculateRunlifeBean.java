@@ -52,10 +52,10 @@ public class CalculateRunlifeBean {
             systemRunlife.setWindowBegin(windowBegin);
             systemRunlife.setWindowEnd(windowEnd);
             systemRunlife.setRunlife(getRunlife(system, windowBegin, windowEnd));
-            systemRunlife.setIsStoppedByClientDecision(isStoppedByClientDecision(system));
-            systemRunlife.setIsOutWithoutStop(getIsOutWithoutStop(system));
-            systemRunlife.setIsRunsInsideWindow(getIsRunsInsideWindow(system, windowBegin, windowEnd));
-            systemRunlife.setIsStoppedInsideWindow(getIsStoppedInsideWindow(system, windowBegin, windowEnd));
+            systemRunlife.setStoppedByClientDecision(isStoppedByClientDecision(system));
+            systemRunlife.setOutWithoutStop(getIsOutWithoutStop(system));
+            systemRunlife.setRunsInsideWindow(getIsRunsInsideWindow(system, windowBegin, windowEnd));
+            systemRunlife.setRunsInsideWindow(getIsStoppedInsideWindow(system, windowBegin, windowEnd));
 
             system.setRl(systemRunlife);
         });

@@ -20,7 +20,7 @@ and e.coordinateLongitude is not null]]></query>
     </data>
     <layout expand="mapGb">
         <cuba:cubaFilter id="filter" dataLoader="wellsDl" useMaxResults="false">
-            <custom caption="Oilfield" name="oilfield" paramClass="com.borets.wedb.entity.Oilfield"
+            <custom caption="Oilfield" name="oilfield" paramClass="com.borets.wedb.com.borets.wedb.entity.Oilfield"
                     paramWhere="{E}.country = :component$filter.country80075">
                 <![CDATA[({E}.oilfield = ?)]]></custom>
             <properties include=".*"/>
