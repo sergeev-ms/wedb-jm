@@ -39,7 +39,7 @@
         <property name="system" fetchPlan="_instance_name"/>
         <property name="state"/>
         <property name="author" fetchPlan="_instance_name"/>
-        <property name="createTs"/>
+        <property name="createdDate"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-pivot-count-view">
         <property name="typeAct"/>
@@ -56,7 +56,7 @@
         <property name="author" fetchPlan="_instance_name"/>
         <property name="rootActivity" fetchPlan="_instance_name"/>
         <property name="system" fetchPlan="_instance_name"/>
-        <property name="createTs"/>
+        <property name="createdDate"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-prevActivity-view">
         <property name="customer" fetchPlan="_instance_name"/>
@@ -225,14 +225,14 @@
         <property name="area" fetchPlan="_instance_name"/>
         <property name="district" fetchPlan="_instance_name"/>
         <property name="oilfield" fetchPlan="_instance_name"/>
-        <property name="createTs"/>
+        <property name="createdDate"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.Employee" extends="_local" name="employee-with-user">
         <property name="user" fetchPlan="_instance_name"/>
         <property name="country" fetchPlan="_instance_name"/>
     </fetchPlan>
 
-    <fetchPlan class="com.borets.wedb.entity.CompletionTool" extends="_local" name="completionTool-browse" systemProperties="true">
+    <fetchPlan class="com.borets.wedb.entity.CompletionTool" extends="_local" name="completionTool-browse">
         <property name="type" fetchPlan="_instance_name"/>
         <property name="manufacturer" fetchPlan="_instance_name"/>
         <property name="system" fetchPlan="_local"/>
@@ -468,7 +468,7 @@
         <property name="pullReason"/>
         <property name="well" fetchPlan="_instance_name"/>
     </fetchPlan>
-    <fetchPlan entity="wedb_Tracking" name="with-lookups" extends="_local" systemProperties="true">
+    <fetchPlan entity="wedb_Tracking" name="with-lookups" extends="_local">
         <property name="role" fetchPlan="_instance_name">
             <property name="users" fetchPlan="_instance_name">
                 <property name="email"/>

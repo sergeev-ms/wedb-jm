@@ -114,7 +114,7 @@ class InstallPlanScreen : Screen() {
                 val calendarEvent = it.calendarEvent as EntityCalendarEvent<*, Date>
                 val installPlan = calendarEvent.entity as InstallPlan
                 val between =
-                    ChronoUnit.MILLIS.between(installPlan.startDate.toInstant(), installPlan.endDate.toInstant())
+                    ChronoUnit.MILLIS.between(installPlan.startDate!!.toInstant(), installPlan.endDate!!.toInstant())
                 installPlan.startDate = it.newStart
                 installPlan.endDate = Date(it.newStart!!.time + between)
                 dataManager.commit(installPlan)

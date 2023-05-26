@@ -31,10 +31,10 @@ open class FieldTrialChangedListener {
                 .one()
                 .let {
                     val zonedDateTime = it.createTs.toInstant().atZone(ZoneId.systemDefault())
-                    val domain = "${it.javaClass.simpleName}_${it.country.code.uppercase()}_${zonedDateTime.year}"
+                    val domain = "${it.javaClass.simpleName}_${it.country!!.code.uppercase()}_${zonedDateTime.year}"
                     val nextNumber = uniqueNumbersAPI.getNextNumber(domain)
                     it.number =
-                        "FT.${it.country.code.uppercase()}.${
+                        "FT.${it.country!!.code.uppercase()}.${
                             zonedDateTime.year.toString().takeLast(2)
                         }.${nextNumber.toString().padStart(3, '0')}"
                     transactionalDataManager.save(it)

@@ -244,7 +244,7 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
             this.setWidthAuto()
             this.value = event.item.primary
             this.addValueChangeListener { _ ->
-                successCriteriaDc.mutableItems.filter { it.primary }.forEach { it.primary = false }
+                successCriteriaDc.mutableItems.filter { it.primary!! }.forEach { it.primary = false }
                 event.item.primary = true
             }
         }
@@ -310,14 +310,14 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
     private fun onValidation(event: ValidationEvent) {
         val validationErrors = ValidationErrors()
 
-        if (editedEntity.trialResult != null) {
+        if (editedEntity.getTrialResult() != null) {
             val isNotSet = trialResultsDc.items.all { it.isSucceed == null }
             if (isNotSet) {
                 validationErrors.add(trialResultsTable, messageBundle.getMessage("trialResultsTable.validationMessage"))
             }
         }
 
-        if (successCriteriaDc.items.all { !it.primary })
+        if (successCriteriaDc.items.all { !it.primary!! })
             validationErrors.add(
                 successCriteriaTable,
                 messageBundle.getMessage("successCriteriaTable.validationMessage")

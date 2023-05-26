@@ -1,116 +1,44 @@
-package com.borets.wedb.entity.units;
+package com.borets.wedb.entity.units
 
-import com.borets.addons.pna.entity.Part;
-import com.borets.addons.pna.entity.PartGH;
-import com.borets.addons.pna.entity.PartType;
-import com.borets.wedb.entity.units.Unit;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-
-import javax.persistence.*;
+import com.borets.addons.pna.entity.*
+import io.jmix.core.metamodel.annotation.JmixEntity
+import javax.persistence.*
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
 @Table(name = "WEDB_UNIT_GH")
 @DiscriminatorValue("30")
-@Entity(name = "wedb$UnitGH")
-public class UnitGH extends Unit {
-    private static final long serialVersionUID = 2902579659659798931L;
-
+@Entity(name = "wedb\$UnitGH")
+class UnitGH : Unit() {
     @Column(name = "UNIT_SIZE", length = 10)
-    protected String unitSize;
+    var unitSize: String? = null
 
     @Column(name = "FLOWRATE", length = 10)
-    protected String flowrate;
+    var flowrate: String? = null
 
     @Column(name = "ROTATION", length = 10)
-    protected String rotation;
+    var rotation: String? = null
 
     @Column(name = "MATERIAL_SPEC", length = 10)
-    protected String materialSpec;
+    var materialSpec: String? = null
 
     @Column(name = "BEARINGS_SCHEME", length = 10)
-    protected String bearingsScheme;
+    var bearingsScheme: String? = null
 
     @Column(name = "SHAFT_MATERIAL", length = 10)
-    protected String shaftMaterial;
+    var shaftMaterial: String? = null
 
     @Column(name = "LENGTH")
-    protected String length;
+    var length: String? = null
 
     @Column(name = "STAGE_COUNT", length = 10)
-    protected String stageCount;
+    var stageCount: String? = null
+    override val type: PartType
+        get() = PartType.GAS_HANDLING
+    override val associatedPartClass: Class<out Part>
+        get() = PartGH::class.java
 
-    public String getUnitSize() {
-        return unitSize;
-    }
-
-    public void setUnitSize(String unitSize) {
-        this.unitSize = unitSize;
-    }
-
-    public String getFlowrate() {
-        return flowrate;
-    }
-
-    public void setFlowrate(String flowrate) {
-        this.flowrate = flowrate;
-    }
-
-    public String getRotation() {
-        return rotation;
-    }
-
-    public void setRotation(String rotation) {
-        this.rotation = rotation;
-    }
-
-    public String getMaterialSpec() {
-        return materialSpec;
-    }
-
-    public void setMaterialSpec(String materialSpec) {
-        this.materialSpec = materialSpec;
-    }
-
-    public String getBearingsScheme() {
-        return bearingsScheme;
-    }
-
-    public void setBearingsScheme(String bearingsScheme) {
-        this.bearingsScheme = bearingsScheme;
-    }
-
-    public String getShaftMaterial() {
-        return shaftMaterial;
-    }
-
-    public void setShaftMaterial(String shaftMaterial) {
-        this.shaftMaterial = shaftMaterial;
-    }
-
-    public String getLength() {
-        return length;
-    }
-
-    public void setLength(String length) {
-        this.length = length;
-    }
-
-    public String getStageCount() {
-        return stageCount;
-    }
-
-    public void setStageCount(String stageCount) {
-        this.stageCount = stageCount;
-    }
-
-    @Override
-    protected PartType getType() {
-        return PartType.GAS_HANDLING;
-    }
-
-    @Override
-    public Class<? extends Part> getAssociatedPartClass() {
-        return PartGH.class;
+    companion object {
+        private const val serialVersionUID = 2902579659659798931L
     }
 }

@@ -1,120 +1,48 @@
-package com.borets.wedb.entity.units;
+package com.borets.wedb.entity.units
 
-import com.borets.addon.mu.datatypes.Length;
-import com.borets.addons.pna.entity.Part;
-import com.borets.addons.pna.entity.PartCable;
-import com.borets.addons.pna.entity.PartType;
-import com.borets.wedb.entity.units.Unit;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-import io.jmix.core.metamodel.annotation.PropertyDatatype;
-
-import javax.persistence.*;
-import java.math.BigDecimal;
+import com.borets.addon.mu.datatypes.Length
+import com.borets.addons.pna.entity.*
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.annotation.PropertyDatatype
+import java.math.BigDecimal
+import javax.persistence.*
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
 @Table(name = "WEDB_UNIT_CABLE")
 @DiscriminatorValue("90")
-@Entity(name = "wedb$UnitCable")
-public class UnitCable extends Unit {
-    private static final long serialVersionUID = -3623231423809578659L;
-
+@Entity(name = "wedb\$UnitCable")
+class UnitCable : Unit() {
     @Column(name = "UNIT_SIZE", length = 10)
-    protected String unitSize;
+    var unitSize: String? = null
 
     @Column(name = "CABLE_TYPE", length = 10)
-    protected String cableType;
+    var cableType: String? = null
 
     @Column(name = "ARMOR_TYPE", length = 10)
-    protected String armorType;
+    var armorType: String? = null
 
     @Column(name = "CONDUCTOR_TYPE", length = 15)
-    protected String conductorType;
+    var conductorType: String? = null
 
     @Column(name = "INSULATION_TYPE", length = 15)
-    protected String insulationType;
+    var insulationType: String? = null
 
     @Column(name = "VOLTAGE", length = 10)
-    protected String voltage;
+    var voltage: String? = null
 
     @PropertyDatatype(Length.NAME)
     @Column(name = "CABLE_LENGTH")
-    protected BigDecimal cableLength;
+    var cableLength: BigDecimal? = null
 
     @Column(name = "CABLE_NUM_OF_SPLICES")
-    protected Integer cableNumOfSplices = 0;
+    var cableNumOfSplices: Int? = 0
+    override val type: PartType
+        get() = PartType.CABLE
+    override val associatedPartClass: Class<out Part>
+        get() = PartCable::class.java
 
-    public BigDecimal getCableLength() {
-        return cableLength;
-    }
-
-    public void setCableLength(BigDecimal cableLength) {
-        this.cableLength = cableLength;
-    }
-
-    public void setUnitSize(String unitSize) {
-        this.unitSize = unitSize;
-    }
-
-    public String getUnitSize() {
-        return unitSize;
-    }
-
-    public void setCableType(String cableType) {
-        this.cableType = cableType;
-    }
-
-    public String getCableType() {
-        return cableType;
-    }
-
-    public void setArmorType(String armorType) {
-        this.armorType = armorType;
-    }
-
-    public String getArmorType() {
-        return armorType;
-    }
-
-    public void setConductorType(String conductorType) {
-        this.conductorType = conductorType;
-    }
-
-    public String getConductorType() {
-        return conductorType;
-    }
-
-    public void setInsulationType(String insulationType) {
-        this.insulationType = insulationType;
-    }
-
-    public String getInsulationType() {
-        return insulationType;
-    }
-
-    public String getVoltage() {
-        return voltage;
-    }
-
-    public void setVoltage(String voltage) {
-        this.voltage = voltage;
-    }
-
-    public Integer getCableNumOfSplices() {
-        return cableNumOfSplices;
-    }
-
-    public void setCableNumOfSplices(Integer cableNumOfSplices) {
-        this.cableNumOfSplices = cableNumOfSplices;
-    }
-
-    @Override
-    protected PartType getType() {
-        return PartType.CABLE;
-    }
-
-    @Override
-    public Class<? extends Part> getAssociatedPartClass() {
-        return PartCable.class;
+    companion object {
+        private const val serialVersionUID = -3623231423809578659L
     }
 }

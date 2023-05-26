@@ -1,168 +1,67 @@
-package com.borets.wedb.entity.units;
+package com.borets.wedb.entity.units
 
-import com.borets.addons.pna.entity.Part;
-import com.borets.addons.pna.entity.PartPump;
-import com.borets.addons.pna.entity.PartType;
-import com.borets.wedb.entity.enums.PumpAssemblyType;
-import com.borets.wedb.entity.system.PumpFlowrate;
-import com.borets.wedb.entity.system.PumpSize;
-import com.borets.wedb.entity.units.Unit;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-
-import javax.persistence.*;
+import com.borets.addons.pna.entity.*
+import com.borets.wedb.entity.enums.PumpAssemblyType
+import com.borets.wedb.entity.system.PumpFlowrate
+import com.borets.wedb.entity.system.PumpSize
+import io.jmix.core.metamodel.annotation.JmixEntity
+import javax.persistence.*
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
-@Table(name = "WEDB_UNIT_PUMP", indexes = {
-        @Index(name = "IDX_WEDB_UNIT_PUMP_UNIT_SIZE", columnList = "UNIT_SIZE_ID"),
-        @Index(name = "IDX_WEDB_UNIT_PUMP_FLOWRATE", columnList = "FLOWRATE_ID")
-})
+@Table(name = "WEDB_UNIT_PUMP", indexes = [Index(name = "IDX_WEDB_UNIT_PUMP_UNIT_SIZE", columnList = "UNIT_SIZE_ID"), Index(name = "IDX_WEDB_UNIT_PUMP_FLOWRATE", columnList = "FLOWRATE_ID")])
 @DiscriminatorValue("10")
-@Entity(name = "wedb$UnitPump")
-public class UnitPump extends Unit {
-    private static final long serialVersionUID = -2238799554464967639L;
-
+@Entity(name = "wedb\$UnitPump")
+class UnitPump : Unit() {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "UNIT_SIZE_ID")
-    protected PumpSize unitSize;
+    var unitSize: PumpSize? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "FLOWRATE_ID")
-    protected PumpFlowrate flowrate;
+    var flowrate: PumpFlowrate? = null
 
     @Column(name = "ROTATION", length = 10)
-    protected String rotation;
+    var rotation: String? = null
 
     @Column(name = "MATERIAL_SPEC", length = 10)
-    protected String materialSpec;
+    var materialSpec: String? = null
 
     @Column(name = "BEARINGS_SCHEME", length = 10)
-    protected String bearingsScheme;
+    var bearingsScheme: String? = null
 
     @Column(name = "SHAFT_MATERIAL", length = 10)
-    protected String shaftMaterial;
+    var shaftMaterial: String? = null
 
     @Column(name = "RUBBER_TYPE", length = 10)
-    protected String rubberType;
+    var rubberType: String? = null
 
     @Column(name = "SECTION_TYPE", length = 10)
-    protected String sectionType;
+    var sectionType: String? = null
 
     @Column(name = "LENGTH", length = 10)
-    protected String length;
+    var length: String? = null
 
     @Column(name = "ASSEMBLY_TYPE", length = 10)
-    protected String assemblyType;
+    private var assemblyType: String? = null
 
     @Column(name = "STAGE_MATERIAL", length = 10)
-    protected String stageMaterial;
+    var stageMaterial: String? = null
 
     @Column(name = "STAGE_COUNT", length = 10)
-    protected String stageCount;
+    var stageCount: String? = null
 
-    public void setFlowrate(PumpFlowrate flowrate) {
-        this.flowrate = flowrate;
+    fun getAssemblyType(): PumpAssemblyType? = assemblyType?.let { PumpAssemblyType.fromId(assemblyType!!) }
+    fun setAssemblyType(assemblyType: PumpAssemblyType?) {
+        this.assemblyType = assemblyType?.id
     }
 
-    public PumpFlowrate getFlowrate() {
-        return flowrate;
-    }
+    override val type: PartType
+        get() = PartType.PUMP
+    override val associatedPartClass: Class<out Part>
+        get() = PartPump::class.java
 
-    public void setUnitSize(PumpSize unitSize) {
-        this.unitSize = unitSize;
-    }
-
-    public PumpSize getUnitSize() {
-        return unitSize;
-    }
-
-    public void setAssemblyType(PumpAssemblyType assemblyType) {
-        this.assemblyType = assemblyType == null ? null : assemblyType.getId();
-    }
-
-    public PumpAssemblyType getAssemblyType() {
-        return assemblyType == null ? null : PumpAssemblyType.fromId(assemblyType);
-    }
-
-    public void setRotation(String rotation) {
-        this.rotation = rotation;
-    }
-
-    public String getRotation() {
-        return rotation;
-    }
-
-    public void setMaterialSpec(String materialSpec) {
-        this.materialSpec = materialSpec;
-    }
-
-    public String getMaterialSpec() {
-        return materialSpec;
-    }
-
-    public void setBearingsScheme(String bearingsScheme) {
-        this.bearingsScheme = bearingsScheme;
-    }
-
-    public String getBearingsScheme() {
-        return bearingsScheme;
-    }
-
-    public void setShaftMaterial(String shaftMaterial) {
-        this.shaftMaterial = shaftMaterial;
-    }
-
-    public String getShaftMaterial() {
-        return shaftMaterial;
-    }
-
-    public void setRubberType(String rubberType) {
-        this.rubberType = rubberType;
-    }
-
-    public String getRubberType() {
-        return rubberType;
-    }
-
-    public void setSectionType(String sectionType) {
-        this.sectionType = sectionType;
-    }
-
-    public String getSectionType() {
-        return sectionType;
-    }
-
-    public void setLength(String length) {
-        this.length = length;
-    }
-
-    public String getLength() {
-        return length;
-    }
-
-    public void setStageMaterial(String stageMaterial) {
-        this.stageMaterial = stageMaterial;
-    }
-
-    public String getStageMaterial() {
-        return stageMaterial;
-    }
-
-    public void setStageCount(String stageCount) {
-        this.stageCount = stageCount;
-    }
-
-    public String getStageCount() {
-        return stageCount;
-    }
-
-    @Override
-    protected PartType getType() {
-        return PartType.PUMP;
-    }
-
-    @Override
-    public Class<? extends Part> getAssociatedPartClass() {
-        return PartPump.class;
+    companion object {
+        private const val serialVersionUID = -2238799554464967639L
     }
 }

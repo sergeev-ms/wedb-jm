@@ -133,7 +133,8 @@ abstract class Unit : StandardEntity() {
                 .ifPresent { manufacturer: Manufacturer? -> this.manufacturer = manufacturer }
     }
 
-    protected abstract val type: PartType?
+    protected abstract val type: PartType
+
     fun setSystemType(systemType: SystemType?) {
         this.systemType = systemType?.id
     }
@@ -158,7 +159,7 @@ abstract class Unit : StandardEntity() {
         return if (status == null) null else UnitStatus.fromId(status!!)
     }
 
-    abstract val associatedPartClass: Class<out Part?>?
+    abstract val associatedPartClass: Class<out Part>
 
     protected fun getOwn() = own?.let { UnitOwner.fromId(own!!) }
     protected fun set(unitOwner: UnitOwner?) {
@@ -172,7 +173,7 @@ abstract class Unit : StandardEntity() {
 
     @InstanceName
     @DependsOnProperties("unitType", "serialNumber")
-    open fun getInstanceName(): String? = String.format("%s (%s)", unitType, serialNumber)
+    open fun getInstanceName(): String = "$unitType ($serialNumber)"
 
     companion object {
         private const val serialVersionUID = -2579662365567828895L

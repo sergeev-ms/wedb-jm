@@ -1,32 +1,16 @@
-package com.borets.wedb.entity.ft;
+package com.borets.wedb.entity.ft
 
-import io.jmix.core.metamodel.datatype.impl.EnumClass;
+import io.jmix.core.metamodel.datatype.impl.EnumClass
 
-import javax.annotation.Nullable;
-
-
-public enum TrialType implements EnumClass<Integer> {
-
+enum class TrialType(private val id: Int) : EnumClass<Int> {
     POC(10),
     QUALIFICATION(20);
 
-    private Integer id;
+    override fun getId() = id
 
-    TrialType(Integer value) {
-        this.id = value;
-    }
+    companion object {
 
-    public Integer getId() {
-        return id;
-    }
-
-    @Nullable
-    public static TrialType fromId(Integer id) {
-        for (TrialType at : TrialType.values()) {
-            if (at.getId().equals(id)) {
-                return at;
-            }
-        }
-        return null;
+        @JvmStatic
+        fun fromId(id: Int): TrialType? = TrialType.values().find { it.id == id }
     }
 }

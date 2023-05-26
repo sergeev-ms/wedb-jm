@@ -1,29 +1,20 @@
-package com.borets.wedb.entity;
+package com.borets.wedb.entity
 
-import com.haulmont.cuba.core.entity.BaseIntegerIdEntity;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-import io.jmix.data.DbView;
-
-import javax.persistence.*;
+import com.haulmont.cuba.core.entity.BaseIntegerIdEntity
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.data.DbView
+import javax.persistence.*
 
 @DbView
 @JmixEntity
-@AttributeOverrides({
-        @AttributeOverride(name = "id", column = @Column(name = "Code"))
-})
+@AttributeOverrides(AttributeOverride(name = "id", column = Column(name = "Code")))
 @Table(name = "OneCCodeWchPartMap")
 @Entity(name = "wedb_OneCCodeWchPartMap")
-public class OneCCodeWchPartMap extends BaseIntegerIdEntity {
-    private static final long serialVersionUID = -5898344812594136268L;
-
+class OneCCodeWchPartMap : BaseIntegerIdEntity() {
     @Column(name = "WCHPartNumber", length = 8)
-    protected String wCHPartNumber;
+    var wCHPartNumber: String? = null
 
-    public String getWCHPartNumber() {
-        return wCHPartNumber;
-    }
-
-    public void setWCHPartNumber(String wCHPartNumber) {
-        this.wCHPartNumber = wCHPartNumber;
+    companion object {
+        private const val serialVersionUID = -5898344812594136268L
     }
 }

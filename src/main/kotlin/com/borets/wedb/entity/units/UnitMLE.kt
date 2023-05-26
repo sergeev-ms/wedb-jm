@@ -1,94 +1,38 @@
-package com.borets.wedb.entity.units;
+package com.borets.wedb.entity.units
 
-import com.borets.addons.pna.entity.Part;
-import com.borets.addons.pna.entity.PartMLE;
-import com.borets.addons.pna.entity.PartType;
-import com.borets.wedb.entity.units.Unit;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-
-import javax.persistence.*;
+import com.borets.addons.pna.entity.*
+import io.jmix.core.metamodel.annotation.JmixEntity
+import javax.persistence.*
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
 @Table(name = "WEDB_UNIT_MLE")
 @DiscriminatorValue("80")
-@Entity(name = "wedb$UnitMLE")
-public class UnitMLE extends Unit {
-    private static final long serialVersionUID = -3224287342880644016L;
-
+@Entity(name = "wedb\$UnitMLE")
+class UnitMLE : Unit() {
     @Column(name = "UNIT_SIZE", length = 10)
-    protected String unitSize;
+    var unitSize: String? = null
 
     @Column(name = "CABLE_TYPE", length = 10)
-    protected String cableType;
+    var cableType: String? = null
 
     @Column(name = "VOLTAGE", length = 10)
-    protected String voltage;
+    var voltage: String? = null
 
     @Column(name = "ARMOR_TYPE", length = 15)
-    protected String armorType;
+    var armorType: String? = null
 
     @Column(name = "INSULATION_TYPE", length = 15)
-    protected String insulationType;
+    var insulationType: String? = null
 
     @Column(name = "LENGTH", length = 10)
-    protected String length;
+    var length: String? = null
+    override val type: PartType
+        get() = PartType.MLE
+    override val associatedPartClass: Class<out Part>
+        get() = PartMLE::class.java
 
-    public String getUnitSize() {
-        return unitSize;
-    }
-
-    public void setUnitSize(String unitSize) {
-        this.unitSize = unitSize;
-    }
-
-    public String getCableType() {
-        return cableType;
-    }
-
-    public void setCableType(String cableType) {
-        this.cableType = cableType;
-    }
-
-    public String getVoltage() {
-        return voltage;
-    }
-
-    public void setVoltage(String voltage) {
-        this.voltage = voltage;
-    }
-
-    public String getArmorType() {
-        return armorType;
-    }
-
-    public void setArmorType(String armorType) {
-        this.armorType = armorType;
-    }
-
-    public String getInsulationType() {
-        return insulationType;
-    }
-
-    public void setInsulationType(String insulationType) {
-        this.insulationType = insulationType;
-    }
-
-    public String getLength() {
-        return length;
-    }
-
-    public void setLength(String length) {
-        this.length = length;
-    }
-
-    @Override
-    protected PartType getType() {
-        return PartType.MLE;
-    }
-
-    @Override
-    public Class<? extends Part> getAssociatedPartClass() {
-        return PartMLE.class;
+    companion object {
+        private const val serialVersionUID = -3224287342880644016L
     }
 }

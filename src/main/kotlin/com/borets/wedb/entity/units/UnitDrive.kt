@@ -1,74 +1,39 @@
-package com.borets.wedb.entity.units;
+package com.borets.wedb.entity.units
 
-import com.borets.addons.pna.entity.Part;
-import com.borets.addons.pna.entity.PartDrive;
-import com.borets.addons.pna.entity.PartType;
-import com.borets.wedb.entity.enums.UnitPanelType;
-import com.borets.wedb.entity.units.Unit;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-
-import javax.persistence.*;
+import com.borets.addons.pna.entity.*
+import com.borets.wedb.entity.enums.UnitPanelType
+import io.jmix.core.metamodel.annotation.JmixEntity
+import javax.persistence.*
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
 @Table(name = "WEDB_UNIT_DRIVE")
 @DiscriminatorValue("110")
-@Entity(name = "wedb$UnitDrive")
-public class UnitDrive extends Unit {
-    private static final long serialVersionUID = -6232176227910481248L;
-
+@Entity(name = "wedb\$UnitDrive")
+class UnitDrive : Unit() {
     @Column(name = "POWER", length = 10)
-    protected String power;
+    var power: String? = null
 
     @Column(name = "VOLTAGE", length = 20)
-    protected String voltage;
+    var voltage: String? = null
 
     @Column(name = "PANEL_TYPE")
-    protected Integer panelType;
+    private var panelType: Int? = null
 
     @Column(name = "ENCLOSURE_DESIGN", length = 10)
-    protected String enclosureDesign;
+    var enclosureDesign: String? = null
 
-    public String getEnclosureDesign() {
-        return enclosureDesign;
+    fun getPanelType(): UnitPanelType? = panelType?.let { UnitPanelType.fromId(panelType!!) }
+    fun setPanelType(panelType: UnitPanelType?) {
+        this.panelType = panelType?.id
     }
 
-    public void setEnclosureDesign(String enclosureDesign) {
-        this.enclosureDesign = enclosureDesign;
-    }
+    override val type: PartType
+        get() = PartType.DRIVE
+    override val associatedPartClass: Class<out Part>
+        get() = PartDrive::class.java
 
-
-    public String getPower() {
-        return power;
-    }
-
-    public void setPower(String power) {
-        this.power = power;
-    }
-
-    public UnitPanelType getPanelType() {
-        return panelType == null ? null : UnitPanelType.fromId(panelType);
-    }
-
-    public void setPanelType(UnitPanelType panelType) {
-        this.panelType = panelType == null ? null : panelType.getId();
-    }
-
-    public String getVoltage() {
-        return voltage;
-    }
-
-    public void setVoltage(String voltage) {
-        this.voltage = voltage;
-    }
-
-    @Override
-    protected PartType getType() {
-        return PartType.DRIVE;
-    }
-
-    @Override
-    public Class<? extends Part> getAssociatedPartClass() {
-        return PartDrive.class;
+    companion object {
+        private const val serialVersionUID = -6232176227910481248L
     }
 }

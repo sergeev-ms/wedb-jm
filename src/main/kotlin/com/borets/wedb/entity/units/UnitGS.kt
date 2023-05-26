@@ -1,94 +1,38 @@
-package com.borets.wedb.entity.units;
+package com.borets.wedb.entity.units
 
-import com.borets.addons.pna.entity.Part;
-import com.borets.addons.pna.entity.PartGS;
-import com.borets.addons.pna.entity.PartType;
-import com.borets.wedb.entity.units.Unit;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-
-import javax.persistence.*;
+import com.borets.addons.pna.entity.*
+import io.jmix.core.metamodel.annotation.JmixEntity
+import javax.persistence.*
 
 @JmixEntity
 @PrimaryKeyJoinColumn(name = "ID", referencedColumnName = "ID")
 @Table(name = "WEDB_UNIT_GS")
 @DiscriminatorValue("20")
-@Entity(name = "wedb$UnitGS")
-public class UnitGS extends Unit {
-    private static final long serialVersionUID = 3612063477297825641L;
-
+@Entity(name = "wedb\$UnitGS")
+class UnitGS : Unit() {
     @Column(name = "UNIT_SIZE", length = 10)
-    protected String unitSize;
+    var unitSize: String? = null
 
     @Column(name = "FLOWRATE", length = 10)
-    protected String flowrate;
+    var flowrate: String? = null
 
     @Column(name = "ROTATION", length = 10)
-    protected String rotation;
+    var rotation: String? = null
 
     @Column(name = "MATERIAL_SPEC", length = 10)
-    protected String materialSpec;
+    var materialSpec: String? = null
 
     @Column(name = "SHAFT_MATERIAL", length = 10)
-    protected String shaftMaterial;
+    var shaftMaterial: String? = null
 
     @Column(name = "RUBBER_TYPE", length = 10)
-    protected String rubberType;
+    var rubberType: String? = null
+    override val type: PartType
+        get() = PartType.GAS_SEPARATOR
+    override val associatedPartClass: Class<out Part>
+        get() = PartGS::class.java
 
-    public void setUnitSize(String unitSize) {
-        this.unitSize = unitSize;
-    }
-
-    public String getUnitSize() {
-        return unitSize;
-    }
-
-    public void setFlowrate(String flowrate) {
-        this.flowrate = flowrate;
-    }
-
-    public String getFlowrate() {
-        return flowrate;
-    }
-
-    public void setRotation(String rotation) {
-        this.rotation = rotation;
-    }
-
-    public String getRotation() {
-        return rotation;
-    }
-
-    public void setMaterialSpec(String materialSpec) {
-        this.materialSpec = materialSpec;
-    }
-
-    public String getMaterialSpec() {
-        return materialSpec;
-    }
-
-    public void setShaftMaterial(String shaftMaterial) {
-        this.shaftMaterial = shaftMaterial;
-    }
-
-    public String getShaftMaterial() {
-        return shaftMaterial;
-    }
-
-    public void setRubberType(String rubberType) {
-        this.rubberType = rubberType;
-    }
-
-    public String getRubberType() {
-        return rubberType;
-    }
-
-    @Override
-    protected PartType getType() {
-        return PartType.GAS_SEPARATOR;
-    }
-
-    @Override
-    public Class<? extends Part> getAssociatedPartClass() {
-        return PartGS.class;
+    companion object {
+        private const val serialVersionUID = 3612063477297825641L
     }
 }

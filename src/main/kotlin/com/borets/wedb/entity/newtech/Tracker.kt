@@ -1,385 +1,201 @@
-package com.borets.wedb.entity.newtech;
+package com.borets.wedb.entity.newtech
 
-import com.borets.addons.pna.entity.Part;
-import com.borets.wedb.entity.CountryExt;
-import com.borets.wedb.entity.User;
-import com.borets.wedb.entity.ft.FieldTrial;
-import com.borets.wedb.entity.units.Unit;
-import com.haulmont.cuba.core.entity.StandardEntity;
-import com.haulmont.cuba.core.global.AppBeans;
-import com.haulmont.cuba.core.global.PersistenceHelper;
-import com.haulmont.cuba.core.global.UserSessionSource;
-import io.jmix.core.DataManager;
-import io.jmix.core.MessageTools;
-import io.jmix.core.Metadata;
-import io.jmix.core.TimeSource;
-import io.jmix.core.metamodel.annotation.DependsOnProperties;
-import io.jmix.core.metamodel.annotation.InstanceName;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-import io.jmix.core.metamodel.annotation.JmixProperty;
-import io.jmix.data.DdlGeneration;
+import com.borets.addons.pna.entity.Part
+import com.borets.wedb.AppBeans
+import com.borets.wedb.entity.CountryExt
+import com.borets.wedb.entity.User
+import com.borets.wedb.entity.ft.FieldTrial
+import com.borets.wedb.entity.units.Unit
+import com.haulmont.cuba.core.entity.StandardEntity
+import com.haulmont.cuba.core.global.UserSessionSource
+import io.jmix.core.*
+import io.jmix.core.metamodel.annotation.DependsOnProperties
+import io.jmix.core.metamodel.annotation.InstanceName
+import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.annotation.JmixProperty
+import io.jmix.data.DdlGeneration
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+import java.util.*
+import javax.annotation.PostConstruct
+import javax.persistence.*
+import javax.persistence.Entity
 
-import javax.annotation.PostConstruct;
-import javax.persistence.*;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.Date;
-
-@DdlGeneration(unmappedConstraints = {"FK_WEDB_TRACKER_ON_PART", "IDX_WEDB_TRACKER_PART"})
+@DdlGeneration(unmappedConstraints = ["FK_WEDB_TRACKER_ON_PART", "IDX_WEDB_TRACKER_PART"])
 @JmixEntity
-@Table(name = "WEDB_TRACKER", indexes = {
-        @Index(name = "IDX_WEDB_TRACKER_COUNTRY", columnList = "COUNTRY_ID"),
-        @Index(name = "IDX_WEDB_TRACKER_TECH_TYPE", columnList = "TECH_TYPE_ID"),
-        @Index(name = "IDX_WEDB_TRACKER_PART", columnList = "PART_ID"),
-        @Index(name = "IDX_WEDB_TRACKER_UNIT", columnList = "UNIT_ID"),
-        @Index(name = "IDX_WEDB_TRACKER_AUTHOR", columnList = "AUTHOR_ID"),
-        @Index(name = "IDX_WEDB_TRACKER_FIELD_TRIAL", columnList = "FIELD_TRIAL_ID")
-})
+@Table(name = "WEDB_TRACKER", indexes = [
+    Index(name = "IDX_WEDB_TRACKER_COUNTRY", columnList = "COUNTRY_ID"),
+    Index(name = "IDX_WEDB_TRACKER_TECH_TYPE", columnList = "TECH_TYPE_ID"),
+    Index(name = "IDX_WEDB_TRACKER_PART", columnList = "PART_ID"),
+    Index(name = "IDX_WEDB_TRACKER_UNIT", columnList = "UNIT_ID"),
+    Index(name = "IDX_WEDB_TRACKER_AUTHOR", columnList = "AUTHOR_ID"),
+    Index(name = "IDX_WEDB_TRACKER_FIELD_TRIAL", columnList = "FIELD_TRIAL_ID")
+])
 @Entity(name = "wedb_Tracker")
-public class Tracker extends StandardEntity {
-    private static final long serialVersionUID = -6097486578495175676L;
-
+open class Tracker : StandardEntity() {
     @Column(name = "NUMBER_", length = 20)
-    private String number;
+    var number: String? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "COUNTRY_ID")
-    private CountryExt country;
+    var country: CountryExt? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "TECH_TYPE_ID")
-    private TechType techType;
+    var techType: TechType? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "PART_ID")
-    private Part part;
+    var part: Part? = null
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "UNIT_ID")
-    private Unit unit;
+    var unit: Unit? = null
 
     @Column(name = "RFQ_NUMBER")
-    private String rfqNumber;
+    var rfqNumber: String? = null
 
     @Column(name = "STATUS")
-    private Integer status = TrackerStatus.ORDERED.getId();
+    private var status : Int? = TrackerStatus.ORDERED.id
 
     @Column(name = "WELL_SELECTED")
-    private Boolean wellSelected = false;
+    var wellSelected: Boolean? = false
 
     @Column(name = "WELL_ID")
-    private String wellId;
+    var wellId: String? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "PO_DATE")
-    private Date poDate;
+    var poDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "EXW_PLANNED_DATE")
-    private Date exwPlannedDate;
+    var exwPlannedDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "EXW_ACTUAL_DATE")
-    private Date exwActualDate;
+    var exwActualDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ESTIMATED_SHIP_DATE")
-    private Date estimatedShipDate;
+    var estimatedShipDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "CONFIRMED_SHIP_DATE")
-    private Date confirmedShipDate;
+    var confirmedShipDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ESTIMATED_ARRIVAL_DATE")
-    private Date estimatedArrivalDate;
+    var estimatedArrivalDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ACTUAL_ARRIVAL")
-    private Date actualArrival;
+    var actualArrival: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ESTIMATE_INSTALL_DATE")
-    private Date estimateInstallDate;
+    var estimateInstallDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "ACTUAL_INSTALL_DATE")
-    private Date actualInstallDate;
+    var actualInstallDate: Date? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "INFO_UPDATED")
-    private Date infoUpdated;
+    var infoUpdated: Date? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AUTHOR_ID")
-    private User author;
+    var author: User? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "FIELD_TRIAL_ID")
-    private FieldTrial fieldTrial;
+    var fieldTrial: FieldTrial? = null
 
     @Column(name = "IS_HISTORICAL")
-    private Boolean isHistorical = false;
+    var isHistorical : Boolean? = false
 
-    public Boolean getIsHistorical() {
-        return isHistorical;
-    }
-
-    public void setIsHistorical(Boolean isHistorical) {
-        this.isHistorical = isHistorical;
-    }
-
-    public FieldTrial getFieldTrial() {
-        return fieldTrial;
-    }
-
-    public void setFieldTrial(FieldTrial fieldTrial) {
-        this.fieldTrial = fieldTrial;
-    }
-
-    public User getAuthor() {
-        return author;
-    }
-
-    public void setAuthor(User author) {
-        this.author = author;
-    }
-
-    @DependsOnProperties({"infoUpdated"})
     @JmixProperty
-    public Integer getInfoUpdatedDays() {
-        return getDaysBetween(infoUpdated, null, true);
+    @DependsOnProperties("infoUpdated")
+    fun getInfoUpdatedDays(): Int? {
+        return getDaysBetween(infoUpdated, null, true)
     }
-
-    public Date getInfoUpdated() {
-        return infoUpdated;
-    }
-
-    public void setInfoUpdated(Date infoUpdated) {
-        this.infoUpdated = infoUpdated;
-    }
-
-    public void setNumber(String number) {
-        this.number = number;
-    }
-
-    public String getNumber() {
-        return number;
-    }
-
-    @DependsOnProperties(value = {"exwPlannedDate", "exwActualDate"})
     @JmixProperty
-    public Integer getDiscrepancy() {
-        return getDaysBetween(exwPlannedDate, exwActualDate);
+    @DependsOnProperties("exwPlannedDate", "exwActualDate")
+    fun getDiscrepancy(): Int? {
+        return getDaysBetween(exwPlannedDate, exwActualDate)
     }
 
-    @DependsOnProperties(value = {"poDate", "exwActualDate"})
     @JmixProperty
-    public Integer getManufacturedDays() {
-        return getDaysBetween(poDate, exwActualDate, true);
+    @DependsOnProperties("poDate", "exwActualDate")
+    fun getManufacturedDays(): Int? {
+        return getDaysBetween(poDate, exwActualDate, true)
     }
 
-    @DependsOnProperties(value = {"confirmedShipDate", "actualArrival"})
     @JmixProperty
-    public Integer getShipmentDays() {
-        return getDaysBetween(confirmedShipDate, actualArrival, true);
+    @DependsOnProperties("confirmedShipDate", "actualArrival")
+    fun getShipmentDays(): Int? {
+        return getDaysBetween(confirmedShipDate, actualArrival, true)
     }
 
-    @DependsOnProperties(value = {"estimatedArrivalDate", "actualArrival"})
     @JmixProperty
-    public Integer getShipmentDiscrepancy() {
-        return getDaysBetween(estimatedArrivalDate, actualArrival);
+    @DependsOnProperties("estimatedArrivalDate", "actualArrival")
+    fun getShipmentDiscrepancy(): Int? {
+        return getDaysBetween(estimatedArrivalDate, actualArrival)
     }
 
-    @DependsOnProperties(value = {"actualArrival", "actualInstallDate"})
     @JmixProperty
-    public Integer getShelfLife() {
-        return getDaysBetween(actualArrival, actualInstallDate, true);
+    @DependsOnProperties("actualArrival", "actualInstallDate")
+    fun getShelfLife(): Int? {
+        return getDaysBetween(actualArrival, actualInstallDate, true)
     }
 
-    private int getDaysBetween(Date date1, Date date2, boolean calculateWithCurrentDate) {
-        if (date2 == null && calculateWithCurrentDate) {
-            final TimeSource timeSource = AppBeans.get(TimeSource.class);
-            date2 = timeSource.currentTimestamp();
-        }
-        if (date1 != null && date2 != null) {
-            return ((Long) ChronoUnit.DAYS
-                    .between(Instant.ofEpochMilli(date1.getTime()), Instant.ofEpochMilli(date2.getTime())))
-                    .intValue();
-        } else {
-            return 0;
-        }
+    private fun getDaysBetween(date1: Date?, date2: Date?, calculateWithCurrentDate: Boolean): Int {
+        val endDate : Date? =
+                if (date2 == null && calculateWithCurrentDate)
+                    AppBeans.getBean(TimeSource::class.java).currentTimestamp()
+                else date2
+
+        return if (date1 != null && endDate != null)
+            ChronoUnit.DAYS
+                    .between(Instant.ofEpochMilli(date1.time), Instant.ofEpochMilli(endDate.time))
+                    .toInt()
+        else 0
     }
 
-    private int getDaysBetween(Date date1, Date date2) {
-        return getDaysBetween(date1, date2, false);
+    private fun getDaysBetween(date1: Date?, date2: Date?): Int {
+        return getDaysBetween(date1, date2, false)
     }
 
-    public Date getActualInstallDate() {
-        return actualInstallDate;
-    }
-
-    public void setActualInstallDate(Date actualInstallDate) {
-        this.actualInstallDate = actualInstallDate;
-    }
-
-    public Date getEstimateInstallDate() {
-        return estimateInstallDate;
-    }
-
-    public void setEstimateInstallDate(Date estimateInstallDate) {
-        this.estimateInstallDate = estimateInstallDate;
-    }
-
-    public Date getActualArrival() {
-        return actualArrival;
-    }
-
-    public void setActualArrival(Date actualArrival) {
-        this.actualArrival = actualArrival;
-    }
-
-    public Date getEstimatedArrivalDate() {
-        return estimatedArrivalDate;
-    }
-
-    public void setEstimatedArrivalDate(Date estimatedArrivalDate) {
-        this.estimatedArrivalDate = estimatedArrivalDate;
-    }
-
-    public Date getConfirmedShipDate() {
-        return confirmedShipDate;
-    }
-
-    public void setConfirmedShipDate(Date confirmedShipDate) {
-        this.confirmedShipDate = confirmedShipDate;
-    }
-
-    public Date getEstimatedShipDate() {
-        return estimatedShipDate;
-    }
-
-    public void setEstimatedShipDate(Date estimatedShipDate) {
-        this.estimatedShipDate = estimatedShipDate;
-    }
-
-
-    public Date getExwPlannedDate() {
-        return exwPlannedDate;
-    }
-
-    public void setExwPlannedDate(Date exwDate) {
-        this.exwPlannedDate = exwDate;
-    }
-
-    public Date getPoDate() {
-        return poDate;
-    }
-
-    public void setPoDate(Date poDate) {
-        this.poDate = poDate;
-    }
-
-    public String getWellId() {
-        return wellId;
-    }
-
-    public void setWellId(String wellId) {
-        this.wellId = wellId;
-    }
-
-    public Boolean getWellSelected() {
-        return wellSelected;
-    }
-
-    public void setWellSelected(Boolean wellSelected) {
-        this.wellSelected = wellSelected;
-    }
-
-    public TrackerStatus getStatus() {
-        return status == null ? null : TrackerStatus.fromId(status);
-    }
-
-    public void setStatus(TrackerStatus status) {
-        this.status = status == null ? null : status.getId();
-    }
-
-    public String getRfqNumber() {
-        return rfqNumber;
-    }
-
-    public void setRfqNumber(String rfqNumber) {
-        this.rfqNumber = rfqNumber;
-    }
-
-    public Unit getUnit() {
-        return unit;
-    }
-
-    public void setUnit(Unit unit) {
-        this.unit = unit;
-    }
-
-    public Part getPart() {
-        return part;
-    }
-
-    public void setPart(Part part) {
-        this.part = part;
-    }
-
-    public TechType getTechType() {
-        return techType;
-    }
-
-    public void setTechType(TechType techType) {
-        this.techType = techType;
-    }
-
-    public CountryExt getCountry() {
-        return country;
-    }
-
-    public void setCountry(CountryExt country) {
-        this.country = country;
-    }
-
-    public Date getExwActualDate() {
-        return exwActualDate;
-    }
-
-    public void setExwActualDate(Date exwActualDate) {
-        this.exwActualDate = exwActualDate;
-    }
-
-    @DependsOnProperties({"number"})
     @InstanceName
-    public String getNameOfInstance() {
-        final MessageTools messageTools = AppBeans.get(MessageTools.class);
-        final Metadata metadata = AppBeans.get(Metadata.class);
-        final boolean isNew = PersistenceHelper.isNew(this);
-        String namePattern;
-        String instanceName;
-        final String message = messageTools.getEntityCaption(metadata.getClass(this.getClass()));
-        if (isNew) {
-            namePattern = "%s";
-            instanceName = String.format(namePattern, message);
-        } else {
-            namePattern = "%s %s";
-            instanceName = String.format(namePattern, message, getNumber());
-        }
-        return instanceName;
+    @DependsOnProperties("number")
+    fun getInstanceName(): String {
+        val messageTools = AppBeans.getBean(MessageTools::class.java)
+        val metadata = AppBeans.getBean(Metadata::class.java)
+        val isNew = AppBeans.getBean(EntityStates::class.java).isNew(this)
+        val message = messageTools.getEntityCaption(metadata.getClass(this.javaClass))
+        return if (isNew) message else "$message $number"
     }
 
+    fun getStatus() : TrackerStatus? {
+        return status?.let { TrackerStatus.fromId(status!!) }
+    }
+    fun setStatus(status: TrackerStatus?) {
+        this.status = status?.id
+    }
     @PostConstruct
-    public void postConstruct(DataManager dataManager, UserSessionSource userSessionSource) {
-        dataManager.load(CountryExt.class)
+    fun postConstruct(dataManager: DataManager, userSessionSource: UserSessionSource) {
+        dataManager.load(CountryExt::class.java)
                 .all()
                 .optional()
-                .ifPresent(this::setCountry);
+                .ifPresent { country: CountryExt? -> this.country = country }
         if (userSessionSource.checkCurrentUserSession()) {
-            final User user = ((User) userSessionSource.getUserSession().getUser());
-            setAuthor(user);
+            val user = userSessionSource.userSession.user as User
+            author = user
         }
+    }
+
+    companion object {
+        private const val serialVersionUID = -6097486578495175676L
     }
 }

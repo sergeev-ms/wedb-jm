@@ -1,27 +1,20 @@
-package com.borets.wedb.entity;
+package com.borets.wedb.entity
 
-import com.borets.addons.pna.entity.Part;
-import io.jmix.core.metamodel.annotation.JmixEntity;
-
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import com.borets.addons.pna.entity.Part
+import io.jmix.core.metamodel.annotation.JmixEntity
+import javax.persistence.Entity
+import javax.persistence.FetchType
+import javax.persistence.JoinColumn
+import javax.persistence.ManyToOne
 
 @JmixEntity
 @Entity(name = "wedb_TrackingPart")
-public class TrackingPart extends Tracking {
-    private static final long serialVersionUID = -412332688087578282L;
-
+class TrackingPart : Tracking() {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "PART_ID")
-    protected Part part;
+    var part: Part? = null
 
-    public Part getPart() {
-        return part;
-    }
-
-    public void setPart(Part part) {
-        this.part = part;
+    companion object {
+        private const val serialVersionUID = -412332688087578282L
     }
 }

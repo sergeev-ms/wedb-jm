@@ -1,35 +1,19 @@
-package com.borets.wedb.entity.newtech;
+package com.borets.wedb.entity.newtech
 
-import io.jmix.core.metamodel.datatype.impl.EnumClass;
+import io.jmix.core.metamodel.datatype.impl.EnumClass
 
-import javax.annotation.Nullable;
-
-
-public enum TrackerStatus implements EnumClass<Integer> {
-
+enum class TrackerStatus(private val id: Int) : EnumClass<Int> {
     ORDERED(10),
     SHIPPING(20),
     STOCK(30),
     INSTALLED(40),
     FAILED(50);
 
-    private Integer id;
+    override fun getId() = id
 
-    TrackerStatus(Integer value) {
-        this.id = value;
-    }
+    companion object {
 
-    public Integer getId() {
-        return id;
-    }
-
-    @Nullable
-    public static TrackerStatus fromId(Integer id) {
-        for (TrackerStatus at : TrackerStatus.values()) {
-            if (at.getId().equals(id)) {
-                return at;
-            }
-        }
-        return null;
+        @JvmStatic
+        fun fromId(id: Int): TrackerStatus? = TrackerStatus.values().find { it.id == id }
     }
 }

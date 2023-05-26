@@ -28,7 +28,7 @@
         </instance>
         <collection id="countriesOptionsDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_instance_name">
             <loader id="countriesOptionsDl">
-                <query>select e from wedb$Country e order by e.name</query>
+                <query>select e from country_Country e order by e.name</query>
             </loader>
         </collection>
         <collection id="customersOptionsDc" class="com.borets.wedb.entity.Customer" fetchPlan="_instance_name">
