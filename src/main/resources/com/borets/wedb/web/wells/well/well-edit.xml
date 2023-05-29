@@ -31,20 +31,20 @@
             <tab id="generalTab" caption="msg://GeneralTab" expand="scrollBox" margin="true,false,false,false"
                  spacing="true" icon="INFO_CIRCLE">
                 <hbox spacing="true">
-                    <popupButton id="newActivityBtn" caption="mainMsg://Activity.addActivityBtn" icon="ADD_ACTION"
+                    <popupButton id="newActivityBtn" caption="msg://Activity.addActivityBtn" icon="ADD_ACTION"
                                  closePopupOnOutsideClick="true">
                         <actions>
                             <action id="newInstallActivity" caption="Install"/>
-                            <action id="newCommissioningActivity" caption="mainMsg://newCommissioningActivity"/>
-                            <action id="newStopActivity" caption="mainMsg://newStopActivity" enable="false"
+                            <action id="newCommissioningActivity" caption="msg://newCommissioningActivity"/>
+                            <action id="newStopActivity" caption="msg://newStopActivity" enable="false"
                                     visible="false"/>
-                            <action id="newRestartActivity" caption="mainMsg://newRestartActivity" enable="false"
+                            <action id="newRestartActivity" caption="msg://newRestartActivity" enable="false"
                                     visible="false"/>
-                            <action id="newFailureActivity" caption="mainMsg://newFailureActivity"/>
-                            <action id="newPullActivity" caption="mainMsg://newPullActivity"/>
-                            <action id="newTestingActivity" caption="mainMsg://newTestingActivity"/>
-                            <action id="newDifaActivity" caption="mainMsg://newDifaActivity"/>
-                            <action id="newOutActivity" caption="mainMsg://newOutActivity"/>
+                            <action id="newFailureActivity" caption="msg://newFailureActivity"/>
+                            <action id="newPullActivity" caption="msg://newPullActivity"/>
+                            <action id="newTestingActivity" caption="msg://newTestingActivity"/>
+                            <action id="newDifaActivity" caption="msg://newDifaActivity"/>
+                            <action id="newOutActivity" caption="msg://newOutActivity"/>
                         </actions>
                     </popupButton>
                     <button id="editRequestBtn" caption="msg://editRequestBtn" icon="EDIT_ACTION"/>
@@ -79,9 +79,9 @@
                     <fragment id="alFragment" screen="wedb_ActivityLogFragment"/>
                 </scrollBox>
             </tab>
-            <tab id="mapTab" caption="msg://mapTab" margin="true,false,false,false" spacing="true" expand="map"
+            <tab id="mapTab" caption="msg://mapTab" margin="true,false,false,false" spacing="true"
                  icon="MAP_MARKER">
-                <chart:mapViewer id="map" width="100%" mapType="terrain"/>
+                <!--                <chart:mapViewer id="map" width="100%" mapType="terrain"/>-->
             </tab>
         </tabSheet>
         <hbox id="editActions" spacing="true">

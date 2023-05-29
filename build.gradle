@@ -106,7 +106,3 @@ compileKotlin {
         jvmTarget = "17"
     }
 }
-
-compileJava {
-
-}

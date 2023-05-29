@@ -211,7 +211,9 @@
     </fetchPlan>
 
     <fetchPlan class="com.borets.wedb.entity.ActivityLog" extends="_local" name="activityLog-with-lookups">
-        <property name="activity" fetchPlan="_instance_name"/>
+        <property name="activity" fetchPlan="_instance_name">
+            <property name="typeAct"/>
+        </property>
         <property name="unit" fetchPlan="unit-browse-view"/>
         <property name="well" fetchPlan="_instance_name"/>
         <property name="initialActivity" fetchPlan="_instance_name"/>

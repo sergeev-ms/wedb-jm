@@ -76,14 +76,14 @@ open class ActivityInstall : Activity() {
     @Column(name = "IS_RUNNING")
     var isRunning : Boolean? = false
 
-    @OneToMany(mappedBy = "rootActivity")
-    var commissionings: MutableList<ActivityCommissioning> = NotInstantiatedList()
-
-    @OneToMany(mappedBy = "rootActivity")
-    var failures: MutableList<ActivityFailure> = NotInstantiatedList()
-
-    @OneToMany(mappedBy = "rootActivity")
-    var pulls: MutableList<ActivityPull> = NotInstantiatedList()
+//    @OneToMany(mappedBy = "rootActivity")
+//    var commissionings: MutableList<ActivityCommissioning> = NotInstantiatedList()
+//
+//    @OneToMany(mappedBy = "rootActivity")
+//    var failures: MutableList<ActivityFailure> = NotInstantiatedList()
+//
+//    @OneToMany(mappedBy = "rootActivity")
+//    var pulls: MutableList<ActivityPull> = NotInstantiatedList()
 
     @Column(name = "INSTALL_TYPE")
     private var installType: Int? = null

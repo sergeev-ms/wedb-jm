@@ -3,6 +3,7 @@
     <data>
         <instance id="wellDc" class="com.borets.wedb.entity.WellSC" fetchPlan="_local" provided="true">
             <instance id="geologyFluidDc" property="geologyFluid"/>
+            <loader id="wellDl" provided="true"/>
         </instance>
         <collection id="areasDc" class="com.borets.wedb.entity.Area" fetchPlan="area-view-with-country">
             <loader id="areasDl">
@@ -44,25 +45,25 @@
                             <textField id="wellIdTextField" property="wellID" required="true" width="100%"/>
                             <maskedField id="wellIdMaskedField" mask="##-###-#####-####" property="wellID"
                                          required="true" visible="false" width="100%" valueMode="masked"/>
-                            <entityPicker id="countryField" property="country" required="true" width="100%">
+                            <entityComboBox id="countryField" property="country" required="true" width="100%">
                                 <actions>
                                     <action id="lookup" type="entity_lookup"/>
                                     <action id="clear" type="entity_clear"/>
                                 </actions>
-                            </entityPicker>
-                            <entityPicker id="customerField" property="customer" required="true" width="100%">
+                            </entityComboBox>
+                            <entityComboBox id="customerField" property="customer" required="true" width="100%">
                                 <actions>
                                     <action id="lookup" type="entity_lookup"/>
                                     <action id="clear" type="entity_clear"/>
                                 </actions>
-                            </entityPicker>
-                            <entityPicker id="serviceFacilityField" property="serviceFacility" required="true"
+                            </entityComboBox>
+                            <entityComboBox id="serviceFacilityField" property="serviceFacility" required="true"
                                          width="100%">
                                 <actions>
                                     <action id="lookup" type="entity_lookup"/>
                                     <action id="clear" type="entity_clear"/>
                                 </actions>
-                            </entityPicker>
+                            </entityComboBox>
                             <entityComboBox id="areaField" property="area" optionsContainer="areasDc" required="true"
                                                width="100%">
                                 <actions>

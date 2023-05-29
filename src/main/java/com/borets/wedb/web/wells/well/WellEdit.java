@@ -12,6 +12,7 @@ import io.jmix.ui.component.DateField;
 import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.navigation.Route;
 import io.jmix.ui.screen.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.util.Date;
@@ -19,12 +20,12 @@ import java.util.Date;
 @UiController("wedb$Well.edit")
 @UiDescriptor("well-edit.xml")
 @EditedEntityContainer("wellDc")
-@Route(value = "well/edit", parentPrefix = "well")
+@Route(value = "wells/edit", parentPrefix = "wells")
 public class WellEdit extends StandardEditor<Well> {
     @Inject
     private ScreenBuilders screenBuilders;
 
-    @Inject
+    @Autowired
     private InstanceLoader<Well> wellDl;
     @Inject
     private DateField<Date> removalDateField;

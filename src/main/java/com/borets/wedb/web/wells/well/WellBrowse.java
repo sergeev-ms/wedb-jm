@@ -10,6 +10,7 @@ import io.jmix.core.metamodel.model.MetaPropertyPath;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.component.Table;
 import io.jmix.ui.model.CollectionLoader;
+import io.jmix.ui.navigation.Route;
 import io.jmix.ui.screen.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
@@ -22,6 +23,7 @@ import java.util.List;
 @UiController("wedb$Well.browse")
 @UiDescriptor("well-browse.xml")
 @LookupComponent("wellsTable")
+@Route(value = "wells")
 public class WellBrowse extends StandardLookup<Well> {
     @Autowired
     ApplicationContext applicationContext;

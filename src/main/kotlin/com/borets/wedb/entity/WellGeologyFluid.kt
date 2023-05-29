@@ -25,25 +25,25 @@ import javax.persistence.*
 open class WellGeologyFluid {
     //    private static final long serialVersionUID = -2265746206940633698L;
     @Column(name = "WELL_CLASS", length = 50)
-    var wellClass: String? = null
+    private var wellClass: String? = null
 
     @Column(name = "APPLICATION_TYPE", length = 50)
-    protected var applicationType: String? = null
+    private var applicationType: String? = null
 
     @Column(name = "FIELD_TYPE", length = 50)
-    protected var fieldType: String? = null
+    private var fieldType: String? = null
 
     @Column(name = "CASING_SIZE", length = 50)
-    protected var casingSize: String? = null
+    private var casingSize: String? = null
 
     @Column(name = "CASING_WEIGHT", length = 50)
-    protected var casingWeight: String? = null
+    private var casingWeight: String? = null
 
     @Column(name = "TUBE_SIZE", length = 50)
-    protected var tubeSize: String? = null
+    private var tubeSize: String? = null
 
     @Column(name = "GEOMETRY", length = 50)
-    protected var geometry: String? = null
+    private var geometry: String? = null
 
     @PropertyDatatype("Length")
     @Column(name = "TVD")
@@ -62,14 +62,14 @@ open class WellGeologyFluid {
     var topPerfs: BigDecimal? = null
 
     @Column(name = "ENERGY_SOURCE")
-    protected var energySource: Int? = null
+    private var energySource: Int? = null
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "AGE")
     var age: Date? = null
 
     @Column(name = "DEPTH_GROUP", length = 50)
-    protected var depthGroup: String? = null
+    private var depthGroup: String? = null
 
     @PropertyDatatype("ProductivityIndex")
     @Column(name = "PRODUCTIVITY_INDEX")
@@ -84,7 +84,7 @@ open class WellGeologyFluid {
     var viscosity: BigDecimal? = null
 
     @Column(name = "SCALE", length = 50)
-    protected var scale: String? = null
+    private var scale: String? = null
 
     @NumberFormat(pattern = "0.##", decimalSeparator = ".")
     @Column(name = "GAS_CONTENT", precision = 19, scale = 2)
@@ -103,10 +103,10 @@ open class WellGeologyFluid {
     var temperature: BigDecimal? = null
 
     @Column(name = "PARAFINES", length = 50)
-    protected var parafines: String? = null
+    private var parafines: String? = null
 
     @Column(name = "CORROSION", length = 50)
-    protected var corrosion: String? = null
+    private var corrosion: String? = null
 
     @NumberFormat(pattern = "0.###", decimalSeparator = ".")
     @Column(name = "H2S", precision = 19, scale = 3)
@@ -214,20 +214,20 @@ open class WellGeologyFluid {
         this.casingWeight = casingWeight?.id
     }
 
-    fun getTubeSize(): WellTubeSize? = tubeSize.let { WellTubeSize.fromId(tubeSize!!) }
+    fun getTubeSize(): WellTubeSize? = tubeSize?.let { WellTubeSize.fromId(tubeSize!!) }
 
 
     fun setTubeSize(tubeSize: WellTubeSize?) {
         this.tubeSize = tubeSize?.id
     }
 
-    fun getGeometry(): WellGeometry? = geometry.let { WellGeometry.fromId(geometry!!) }
+    fun getGeometry(): WellGeometry? = geometry?.let { WellGeometry.fromId(geometry!!) }
 
     fun setGeometry(geometry: WellGeometry?) {
         this.geometry = geometry?.id
     }
 
-    fun getEnergySource(): WellEnergySource? = energySource.let { WellEnergySource.fromId(energySource!!) }
+    fun getEnergySource(): WellEnergySource? = energySource?.let { WellEnergySource.fromId(energySource!!) }
 
     fun setEnergySource(energySource: WellEnergySource?) {
         this.energySource = energySource?.id
@@ -239,7 +239,7 @@ open class WellGeologyFluid {
         this.scale = scale?.id
     }
 
-    fun getParafines(): WellParaffines? = parafines.let { WellParaffines.fromId(parafines!!) }
+    fun getParafines(): WellParaffines? = parafines?.let { WellParaffines.fromId(parafines!!) }
 
     fun setParafines(parafines: WellParaffines?) {
         this.parafines = parafines?.id

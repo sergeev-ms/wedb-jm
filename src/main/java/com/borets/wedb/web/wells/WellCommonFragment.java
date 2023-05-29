@@ -83,13 +83,13 @@ public class WellCommonFragment extends ScreenFragment {
     @Inject
     private MaskedField<String> wellIdMaskedField;
     @Named("geologyFragment.productivityIndexField")
-    private TextField<String> productivityIndexField;
+    private TextField<BigDecimal> productivityIndexField;
     @Named("geologyFragment.bubblePressureField")
-    private TextField<String> bubblePressureField;
+    private TextField<BigDecimal> bubblePressureField;
     @Named("geologyFragment.reservoirPressureField")
-    private TextField<String> reservoirPressureField;
+    private TextField<BigDecimal> reservoirPressureField;
     @Named("geologyFragment.gasContentField")
-    private TextField<String> gasContentField;
+    private TextField<BigDecimal> gasContentField;
     @Inject
     private TextField<BigDecimal> wellCoordinateLatitudeField;
     @Inject
@@ -101,11 +101,17 @@ public class WellCommonFragment extends ScreenFragment {
 
     @Subscribe(target = Target.PARENT_CONTROLLER)
     private void onBeforeShow(Screen.BeforeShowEvent event) {
-        final Entity editedEntity = ((Entity) ((StandardEditor) getHostScreen()).getEditedEntity());
+
+    }
+
+    @Subscribe(target = Target.PARENT_CONTROLLER)
+    public void onAfterShow(Screen.AfterShowEvent event) {
+        final Object editedEntity = ((StandardEditor) getHostController()).getEditedEntity();
         this.country = ((WellSC) editedEntity).getCountry();
         loadData();
         initScreen();
     }
+
 
     @Subscribe("isGeoApproxField")
     private void onIsGeoApproxFieldValueChange(HasValue.ValueChangeEvent<Boolean> event) {
@@ -314,12 +320,12 @@ public class WellCommonFragment extends ScreenFragment {
         return geologyFragment;
     }
 
-    @Install(to = "countryField", subject = "optionIconProvider")
-    private String countryFieldOptionIconProvider(CountryExt country) {
-        String iconPath = null;
-        if (country != null) {
-            iconPath = country.getPicture();
-        }
-        return iconPath;
-    }
+//    @Install(to = "countryField", subject = "optionIconProvider")
+//    private String countryFieldOptionIconProvider(CountryExt country) {
+//        String iconPath = null;
+//        if (country != null) {
+//            iconPath = country.getPicture();
+//        }
+//        return iconPath;
+//    }
 }

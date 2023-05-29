@@ -2,15 +2,10 @@
 <menu-config xmlns="http://jmix.io/schema/ui/menu">
 
     <menu id="application" caption="msg://com.borets.wedb/menu.application" insertBefore="administration">
-        <item screen="sec$User.browse" caption="msg://com.borets.wedb.screen.user/UserBrowse.caption"/>
-        <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption"/>
-    </menu>
-    <item screen="wedb_PivotActivitiesCount" insertBefore="report_Report.browse"/>
-    <menu id="application-wedb" insertBefore="administration">
         <item screen="wedb$Activity.browse"/>
         <item screen="wedb_ActivitySetBrowse"/>
         <item screen="wedb_InstallPlanScreen"/>
-        <item screen="wedb$Well.browse"/>
+        <item id="wedb$Well.browse"/>
         <item screen="wedb_WellMapScreen"/>
         <item screen="wedb$WellRequest.browse"/>
         <item screen="wedb$Unit.browse"/>
@@ -22,7 +17,10 @@
             <item screen="wedb_FieldTrial.browse" caption="mainMsg://menu_config.wedb_FieldTrial.browse"/>
         </menu>
         <item screen="wedb_ProliftProject.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_ProliftProject.browse"/>
+        <item screen="sec$User.browse" caption="msg://com.borets.wedb.screen.user/UserBrowse.caption"/>
+        <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption"/>
     </menu>
+    <item screen="wedb_PivotActivitiesCount" insertBefore="report_Report.browse"/>
     <menu id="app-settings" insertBefore="administration">
         <menu id="locations">
             <item id="wedb_country_browse" screen="country_Country.browse"/>
