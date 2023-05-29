@@ -11,7 +11,7 @@
                     fetchPlan="activity-browse-view">
             <loader id="activitiesDl">
                 <query>
-                    <![CDATA[select e from wedb$Activity e order by e.createTs desc]]>
+                    <![CDATA[select e from wedb$Activity e order by e.createdDate desc]]>
                     <condition>
                         <and>
                             <c:jpql>
@@ -48,8 +48,8 @@
                 <action id="excel" type="excelExport"/>
                 <action id="report" type="listPrintForm"/>
                 <action id="processHistory" trackSelection="true" caption="msg://processHistory"/>
-                <action id="openInInspector" type="openInEntityInspector"/>
-                <action id="copyUrl" type="copyUrlAction"/>
+<!--                <action id="openInInspector" type="openInEntityInspector"/>-->
+<!--                <action id="copyUrl" type="copyUrlAction"/>-->
                 <action id="copyInstall" trackSelection="true" caption="msg://copyInstall" icon="COPY"/>
             </actions>
             <columns>

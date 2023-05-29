@@ -5,7 +5,7 @@
         <item screen="sec$User.browse" caption="msg://com.borets.wedb.screen.user/UserBrowse.caption"/>
         <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption"/>
     </menu>
-    <item screen="wedb_PivotActivitiesCount" insertBefore="report$Report.browse"/>
+    <item screen="wedb_PivotActivitiesCount" insertBefore="report_Report.browse"/>
     <menu id="application-wedb" insertBefore="administration">
         <item screen="wedb$Activity.browse"/>
         <item screen="wedb_ActivitySetBrowse"/>
@@ -25,7 +25,7 @@
     </menu>
     <menu id="app-settings" insertBefore="administration">
         <menu id="locations">
-            <item screen="wedb$Country.browse"/>
+            <item id="wedb_country_browse" screen="country_Country.browse"/>
             <item screen="wedb$Area.browse"/>
             <item screen="wedb$District.browse"/>
             <item screen="wedb$Basin.browse"/>
@@ -58,20 +58,24 @@
     </menu>
     <menu id="exp" insertBefore="administration"/>
     <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual" caption="msg://com.borets.wedb.web/menu_config.nt-userManual"
-          insertBefore="aboutWindow"/>
+    />
     <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual" caption="msg://com.borets.wedb.web/menu_config.kpi-manual"
           insertAfter="nt-user-manual"/>
     <item screen="wedb_DashboardScreen" id="equipmentDashboardScreen"
           caption="msg://com.borets.wedb.web/menu-config.wedb_EquipmentDashboardScreen"
-          insertBefore="dashboard$PersistentDashboard.browse" openType="NEW_TAB">
-        <param name="code" value="equipment-dashboard"/>
-        <param name="windowCaption" value="equipmentDashboardWindowCaption"/>
+          insertBefore="dshbrd_PersistentDashboard.browse" openMode="NEW_TAB">
+        <properties>
+            <property name="code" value="equipment-dashboard"/>
+            <property name="windowCaption" value="equipmentDashboardWindowCaption"/>
+        </properties>
     </item>
     <item screen="wedb_DashboardScreen" id="qualityDashboardScreen"
           caption="msg://com.borets.wedb.web/menu-config.wedb_QualityDashboardScreen" insertAfter="equipmentDashboardScreen"
-          openType="NEW_TAB">
-        <param name="code" value="quality-dashboard"/>
-        <param name="windowCaption" value="qualityDashboardWindowCaption"/>
+          openMode="NEW_TAB">
+        <properties>
+            <property name="code" value="quality-dashboard"/>
+            <property name="windowCaption" value="qualityDashboardWindowCaption"/>
+        </properties>
     </item>
 
 </menu-config>

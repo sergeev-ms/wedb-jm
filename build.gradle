@@ -69,9 +69,9 @@ dependencies {
     widgets "io.jmix.ui:jmix-ui-widgets"
     widgets "io.jmix.ui:jmix-pivot-table-widgets"
 
-    implementation "org.mapstruct:mapstruct:1.5.0.Final"
-    annotationProcessor "org.mapstruct:mapstruct-processor:1.5.0.Final"
-    testAnnotationProcessor "org.mapstruct:mapstruct-processor:1.5.0.Final"
+    implementation "org.mapstruct:mapstruct:1.5.5.Final"
+    annotationProcessor "org.mapstruct:mapstruct-processor:1.5.5.Final"
+    testAnnotationProcessor "org.mapstruct:mapstruct-processor:1.5.5.Final"
 
     themes 'io.jmix.dashboards:jmix-dashboards-ui'
     implementation 'com.borets.addon:measurement-units-jmix-starter:0.3.0-SNAPSHOT'
@@ -90,10 +90,23 @@ compileWidgets {
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+
+    compileJava {
+        options.compilerArgs += [
+                '-Amapstruct.suppressGeneratorTimestamp=false',
+                '-Amapstruct.suppressGeneratorVersionInfoComment=true',
+                '-Amapstruct.defaultComponentModel=spring',
+                '-Amapstruct.verbose=true',
+        ]
+    }
 }
 
 compileKotlin {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+compileJava {
+
 }

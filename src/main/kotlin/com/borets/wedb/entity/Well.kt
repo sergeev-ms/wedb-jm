@@ -37,7 +37,7 @@ open class Well : WellSC() {
     var installs: MutableList<ActivityInstall>? = NotInstantiatedList()
 
     @Column(name = "STATUS")
-    var status: Int? = null
+    private var status: Int? = null
 
     @Column(name = "EXTERNAL_ID")
     var externalId: String? = null

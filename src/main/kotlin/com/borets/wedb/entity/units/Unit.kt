@@ -87,12 +87,12 @@ abstract class Unit : StandardEntity() {
     @DependsOnProperties("systemUnits")
     @JmixProperty
     @Transient
-    var own: Int? = null
+    private var own: Int? = null
 
     @DependsOnProperties("systemUnits")
     @JmixProperty
     @Transient
-    var unitCondition: String? = null
+    private var unitCondition: String? = null
 
     @DependsOnProperties("systemUnits")
     @JmixProperty
@@ -161,13 +161,13 @@ abstract class Unit : StandardEntity() {
 
     abstract val associatedPartClass: Class<out Part>
 
-    protected fun getOwn() = own?.let { UnitOwner.fromId(own!!) }
-    protected fun set(unitOwner: UnitOwner?) {
+    fun getOwn() = own?.let { UnitOwner.fromId(own!!) }
+    fun setOwn(unitOwner: UnitOwner?) {
         own = unitOwner?.id
     }
 
-    protected fun getUnitCondition() : UnitCondition? = unitCondition?.let { UnitCondition.fromId(unitCondition!!) }
-    protected fun setUnitCondition(unitCondition: UnitCondition?) {
+    fun getUnitCondition() : UnitCondition? = unitCondition?.let { UnitCondition.fromId(unitCondition!!) }
+    fun setUnitCondition(unitCondition: UnitCondition?) {
         this.unitCondition = unitCondition?.id
     }
 
