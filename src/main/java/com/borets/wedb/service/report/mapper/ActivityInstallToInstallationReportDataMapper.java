@@ -14,7 +14,7 @@ import org.mapstruct.*;
 import java.util.List;
 import java.util.Objects;
 
-@Mapper(uses = GeoCoordinatesMapper.class)
+@Mapper(uses = GeoCoordinatesMapper.class, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface ActivityInstallToInstallationReportDataMapper extends ReportDataMapper {
 
     @InheritConfiguration

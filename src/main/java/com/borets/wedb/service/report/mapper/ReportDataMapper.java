@@ -11,8 +11,9 @@ import com.haulmont.cuba.core.global.AppBeans;
 import io.jmix.core.Messages;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(uses = GeoCoordinatesMapper.class)
+@Mapper(uses = GeoCoordinatesMapper.class, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface ReportDataMapper {
 
     @Mapping(target = "reportHeaderLine1", constant = "")

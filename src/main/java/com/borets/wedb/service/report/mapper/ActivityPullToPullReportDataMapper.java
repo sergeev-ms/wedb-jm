@@ -6,8 +6,9 @@ import com.borets.wedb.service.report.dto.DataHeader;
 import org.mapstruct.InheritConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(uses = GeoCoordinatesMapper.class)
+@Mapper(uses = GeoCoordinatesMapper.class, unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface ActivityPullToPullReportDataMapper extends ReportDataMapper {
 
     @InheritConfiguration
