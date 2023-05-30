@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+<window xmlns="http://jmix.io/schema/ui/window"
         xmlns:c="http://jmix.io/schema/ui/jpql-condition"
-        caption="msg://editorCaption"
         xmlns:ext="http://jmix.io/schema/ui/window-ext"
-        extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
->
+        caption="msg://editorCaption"
+        extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml">
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityInstall"
                   fetchPlan="activity-edit-view">
@@ -32,7 +30,7 @@
     </data>
     <layout>
         <tabSheet id="tabSheet">
-            <tab id="mainTab" caption="msg://mainTab">
+            <tab id="mainTab">
                 <hbox>
                     <vbox id="leftContainer">
                         <groupBox id="detailsGb" caption="msg://detailsGB" spacing="true" box.expandRatio="3.0">
@@ -74,7 +72,8 @@
                                                       contextHelpText="msg://testWell.contextHelpText"/>
                                         </column>
                                         <column flex="1">
-                                            <linkButton id="addCrewMemberBtn" icon="PLUS_CIRCLE" width="100%"/>
+                                            <linkButton id="addCrewMemberBtn" icon="PLUS_CIRCLE" width="100%"
+                                            caption="msg://addCrewMemberBtn.caption"/>
                                         </column>
                                     </form>
                                 </cssLayout>
@@ -125,7 +124,4 @@
             <button id="printActivityBtn" icon="PRINT"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>

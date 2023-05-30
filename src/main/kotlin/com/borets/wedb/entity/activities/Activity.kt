@@ -56,7 +56,7 @@ abstract class Activity {
     @Column(name = "NUMBER_ACT", unique = true)
     var numberAct: String? = null
 
-    @Temporal(TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.DATE)
     @Column(name = "DATE_ACT", nullable = false)
     var dateAct: Date? = null
 

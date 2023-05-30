@@ -14,7 +14,6 @@ import io.jmix.core.Metadata;
 import io.jmix.core.entity.EntityValues;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.Action;
-import io.jmix.ui.component.Filter;
 import io.jmix.ui.component.GroupTable;
 import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.screen.*;
@@ -40,8 +39,7 @@ public class ActivityBrowse extends StandardLookup<Activity> {
 
     @Inject
     private GroupTable<Activity> activitiesTable;
-    @Inject
-    private Filter filter;
+
     @Autowired
     private DataManager dataManager;
 
@@ -95,7 +93,7 @@ public class ActivityBrowse extends StandardLookup<Activity> {
             final Function<LoadContext<Activity>, List<Activity>> loadDelegate = options.getLoadDelegate();
             if (loadDelegate != null) {
                 activitiesDl.setLoadDelegate(loadDelegate);
-                filter.setVisible(false);
+//                filter.setVisible(false);
             }
             if (options.getWell() != null) activitiesDl.setParameter("well", options.getWell());
             if (options.getLookupTypes() != null) activitiesDl.setParameter("types", options.getLookupTypes());

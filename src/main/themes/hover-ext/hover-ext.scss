@@ -1,5 +1,7 @@
 @import "../hover/hover";
+@import "edit-screens";
 
 @mixin hover-ext {
   @include hover;
+  @include responsive-edit-screens;
 }

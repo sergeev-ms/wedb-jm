@@ -3,8 +3,7 @@
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         xmlns:c="http://jmix.io/schema/ui/jpql-condition"
         extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
-        caption="msg://editorCaption"
->
+        caption="msg://editorCaption">
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityFailure"
                   fetchPlan="activity-edit-view"/>

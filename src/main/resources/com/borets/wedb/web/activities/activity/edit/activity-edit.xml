@@ -49,7 +49,8 @@
                  spacing="true" icon="INFO_CIRCLE">
                 <hbox width="100%" spacing="true">
                     <vbox id="leftContainer" spacing="true" box.expandRatio="4">
-                        <groupBox id="generalGb" caption="msg://generalGb" responsive="true">
+                        <groupBox id="generalGb" caption="msg://com.borets.wedb.web.activities.activity.edit/generalGb"
+                                  responsive="true">
                             <cssLayout responsive="true" stylename="responsive-container-two-column" width="100%">
                                 <cssLayout stylename="group-panel margin">
                                     <form dataContainer="activityDc" width="100%">
@@ -139,7 +140,7 @@
                            sortable="false" editable="true">
                         <actions>
                             <action id="createAction" type="create" visible="false"
-                                    caption="msg://cToolsTable.createActionCaption"/>
+                                    caption="msg://com.borets.wedb.web.activities.activity.edit/cToolsTable.createActionCaption"/>
                             <action id="removeAction" type="remove" visible="false"/>
                         </actions>
                         <columns>

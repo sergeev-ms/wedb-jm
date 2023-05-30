@@ -34,7 +34,7 @@
                     <popupButton id="newActivityBtn" caption="msg://Activity.addActivityBtn" icon="ADD_ACTION"
                                  closePopupOnOutsideClick="true">
                         <actions>
-                            <action id="newInstallActivity" caption="Install"/>
+                            <action id="newInstallActivity" caption="msg://newInstallActivity"/>
                             <action id="newCommissioningActivity" caption="msg://newCommissioningActivity"/>
                             <action id="newStopActivity" caption="msg://newStopActivity" enable="false"
                                     visible="false"/>

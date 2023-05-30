@@ -39,8 +39,7 @@
             </columns>
             <simplePagination/>
             <buttonsPanel id="buttonsPanel" alwaysVisible="true">
-                <popupButton id="createNewBtn" caption="msg://Unit.createBtn"
-                             icon="ADD_ACTION">
+                <popupButton id="createNewBtn" caption="msg://Unit.createBtn" icon="ADD_ACTION">
                     <actions>
                         <action id="newCableBtn" caption="msg://Unit.newCableBtn"/>
                         <action id="newMleBtn" caption="msg://Unit.newMleBtn"/>

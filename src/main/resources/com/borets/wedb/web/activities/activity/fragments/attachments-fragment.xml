@@ -20,7 +20,7 @@
                     </columns>
                     <simplePagination/>
                     <buttonsPanel>
-                        <multiUpload id="filesMultiUpload" dropZone="dropZone" dropZonePrompt="msg://DropFiles"/>
+                        <fileMultiUpload id="filesMultiUpload" dropZone="dropZone" dropZonePrompt="msg://DropFiles"/>
                         <button action="filesTable.remove"/>
                     </buttonsPanel>
                 </table>

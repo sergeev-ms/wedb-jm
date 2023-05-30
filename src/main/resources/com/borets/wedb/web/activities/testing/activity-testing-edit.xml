@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+<window xmlns="http://jmix.io/schema/ui/window"
         extends="com/borets/wedb/web/activities/activity/edit/activity-edit.xml"
         caption="msg://editorCaption">
     <data>

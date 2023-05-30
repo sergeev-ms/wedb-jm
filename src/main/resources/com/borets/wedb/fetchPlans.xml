@@ -36,7 +36,7 @@
         <property name="prevActivity" fetchPlan="_instance_name"/>
         <property name="rootActivity" fetchPlan="_instance_name"/>
         <property name="customer" fetchPlan="_instance_name"/>
-        <property name="system" fetchPlan="_instance_name"/>
+<!--        <property name="system" fetchPlan="_instance_name"/>-->
         <property name="state"/>
         <property name="author" fetchPlan="_instance_name"/>
         <property name="createdDate"/>

@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+<window xmlns="http://jmix.io/schema/ui/window"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         xmlns:c="http://jmix.io/schema/ui/jpql-condition"
         caption="msg://browseCaption"
-        focusComponent="activitiesTable"
->
+        focusComponent="activitiesTable">
     <data readOnly="true">
-        <collection id="activitiesDc"
-                    class="com.borets.wedb.entity.activities.Activity"
-                    fetchPlan="activity-browse-view">
+        <collection id="activitiesDc" class="com.borets.wedb.entity.activities.Activity" fetchPlan="activity-browse-view">
             <loader id="activitiesDl">
                 <query>
                     <![CDATA[select e from wedb$Activity e order by e.createdDate desc]]>
@@ -60,29 +57,35 @@
                 <column id="typeAct"/>
                 <column id="dateAct"/>
                 <column id="state"/>
-                <column id="author.name" caption="msg://author.name"/>
-                <column id="createTs" caption="msg://createTs"/>
+                <column id="author.username" caption="msg://author.name"/>
+                <column id="createdDate" caption="msg://createTs"/>
                 <column id="prevActivity" collapsed="true"/>
                 <column id="customer" collapsed="true"/>
                 <column id="rootActivity" collapsed="true"/>
             </columns>
             <simplePagination/>
             <buttonsPanel id="buttonsPanel">
-                <popupButton id="newActivityBtn"
-                             caption="mainMsg://Activity.addActivityBtn"
-                             stylename="friendly">
+                <popupButton id="newActivityBtn" stylename="friendly"
+                             caption="msg://com.borets.wedb.web.wells.well/Activity.addActivityBtn">
                     <actions>
-                        <action id="newInstallActivity" caption="Install"/>
-                        <action id="newCommissioningActivity" caption="mainMsg://newCommissioningActivity"/>
-                        <action id="newStopActivity" caption="mainMsg://newStopActivity" enable="false"
-                                visible="false"/>
-                        <action id="newRestartActivity" caption="mainMsg://newRestartActivity" enable="false"
-                                visible="false"/>
-                        <action id="newFailureActivity" caption="mainMsg://newFailureActivity"/>
-                        <action id="newPullActivity" caption="mainMsg://newPullActivity"/>
-                        <action id="newTestingActivity" caption="mainMsg://newTestingActivity"/>
-                        <action id="newDifaActivity" caption="mainMsg://newDifaActivity"/>
-                        <action id="newOutActivity" caption="mainMsg://newOutActivity"/>
+                        <action id="newInstallActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newInstallActivity"/>
+                        <action id="newCommissioningActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newCommissioningActivity"/>
+                        <action id="newStopActivity" enable="false" visible="false"
+                                caption="msg://com.borets.wedb.web.wells.well/newStopActivity"/>
+                        <action id="newRestartActivity" enable="false" visible="false"
+                                caption="msg://com.borets.wedb.web.wells.well/newRestartActivity" />
+                        <action id="newFailureActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newFailureActivity"/>
+                        <action id="newPullActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newPullActivity"/>
+                        <action id="newTestingActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newTestingActivity"/>
+                        <action id="newDifaActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newPullActivity"/>
+                        <action id="newOutActivity"
+                                caption="msg://com.borets.wedb.web.wells.well/newOutActivity"/>
                     </actions>
                 </popupButton>
                 <button id="createBtn" action="activitiesTable.create"/>

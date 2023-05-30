@@ -17,6 +17,7 @@ import com.haulmont.cuba.core.global.Configuration;
 import com.haulmont.cuba.security.global.UserSession;
 import io.jmix.core.DataManager;
 import io.jmix.core.FetchPlan;
+import io.jmix.core.Messages;
 import io.jmix.core.MetadataTools;
 import io.jmix.reportsui.action.list.EditorPrintFormAction;
 import io.jmix.ui.Notifications;
@@ -29,6 +30,7 @@ import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.screen.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.util.List;
@@ -50,22 +52,17 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     @Inject
     protected Notifications notifications;
     @Inject
-    protected UserSession userSession;
-    @Inject
     protected MetadataTools metadataTools;
     @Inject
     protected DataManager dataManager;
-    @Inject
-    protected Configuration configuration;
+    @Autowired
+    private Messages messages;
 
     @Inject
     protected InstanceLoader<Activity> activityDl;
     @Inject
     protected CollectionLoader<Well> wellDl;
 
-//    @SuppressWarnings("ScreenControllerInjects")
-//    @Inject
-//    protected ProcActionsFragment procActionsFragment;
     @Inject
     protected Label<String> windowCaption;
     @Inject
@@ -107,14 +104,15 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
         }
     }
 
-    @Install(to = "countryField", subject = "optionIconProvider")
-    private String countryFieldOptionIconProvider(CountryExt country) {
+    @Install(to = "countryField", subject = "fieldIconProvider")
+    private String countryFieldFieldIconProvider(CountryExt country) {
         String iconPath = null;
         if (country != null) {
             iconPath = country.getPicture();
         }
         return iconPath;
     }
+
 
     @Subscribe("wellField.lookup")
     protected void onCountryFieldLookup(Action.ActionPerformedEvent event) {
@@ -207,7 +205,9 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
             final CollectionContainer<Employee> crewDc = getScreenData().getContainer("crewDc");
             crewDc.addCollectionChangeListener(e -> {
                 final int size = e.getSource().getItems().size();
-                final String caption = String.format(messageBundle.getMessage("addCrewMemberBtn.caption"), "(" + size + ")");
+                final String caption = String.format(
+                        messages.getMessage("com.borets.wedb.web.activities.install/addCrewMemberBtn.caption"),
+                        "(" + size + ")");
                 addCrewMemberBtn.setCaption(caption);
                 final String description = crewDc.getItems().stream()
                         .map(Employee::getName)
@@ -223,7 +223,9 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
             final CollectionContainer<ClientRepresentative> representativeDc = getScreenData().getContainer("clientRepresentativesDc");
             representativeDc.addCollectionChangeListener(e -> {
                 final int size = e.getSource().getItems().size();
-                final String caption = String.format(messageBundle.getMessage("addRepresentativeMemberBtn.caption"), "(" + size + ")");
+                final String caption = String.format(
+                        messages.getMessage("com.borets.wedb.web.activities.activity.edit/clientRepresentativesBtn.caption"),
+                        "(" + size + ")");
                 clientRepresentativesBtn.setCaption(caption);
                 final String description = representativeDc.getItems().stream()
                         .map(representative -> representative.getName() + " " +

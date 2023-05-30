@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility">
+<fragment xmlns="http://jmix.io/schema/ui/fragment">
     <data>
         <instance id="activityDc" class="com.borets.wedb.entity.activities.Activity" provided="true">
             <instance id="systemDc" property="system" provided="true">
@@ -36,7 +36,8 @@
                     <simplePagination/>
                     <buttonsPanel id="unitsButtonPanel" alwaysVisible="true">
                         <textField id="serialTextField" description="msg://serialTextField.desc" inputPrompt="msg://serialTextField.prompt" visible="false"/>
-                        <popupButton id="createNewBtn" caption="mainMsg://Unit.createBtn" icon="PLUS" visible="false"
+                        <popupButton id="createNewBtn" icon="PLUS" visible="false"
+                                     caption="msg://com.borets.wedb.web.units.unit/Unit.createBtn"
                                      stylename="friendly" description="msg://createNewBtn.desc">
                             <actions/>
                         </popupButton>
