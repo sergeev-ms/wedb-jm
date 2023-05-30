@@ -10,19 +10,17 @@
                     fetchPlan="wellRequest-lookups">
             <loader id="requestWellsDl">
                 <query>
-                    <![CDATA[select e from wedb$WellRequest e order by e.createTs desc]]>
+                    <![CDATA[select e from wedb$WellRequest e order by e.createdDate desc]]>
                 </query>
             </loader>
         </collection>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
-    <layout expand="requestWellsTable"
-            spacing="true">
-        <cuba:cubaFilter id="filter"
-                         applyTo="requestWellsTable"
+    <layout expand="requestWellsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="requestWellsTable"
                          dataLoader="requestWellsDl">
             <properties include=".*"/>
         </cuba:cubaFilter>
