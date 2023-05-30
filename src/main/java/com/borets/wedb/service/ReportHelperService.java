@@ -1,6 +1,6 @@
 package com.borets.wedb.service;
 
-import io.jmix.core.Entity;
+import com.borets.wedb.entity.CountryExt;
 
 import javax.validation.constraints.NotNull;
 import java.util.Calendar;
@@ -26,7 +26,7 @@ public interface ReportHelperService {
 
     List<Map<String, Object>> pivotReportData(List<Map<String, Object>> data, String groupByProperty, String pivotProperty, String valueProperty, AggregationMode mode);
 
-    String formatQueryWithIds(List<? extends Entity> entities, String sqlQuery);
+    String formatQueryWithIds(List<CountryExt> entities, String sqlQuery);
 
     /**
      * If the date is`n the last day of month then take the last day of previous month.

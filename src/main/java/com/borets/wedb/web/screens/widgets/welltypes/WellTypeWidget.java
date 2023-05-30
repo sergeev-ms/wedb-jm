@@ -5,13 +5,12 @@ import com.borets.wedb.entity.Well;
 import com.borets.wedb.entity.enums.WellClass;
 import com.borets.wedb.service.WidgetDataService;
 import com.borets.wedb.web.wells.well.WellBrowse;
-import com.haulmont.cuba.core.global.DataManager;
 import io.jmix.charts.component.Chart;
 import io.jmix.charts.component.PieChart;
 import io.jmix.charts.model.MarkerType;
 import io.jmix.charts.model.legend.Legend;
 import io.jmix.charts.model.settings.CreditsPosition;
-import io.jmix.core.common.util.ParamsMap;
+import io.jmix.core.DataManager;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.ScreenBuilders;
@@ -65,8 +64,8 @@ public class WellTypeWidget extends ScreenFragment {
         final WellClass wellClass = (WellClass) dataItem.getValue("wellClassEnum");
         final List<Well> wells = dataManager.load(Well.class)
                 .query("select e from wedb$Well e where e.geologyFluid.wellClass = :wellClass")
-                .setParameters(ParamsMap.of("wellClass", wellClass))
-                .view("well-with-lookups")
+                .parameter("wellClass", wellClass)
+                .fetchPlan("well-with-lookups")
                 .list();
         final WellBrowse wellBrowse = screenBuilders.lookup(Well.class, this)
                 .withScreenClass(WellBrowse.class)

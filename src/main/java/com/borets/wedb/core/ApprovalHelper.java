@@ -18,26 +18,26 @@ public class ApprovalHelper implements ApprovalProcessor {
 
     @Override
     public void updateActivityState(UUID entityId, String stateName) {
-        try (Transaction tx = persistence.createTransaction()) {
-            Activity document = persistence.getEntityManager().find(Activity.class, entityId);
-            if (document != null) {
-                ActivityStatus state = ActivityStatus.valueOf(stateName);
-                document.setState(state);
-            }
-            tx.commit();
-        }
+//        try (Transaction tx = persistence.createTransaction()) {
+//            Activity document = persistence.getEntityManager().find(Activity.class, entityId);
+//            if (document != null) {
+//                ActivityStatus state = ActivityStatus.valueOf(stateName);
+//                document.setState(state);
+//            }
+//            tx.commit();
+//        }
     }
 
     @Override
     public void updateWellRequestState(UUID entityId, String stateName) {
-        try (Transaction tx = persistence.createTransaction()) {
-            RequestWell wellRequest = persistence.getEntityManager().find(RequestWell.class, entityId);
-            if (wellRequest != null) {
-                WellRequestStatus status = WellRequestStatus.valueOf(stateName);
-                wellRequest.setRequestStatus(status);
-            }
-            tx.commit();
-        }
+//        try (Transaction tx = persistence.createTransaction()) {
+//            RequestWell wellRequest = persistence.getEntityManager().find(RequestWell.class, entityId);
+//            if (wellRequest != null) {
+//                WellRequestStatus status = WellRequestStatus.valueOf(stateName);
+//                wellRequest.setRequestStatus(status);
+//            }
+//            tx.commit();
+//        }
 
     }
 }

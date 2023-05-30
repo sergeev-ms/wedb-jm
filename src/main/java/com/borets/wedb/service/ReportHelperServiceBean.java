@@ -1,7 +1,6 @@
 package com.borets.wedb.service;
 
-import io.jmix.core.Entity;
-import io.jmix.core.entity.EntityValues;
+import com.borets.wedb.entity.CountryExt;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 
@@ -67,11 +66,11 @@ public class ReportHelperServiceBean implements ReportHelperService {
     }
 
     @Override
-    public String formatQueryWithIds(List<? extends Entity> entities, String sqlQuery) {
+    public String formatQueryWithIds(List<CountryExt> entities, String sqlQuery) {
         String entityIds = null;
         if (!CollectionUtils.isEmpty(entities))
             entityIds = entities.stream()
-                    .map(country -> "'" + EntityValues.getId(country).toString() + "'")
+                    .map(country -> "'" + country.getId().toString() + "'")
                     .collect(Collectors.joining(","));
         return String.format(sqlQuery, String.valueOf(entityIds));
     }

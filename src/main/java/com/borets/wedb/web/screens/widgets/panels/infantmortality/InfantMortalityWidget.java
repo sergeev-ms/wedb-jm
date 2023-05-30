@@ -5,7 +5,7 @@ import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.service.WidgetDataService;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
-import com.haulmont.cuba.core.global.DataManager;
+import io.jmix.core.DataManager;
 import io.jmix.core.metamodel.datatype.DatatypeFormatter;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
@@ -71,10 +71,11 @@ public class InfantMortalityWidget extends ScreenFragment {
                     .withScreenClass(ActivityBrowse.class)
                     .withOpenMode(OpenMode.DIALOG)
                     .withOptions(new ActivityBrowseOptions()
-                            .withLoadDelegate(activityLoadContext -> dataManager.load(Activity.class)
-                                    .ids(collect)
-                                    .view("activity-browse-view")
-                                    .list()))
+                            .withLoadDelegate(activityLoadContext ->
+                                    dataManager.load(Activity.class)
+                                            .ids(collect)
+                                            .fetchPlan("activity-browse-view")
+                                            .list()))
                     .show();
         });
 

@@ -11,11 +11,11 @@ import com.borets.wedb.entity.enums.SystemStatus;
 import com.borets.wedb.entity.enums.UnitStatus;
 import com.borets.wedb.entity.enums.WellStatus;
 import com.borets.wedb.entity.system.System;
-import com.haulmont.cuba.core.TransactionalDataManager;
-import com.haulmont.cuba.core.app.events.EntityChangedEvent;
-import com.haulmont.cuba.core.entity.contracts.Id;
+import io.jmix.core.DataManager;
 import io.jmix.core.FetchPlan;
+import io.jmix.core.Id;
 import io.jmix.core.entity.EntityValues;
+import io.jmix.core.event.EntityChangedEvent;
 import org.slf4j.Logger;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
@@ -26,29 +26,28 @@ import org.springframework.transaction.event.TransactionalEventListener;
 import javax.inject.Inject;
 import java.util.Arrays;
 import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Component("wedb_ActivityInstallChangedListener")
 public class ActivityInstallChangedListener {
-
-    @Inject
-    private TransactionalDataManager transactionalDataManager;
+    public ActivityInstallChangedListener(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
+    private final DataManager dataManager;
     @Inject
     private Logger log;
+
     @Inject
     private ActivityListenerHelper activityListenerHelper;
 
     @Order(Ordered.LOWEST_PRECEDENCE - 100)
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
-    public void beforeCommit(EntityChangedEvent<ActivityInstall, UUID> event) {
+    public void beforeCommit(EntityChangedEvent<ActivityInstall> event) {
         log.info("ActivityInstall:beforeCommit {} _started_ for {}", event.getType().name(), event.getEntityId());
 
         switch (event.getType()) {
-            case CREATED:
-            case UPDATED: {
-                ActivityInstall activity = transactionalDataManager.load(event.getEntityId())
-                        .view(viewBuilder -> viewBuilder
+            case CREATED, UPDATED -> {
+                ActivityInstall activity = dataManager.load(event.getEntityId())
+                        .fetchPlan(viewBuilder -> viewBuilder
                                 .addAll("dateAct", "numberAct", "state", "country", "customer", "serviceFacility")
                                 .add("system", vb ->
                                         vb.addAll("title", "dateInstall", "install", "status", "country", "well")
@@ -100,7 +99,7 @@ public class ActivityInstallChangedListener {
 
                     setupFirstInstallDate(activity);
                     setupWellAttributesFromInstall(activity);
-                    final Well well = transactionalDataManager.save(activity.getWell());
+                    final Well well = dataManager.save(activity.getWell());
                     activityListenerHelper.changeWellStatus(well, WellStatus.INSTALLED);
 
                     activityListenerHelper.changeUnitsStatus(activity.getSystem(), UnitStatus.INSTALLED);
@@ -111,16 +110,14 @@ public class ActivityInstallChangedListener {
                     activityListenerHelper.processTracking(activity);
                 }
 
-                transactionalDataManager.save(system);
+                dataManager.save(system);
             }
-            break;
-            case DELETED: {
-                final Id<System, UUID> systemId = event.getChanges().getOldValue("system");
+            case DELETED -> {
+                final Id<System> systemId = event.getChanges().getOldValue("system");
                 if (systemId != null) {
-                    transactionalDataManager.remove(transactionalDataManager.getReference(systemId));
+                    dataManager.remove(dataManager.getReference(systemId));
                 }
             }
-            break;
         }
         log.info("ActivityInstall:beforeCommit {} _finished_ for {}", event.getType().name(), event.getEntityId());
     }
@@ -158,8 +155,8 @@ public class ActivityInstallChangedListener {
                                 .stream()
                                 .noneMatch(installCasingDetail ->
                                         installCasingDetail.equalsApplicable(wellCasingDetail)))
-                .collect(Collectors.toList());
-        casingDetailsToRemove.forEach(wellCasingDetail -> transactionalDataManager.remove(wellCasingDetail));
+                .toList();
+        casingDetailsToRemove.forEach(wellCasingDetail -> dataManager.remove(wellCasingDetail));
 
 
         final List<WellCasingDetail> casingDetailsToCreate = install.getGeologyFluid().getCasingDetails()
@@ -169,16 +166,16 @@ public class ActivityInstallChangedListener {
                                 .stream()
                                 .noneMatch(wellCasingDetail ->
                                         wellCasingDetail.equalsApplicable(installCasingDetail)))
-                .collect(Collectors.toList());
+                .toList();
 
         casingDetailsToCreate.forEach(createFrom -> {
-            final WellCasingDetail createTo = transactionalDataManager.create(WellCasingDetail.class);
+            final WellCasingDetail createTo = dataManager.create(WellCasingDetail.class);
             createTo.setWellGeologyFluid(well.getGeologyFluid());
             createTo.setOrder(createFrom.getOrder());
             createTo.setCasingSize(createFrom.getCasingSize());
             createTo.setCasingWeight(createFrom.getCasingWeight());
             createTo.setCasingLength(createFrom.getCasingLength());
-            transactionalDataManager.save(createTo);
+            dataManager.save(createTo);
         });
     }
 
@@ -190,8 +187,8 @@ public class ActivityInstallChangedListener {
                                 .stream()
                                 .noneMatch(installTubingDetail ->
                                         installTubingDetail.equalsApplicable(wellTubingDetail)))
-                .collect(Collectors.toList());
-        tubingDetailsToRemove.forEach(tubingDetail -> transactionalDataManager.remove(tubingDetail));
+                .toList();
+        tubingDetailsToRemove.forEach(tubingDetail -> dataManager.remove(tubingDetail));
 
 
         final List<WellTubingDetail> tubingDetailsToCreate = install.getGeologyFluid().getTubingDetails()
@@ -201,15 +198,15 @@ public class ActivityInstallChangedListener {
                                 .stream()
                                 .noneMatch(wellTubingDetail ->
                                         wellTubingDetail.equalsApplicable(installTubingDetail)))
-                .collect(Collectors.toList());
+                .toList();
 
         tubingDetailsToCreate.forEach(createFrom -> {
-            final WellTubingDetail createTo = transactionalDataManager.create(WellTubingDetail.class);
+            final WellTubingDetail createTo = dataManager.create(WellTubingDetail.class);
             createTo.setWellGeologyFluid(well.getGeologyFluid());
             createTo.setOrder(createFrom.getOrder());
             createTo.setTubeSize(createFrom.getTubeSize());
             createTo.setTubeLength(createFrom.getTubeLength());
-            transactionalDataManager.save(createTo);
+            dataManager.save(createTo);
         });
     }
 }

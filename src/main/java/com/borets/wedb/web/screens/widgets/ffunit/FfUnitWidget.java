@@ -5,13 +5,12 @@ import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.service.WidgetDataService;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
-import com.haulmont.cuba.core.global.DataManager;
 import io.jmix.charts.component.Chart;
 import io.jmix.charts.component.RadarChart;
 import io.jmix.charts.model.graph.BulletType;
 import io.jmix.charts.model.graph.Graph;
 import io.jmix.charts.model.settings.CreditsPosition;
-import io.jmix.core.common.util.ParamsMap;
+import io.jmix.core.DataManager;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.ScreenBuilders;
@@ -65,8 +64,8 @@ public class FfUnitWidget extends ScreenFragment {
         final UUID ffunitId = (UUID) dataItem.getValue("ffUnitId");
         final List<Activity> difas = dataManager.load(Activity.class)
                 .query("select e from wedb$ActivityDIFA e where e.ffUnit.id = :ffUnitId")
-                .view("activity-browse-view")
-                .setParameters(ParamsMap.of("ffUnitId", ffunitId))
+                .fetchPlan("activity-browse-view")
+                .parameter("ffUnitId", ffunitId)
                 .list();
         screenBuilders.lookup(Activity.class, this)
                 .withScreenClass(ActivityBrowse.class)

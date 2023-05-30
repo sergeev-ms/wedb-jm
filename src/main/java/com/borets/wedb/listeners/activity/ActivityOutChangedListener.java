@@ -7,38 +7,38 @@ import com.borets.wedb.entity.enums.SystemStatus;
 import com.borets.wedb.entity.enums.UnitStatus;
 import com.borets.wedb.entity.enums.WellStatus;
 import com.borets.wedb.entity.system.System;
-import com.haulmont.cuba.core.TransactionalDataManager;
-import com.haulmont.cuba.core.app.events.EntityChangedEvent;
-import com.haulmont.cuba.core.entity.contracts.Id;
+import io.jmix.core.DataManager;
 import io.jmix.core.FetchPlanBuilder;
+import io.jmix.core.Id;
+import io.jmix.core.event.EntityChangedEvent;
 import org.slf4j.Logger;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
 import javax.inject.Inject;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 @Component("wedb_ActivityOutChangedListener")
 public class ActivityOutChangedListener {
-
-    @Inject
-    private TransactionalDataManager transactionalDataManager;
+    public ActivityOutChangedListener(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
     @Inject
     private Logger log;
     @Inject
     private ActivityListenerHelper activityListenerHelper;
+    private final DataManager dataManager;
 
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
-    public void beforeCommit(EntityChangedEvent<ActivityOut, UUID> event) {
+    public void beforeCommit(EntityChangedEvent<ActivityOut> event) {
         log.info("ActivityOut:beforeCommit {} _started_ for {}", event.getType().name(), event.getEntityId());
 
         final Consumer<FetchPlanBuilder> systemViewConsumer = vb -> vb.addAll("dateOut", "out", "status");
 
         System system;
-        ActivityOut activity = transactionalDataManager.load(event.getEntityId())
-                .view(viewBuilder -> {
+        ActivityOut activity = dataManager.load(event.getEntityId())
+                .fetchPlan(viewBuilder -> {
                     viewBuilder.addAll("dateAct", "state")
                             .add("system", systemViewConsumer.andThen(vb -> vb
                                     .add("systemUnits", systemUnitsVb -> systemUnitsVb
@@ -52,12 +52,10 @@ public class ActivityOutChangedListener {
         system = activity.getSystem();
 
         switch (event.getType()) {
-            case CREATED:
-            case UPDATED: {
-
+            case CREATED, UPDATED -> {
                 if (event.getChanges().isChanged("prevActivity")) {
                     activityListenerHelper.setRootActivity(activity);
-                    transactionalDataManager.save(activity);
+                    dataManager.save(activity);
                 } else
                     log.info("PrevActivity was not changed");
 
@@ -66,7 +64,7 @@ public class ActivityOutChangedListener {
                     log.info("{} OutDate was setup to {}", system, activity.getDateAct());
                 }
 
-                if (EntityChangedEvent.Type.CREATED.equals(event.getType())) {
+                if (io.jmix.core.event.EntityChangedEvent.Type.CREATED.equals(event.getType())) {
                     system.setOut(activity);
                     log.info("{} Out was setup to {}", system, activity);
                 }
@@ -91,21 +89,19 @@ public class ActivityOutChangedListener {
                     activityListenerHelper.processTracking(activity);
                 }
             }
-            break;
-            case DELETED: {
-                final Id<System, UUID> systemId = event.getChanges().getOldValue("system");
+            case DELETED -> {
+                final Id<System> systemId = event.getChanges().getOldValue("system");
                 if (systemId != null) {
-                    system = transactionalDataManager.load(systemId)
-                            .view(systemViewConsumer)
+                    system = dataManager.load(systemId)
+                            .fetchPlan(systemViewConsumer)
                             .one();
                     system.setDateOut(null);
                     system.setOut(null);
                 }
             }
-            break;
         }
         if (system != null) {
-            transactionalDataManager.save(system);
+            dataManager.save(system);
         }
         log.info("ActivityOut:beforeCommit {} _finished_ for {}", event.getType().name(), event.getEntityId());
     }

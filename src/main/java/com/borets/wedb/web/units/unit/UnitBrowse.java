@@ -5,9 +5,8 @@ import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.units.*;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
-import com.haulmont.cuba.core.global.DataManager;
+import io.jmix.core.DataManager;
 import io.jmix.core.Metadata;
-import io.jmix.core.common.util.ParamsMap;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.Action;
 import io.jmix.ui.component.GroupTable;
@@ -136,8 +135,8 @@ public class UnitBrowse extends StandardLookup<Unit> {
                 .query("select e from wedb$Activity e" +
                         " join e.system.systemUnits su" +
                         " where su.unit = :value")
-                .view("activity-browse-view")
-                .setParameters(ParamsMap.of("value", unitsDc.getItem()))
+                .fetchPlan("activity-browse-view")
+                .parameter("value", unitsDc.getItem())
                 .list();
 
         screenBuilders.lookup(Activity.class, this)

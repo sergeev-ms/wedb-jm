@@ -5,13 +5,12 @@ import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import com.borets.wedb.service.WidgetDataService;
 import com.borets.wedb.web.activities.activity.ActivityBrowse;
-import com.haulmont.cuba.core.global.DataManager;
 import io.jmix.charts.component.Chart;
 import io.jmix.charts.component.PieChart;
 import io.jmix.charts.model.MarkerType;
 import io.jmix.charts.model.legend.Legend;
 import io.jmix.charts.model.settings.CreditsPosition;
-import io.jmix.core.common.util.ParamsMap;
+import io.jmix.core.DataManager;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.ScreenBuilders;
@@ -65,8 +64,8 @@ public class FailureRpWidget extends ScreenFragment {
         final int party = (int) dataItem.getValue("party");
         final List<Activity> activities = dataManager.load(Activity.class)
                 .query("select e from wedb$ActivityDIFA e where e.responsibleParty = :party")
-                .setParameters(ParamsMap.of("party", party))
-                .view("activity-browse-view")
+                .parameter("party", party)
+                .fetchPlan("activity-browse-view")
                 .list();
         screenBuilders.lookup(Activity.class, this)
                 .withScreenClass(ActivityBrowse.class)

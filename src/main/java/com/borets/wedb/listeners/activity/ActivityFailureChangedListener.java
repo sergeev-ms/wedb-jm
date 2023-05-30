@@ -7,36 +7,36 @@ import com.borets.wedb.entity.enums.SystemStatus;
 import com.borets.wedb.entity.enums.UnitStatus;
 import com.borets.wedb.entity.enums.WellStatus;
 import com.borets.wedb.entity.system.System;
-import com.haulmont.cuba.core.TransactionalDataManager;
-import com.haulmont.cuba.core.app.events.EntityChangedEvent;
-import com.haulmont.cuba.core.entity.contracts.Id;
+import io.jmix.core.DataManager;
+import io.jmix.core.Id;
+import io.jmix.core.event.EntityChangedEvent;
 import org.slf4j.Logger;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
 import javax.inject.Inject;
-import java.util.UUID;
 
 @Component("wedb_ActivityFailureChangedListener")
 public class ActivityFailureChangedListener {
-
-    @Inject
-    private TransactionalDataManager transactionalDataManager;
+    public ActivityFailureChangedListener(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
+    private final DataManager dataManager;
     @Inject
     private Logger log;
+
     @Inject
     private ActivityListenerHelper activityListenerHelper;
 
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
-    public void beforeCommit(EntityChangedEvent<ActivityFailure, UUID> event) {
+    public void beforeCommit(io.jmix.core.event.EntityChangedEvent<ActivityFailure> event) {
         log.info("ActivityFailure:beforeCommit {} _started_ for {}", event.getType().name(), event.getEntityId());
         System system = null;
         switch (event.getType()) {
-            case CREATED:
-            case UPDATED: {
-                ActivityFailure activity = transactionalDataManager.load(event.getEntityId())
-                        .view(viewBuilder -> viewBuilder
+            case CREATED, UPDATED -> {
+                ActivityFailure activity = dataManager.load(event.getEntityId())
+                        .fetchPlan(viewBuilder -> viewBuilder
                                 .addAll("dateAct", "state", "reason")
                                 .add("system", vb -> vb.addAll("dateFailure", "failure", "failReason", "status")
                                         .add("systemUnits", systemUnitsVb -> systemUnitsVb
@@ -50,7 +50,7 @@ public class ActivityFailureChangedListener {
 
                 if (event.getChanges().isChanged("prevActivity")) {
                     activityListenerHelper.setRootActivity(activity);
-                    transactionalDataManager.save(activity);
+                    dataManager.save(activity);
                 } else
                     log.info("PrevActivity was not changed");
 
@@ -66,7 +66,7 @@ public class ActivityFailureChangedListener {
                     log.info("{} FailureReason was setup to {}", system, activity.getReason());
                 }
 
-                if (EntityChangedEvent.Type.CREATED.equals(event.getType())) {
+                if (io.jmix.core.event.EntityChangedEvent.Type.CREATED.equals(event.getType())) {
                     system.setFailure(activity);
                     log.info("{} Install was setup to {}", system, activity);
                 }
@@ -84,12 +84,11 @@ public class ActivityFailureChangedListener {
                     activityListenerHelper.processTracking(activity);
                 }
             }
-            break;
-            case DELETED: {
-                final Id<System, UUID> systemId = event.getChanges().getOldValue("system");
+            case DELETED -> {
+                final Id<System> systemId = event.getChanges().getOldValue("system");
                 if (systemId != null) {
-                    system = transactionalDataManager.load(systemId)
-                            .view(vb -> vb.addAll("dateFailure", "failure", "failReason", "status"))
+                    system = dataManager.load(systemId)
+                            .fetchPlan(vb -> vb.addAll("dateFailure", "failure", "failReason", "status"))
                             .one();
                     if (event.getEntityId().getValue().equals(system.getFailure().getId())) {
                         system.setDateFailure(null);
@@ -98,10 +97,9 @@ public class ActivityFailureChangedListener {
                     }
                 }
             }
-            break;
         }
         if (system != null)
-            transactionalDataManager.save(system);
+            dataManager.save(system);
         log.info("ActivityFailure:beforeCommit {} _finished_ for {}", event.getType().name(), event.getEntityId());
     }
 }
