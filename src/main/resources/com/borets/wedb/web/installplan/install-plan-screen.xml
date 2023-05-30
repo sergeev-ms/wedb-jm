@@ -13,7 +13,7 @@
         </collection>
     </data>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout spacing="true" expand="calContainer">
         <cuba:cubaFilter id="filter" dataLoader="installPlanDl" columnsCount="4" useMaxResults="false"
