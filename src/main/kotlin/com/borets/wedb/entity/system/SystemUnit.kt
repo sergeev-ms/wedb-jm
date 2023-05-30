@@ -66,7 +66,7 @@ open class SystemUnit : StandardEntity() {
         this.visualCheck = visualCheck?.id
     }
 
-    fun getTestingResult(): UnitTestingResult? = testingResult.let { UnitTestingResult.fromId(testingResult!!) }
+    fun getTestingResult(): UnitTestingResult? = testingResult?.let { UnitTestingResult.fromId(testingResult!!) }
 
     fun setTestingResult(testingResult: UnitTestingResult?) {
         this.testingResult = testingResult?.id
@@ -78,7 +78,7 @@ open class SystemUnit : StandardEntity() {
         this.owner = owner?.id
     }
 
-    fun getCondition(): UnitCondition? = condition.let { UnitCondition.fromId(condition!!) }
+    fun getCondition(): UnitCondition? = condition?.let { UnitCondition.fromId(condition!!) }
 
     fun setCondition(condition: UnitCondition?) {
         this.condition = condition?.id

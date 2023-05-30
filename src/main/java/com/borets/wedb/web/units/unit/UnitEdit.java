@@ -7,19 +7,20 @@ import com.borets.wedb.entity.Manufacturer;
 import com.borets.wedb.entity.units.Unit;
 import com.borets.wedb.screenoptions.UnitEditScreenOption;
 import com.borets.wedb.service.UnitDataService;
-import com.haulmont.cuba.core.global.PersistenceHelper;
-import com.haulmont.cuba.gui.Dialogs;
 import io.jmix.core.*;
 import io.jmix.core.metamodel.model.MetaClass;
+import io.jmix.ui.Dialogs;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.Action;
 import io.jmix.ui.action.DialogAction;
 import io.jmix.ui.component.*;
 import io.jmix.ui.icon.JmixIcon;
+import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.InstanceContainer;
 import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.screen.*;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
 import javax.inject.Inject;
@@ -75,7 +76,7 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
 
     private String serialNumber;
 
-
+    
     @Subscribe
     public void onInit(InitEvent event) {
         if (event.getOptions() instanceof UnitEditScreenOption) {
@@ -95,9 +96,8 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
             event.getEntity().setSerialNumber(serialNumber);
     }
 
-
-    @Subscribe()
-    protected void onBeforeShow(BeforeShowEvent event) {
+    @Subscribe
+    public void onBeforeShow(BeforeShowEvent event) {
         //Загрузка перенесена сюда, поскольку при открытии по ссылке данные еще не перезагружены с edit-view
         getScreenData().loadAll();
 
@@ -105,6 +105,8 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
 
         setCaptions(getEditedEntity());
     }
+
+
 
     @Install(to = "partNumberField", subject = "searchExecutor")
     private List<Part> partNumberFieldSearchExecutor(String searchString, Map<String, Object> searchParams) {
@@ -160,7 +162,7 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
         final String instanceName = metadataTools.getInstanceName(item);
         final String unitTypeMessage = messages.getMessage(PartType.class,
                 PartType.class.getSimpleName() + "." + item.getUnitType().toString());
-        final boolean isNew = PersistenceHelper.isNew(item);
+        final boolean isNew = entityStates.isNew(item);
         windowCaption.setValue(isNew ? "New " + unitTypeMessage : instanceName);
 //        setCaption(isNew ? "New " + unitTypeMessage : instanceName);
     }
@@ -172,7 +174,7 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
             if (getEditedEntityContainer().getFetchPlan() != null) {
                 @SuppressWarnings("unchecked") final InstanceLoader<T> editedEntityLoader = getEditedEntityLoader();
                 editedEntityLoader.setLoadDelegate(loadContext -> {
-                    final MetaClass metaClass = metadata.getClass(loadContext.getEntityMetaClass());
+                    final MetaClass metaClass = metadata.getClass(loadContext.getEntityMetaClass().getName());
                     final LoadContext<T> unitLoadContext = new LoadContext<T>(metaClass)
                             .setFetchPlan(loadContext.getFetchPlan())
                             .setId(item.getId());

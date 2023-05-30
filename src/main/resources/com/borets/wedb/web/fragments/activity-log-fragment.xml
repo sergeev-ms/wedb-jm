@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <fragment xmlns="http://jmix.io/schema/ui/fragment" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility">
     <data>
-        <instance id="wellDc" class="com.borets.wedb.entity.Well" provided="true">
-            <collection id="activityLogsDc" property="activityLog" provided="true"/>
-        </instance>
+        <collection id="activityLogsDc" provided="true"/>
     </data>
     <layout expand="dummy">
         <groupBox id="alGb" caption="msg://activityLog" spacing="true">

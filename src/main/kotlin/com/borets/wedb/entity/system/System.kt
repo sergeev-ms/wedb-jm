@@ -162,7 +162,7 @@ open class System : StandardEntity() {
     @Column(name = "TEST_WELL")
     var testWell: Boolean? = false
 
-    @DependsOnProperties("dateInstall", "dateCommissioning", "dateFailure", "datePull", "dateOut")
+//    @DependsOnProperties("dateInstall", "dateCommissioning", "dateFailure", "datePull", "dateOut")
     @JmixProperty
     @Transient
     var rl: SystemRunlife? = null

@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         xmlns:ext="http://jmix.io/schema/ui/window-ext"
-        extends="com/borets/wedb/web/units/unit/unit-edit.xml"
->
+        extends="com/borets/wedb/web/units/unit/unit-edit.xml">
     <data>
         <instance id="unitDc" class="com.borets.wedb.entity.units.UnitOther">
             <fetchPlan extends="_local">
@@ -13,9 +12,10 @@
                 <property name="additionalType" fetchPlan="_instance_name"/>
                 <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
                 <property name="systemUnits">
-                    <property name="system" fetchPlan="_instance_name">
-                        <property name="crl"/>
-                    </property>
+<!--                    <property name="system" fetchPlan="_instance_name">-->
+<!--                        <property name="crl"/>-->
+<!--                        <property name="rl"/>-->
+<!--                    </property>-->
                 </property>
             </fetchPlan>
         </instance>

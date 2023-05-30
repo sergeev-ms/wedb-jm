@@ -12,7 +12,7 @@ import javax.persistence.Table
 @Table(name = "WEDB_UNIT_OTHER")
 @DiscriminatorValue("1000")
 @Entity(name = "wedb\$UnitOther")
-class UnitOther : Unit() {
+open class UnitOther : Unit() {
     override val type: PartType
         get() = PartType.OTHER
     override val associatedPartClass: Class<out Part>

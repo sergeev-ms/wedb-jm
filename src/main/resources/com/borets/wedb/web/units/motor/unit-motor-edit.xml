@@ -23,7 +23,7 @@
                             <scrollBox>
                                 <form id="form">
                                     <column>
-                                        <optionsGroup id="frequencyOG"
+                                        <radioButtonGroup id="frequencyOG"
                                                       optionsEnum="com.borets.wedb.entity.enums.UnitMotorFrequency"
                                                       orientation="horizontal" property="frequency" required="true"/>
                                     </column>

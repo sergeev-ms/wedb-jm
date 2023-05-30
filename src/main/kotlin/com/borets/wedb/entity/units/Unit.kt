@@ -68,10 +68,10 @@ abstract class Unit : StandardEntity() {
     private var unitType: Int? = null
 
     @Column(name = "SYSTEM_TYPE")
-    protected var systemType: String? = null
+    private var systemType: String? = null
 
     @Column(name = "STATUS")
-    protected var status: Int? = null
+    private var status: Int? = null
 
     @OrderBy("activityDate DESC, createTs DESC")
     @OneToMany(mappedBy = "unit")
@@ -135,28 +135,22 @@ abstract class Unit : StandardEntity() {
 
     protected abstract val type: PartType
 
+    fun getSystemType(): SystemType? = systemType?.let { SystemType.fromId(systemType!!) }
+
     fun setSystemType(systemType: SystemType?) {
         this.systemType = systemType?.id
     }
 
-    fun getSystemType(): SystemType? {
-        return if (systemType == null) null else SystemType.fromId(systemType!!)
-    }
+    fun getUnitType(): PartType? = unitType?.let { PartType.fromId(unitType) }
 
     fun setUnitType(unitType: PartType?) {
         this.unitType = unitType?.id
     }
 
-    fun getUnitType(): PartType? {
-        return if (unitType == null) null else PartType.fromId(unitType)
-    }
+    fun getStatus(): UnitStatus? = status?.let { UnitStatus.fromId(status!!) }
 
     fun setStatus(status: UnitStatus?) {
         this.status = status?.id
-    }
-
-    fun getStatus(): UnitStatus? {
-        return if (status == null) null else UnitStatus.fromId(status!!)
     }
 
     abstract val associatedPartClass: Class<out Part>
@@ -173,7 +167,10 @@ abstract class Unit : StandardEntity() {
 
     @InstanceName
     @DependsOnProperties("unitType", "serialNumber")
-    open fun getInstanceName(): String = "$unitType ($serialNumber)"
+    open fun getInstanceName(): String {
+        val unitTypeMessage = AppBeans.getBean(Messages::class.java).getMessage(getUnitType()!!)
+        return "$unitTypeMessage ($serialNumber)"
+    }
 
     companion object {
         private const val serialVersionUID = -2579662365567828895L

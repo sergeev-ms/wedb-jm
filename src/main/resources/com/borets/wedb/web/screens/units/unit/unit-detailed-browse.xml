@@ -21,9 +21,8 @@
                     <property name="failReason"/>
                     <property name="pullReason"/>
                 </property>
-                <property name="unit">
+                <property name="unit" fetchPlan="_instance_name">
                     <property name="partNumber" fetchPlan="_instance_name"/>
-                    <property name="serialNumber"/>
                 </property>
             </fetchPlan>
             <loader id="unitsDl">
@@ -35,7 +34,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="unitsTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="unitsTable" dataLoader="unitsDl" columnsCount="4">

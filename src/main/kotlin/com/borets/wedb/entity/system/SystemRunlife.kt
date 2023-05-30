@@ -12,7 +12,6 @@ import javax.persistence.TemporalType
 open class SystemRunlife {
 
     @JmixGeneratedValue
-    @JmixProperty(mandatory = true)
     @JmixId
     var id: UUID? = null
 
@@ -33,8 +32,4 @@ open class SystemRunlife {
     var isStoppedInsideWindow: Boolean? = null
 
     var runlife: Int? = null
-
-    companion object {
-        private const val serialVersionUID = 1293319926195392206L
-    }
 }

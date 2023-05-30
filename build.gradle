@@ -85,6 +85,7 @@ test {
 }
 compileWidgets {
     generate "com.borets.wedb.widgets.CustomWidgetSet"
+    excludePaths('**/com/borets/wedb/**')
 }
 
 java {

@@ -16,14 +16,10 @@
         <dataLoadCoordinator/>
     </facets>
     <layout expand="unitsTable" spacing="true">
-        <cuba:cubaFilter id="filter"
-                         applyTo="unitsTable"
-                         dataLoader="unitsDl">
+        <cuba:cubaFilter id="filter" applyTo="unitsTable" dataLoader="unitsDl">
             <properties include=".*"/>
         </cuba:cubaFilter>
-        <groupTable id="unitsTable"
-                    width="100%"
-                    dataContainer="unitsDc">
+        <groupTable id="unitsTable" width="100%" dataContainer="unitsDc">
             <actions>
                 <action id="create" type="create" enable="false" visible="false"/>
                 <action id="edit" type="edit"/>
@@ -43,22 +39,21 @@
             </columns>
             <simplePagination/>
             <buttonsPanel id="buttonsPanel" alwaysVisible="true">
-                <popupButton id="createNewBtn"
-                             caption="mainMsg://Unit.createBtn"
+                <popupButton id="createNewBtn" caption="msg://Unit.createBtn"
                              icon="ADD_ACTION">
                     <actions>
-                        <action id="newCableBtn" caption="mainMsg://Unit.newCableBtn"/>
-                        <action id="newMleBtn" caption="mainMsg://Unit.newMleBtn"/>
-                        <action id="newBoltOnDhBtn" caption="mainMsg://Unit.newBoltOnDhBtn"/>
-                        <action id="newPumpBtn" caption="mainMsg://Unit.newPumpBtn"/>
-                        <action id="newGSBtn" caption="mainMsg://Unit.newGSBtn"/>
-                        <action id="newGHBtn" caption="mainMsg://Unit.newGHBtn"/>
-                        <action id="newGCBtn" caption="mainMsg://Unit.newGCBtn"/>
-                        <action id="newBoltOnIntakeBtn" caption="mainMsg://Unit.newBoltOnIntakeBtn"/>
-                        <action id="newMotorSealBtn" caption="mainMsg://Unit.newMotorSealBtn"/>
-                        <action id="newMotorBtn" caption="mainMsg://Unit.newMotorBtn"/>
-                        <action id="newSensorBtn" caption="mainMsg://Unit.newSensorBtn"/>
-                        <action id="newDriveBtn" caption="mainMsg://Unit.newDriveBtn"/>
+                        <action id="newCableBtn" caption="msg://Unit.newCableBtn"/>
+                        <action id="newMleBtn" caption="msg://Unit.newMleBtn"/>
+                        <action id="newBoltOnDhBtn" caption="msg://Unit.newBoltOnDhBtn"/>
+                        <action id="newPumpBtn" caption="msg://Unit.newPumpBtn"/>
+                        <action id="newGSBtn" caption="msg://Unit.newGSBtn"/>
+                        <action id="newGHBtn" caption="msg://Unit.newGHBtn"/>
+                        <action id="newGCBtn" caption="msg://Unit.newGCBtn"/>
+                        <action id="newBoltOnIntakeBtn" caption="msg://Unit.newBoltOnIntakeBtn"/>
+                        <action id="newMotorSealBtn" caption="msg://Unit.newMotorSealBtn"/>
+                        <action id="newMotorBtn" caption="msg://Unit.newMotorBtn"/>
+                        <action id="newSensorBtn" caption="msg://Unit.newSensorBtn"/>
+                        <action id="newDriveBtn" caption="msg://Unit.newDriveBtn"/>
                     </actions>
                 </popupButton>
                 <button id="createBtn" action="unitsTable.create"/>
