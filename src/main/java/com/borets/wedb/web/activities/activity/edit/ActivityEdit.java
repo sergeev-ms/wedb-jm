@@ -20,6 +20,7 @@ import io.jmix.core.FetchPlan;
 import io.jmix.core.Messages;
 import io.jmix.core.MetadataTools;
 import io.jmix.reportsui.action.list.EditorPrintFormAction;
+import io.jmix.ui.Actions;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.Action;
@@ -57,6 +58,8 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     protected DataManager dataManager;
     @Autowired
     private Messages messages;
+    @Autowired
+    private Actions actions;
 
     @Inject
     protected InstanceLoader<Activity> activityDl;
@@ -254,7 +257,9 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     protected void initPrintReportBtn() {
         final Component printActivityBtn = getWindow().getComponent("printActivityBtn");
         if (printActivityBtn instanceof Button) {
-            ((Button) printActivityBtn).setAction(new EditorPrintFormAction("printActivity"));
+            final EditorPrintFormAction printActivityAction = actions.create(EditorPrintFormAction.class);
+            printActivityAction.setEditor(this);
+            ((Button) printActivityBtn).setAction(printActivityAction);
         }
     }
 
