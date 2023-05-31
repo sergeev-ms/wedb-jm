@@ -2,18 +2,15 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://editorCaption"
-        focusComponent="form"
->
+        focusComponent="form">
     <data>
-        <instance id="basinDc"
-                  class="com.borets.wedb.entity.Basin"
-                  fetchPlan="basin-view-with-country">
+        <instance id="basinDc" class="com.borets.wedb.entity.Basin" fetchPlan="basin-view-with-country">
             <loader/>
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="basinDc">

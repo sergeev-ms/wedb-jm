@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <menu-config xmlns="http://jmix.io/schema/ui/menu">
 
+    <item screen="wedb_PivotActivitiesCount" insertBefore="report_Report.browse"/>
     <menu id="application" caption="msg://com.borets.wedb/menu.application" insertBefore="administration">
         <item screen="wedb$Activity.browse"/>
         <item screen="wedb_ActivitySetBrowse"/>
@@ -9,21 +10,20 @@
         <item screen="wedb_WellMapScreen"/>
         <item screen="wedb$WellRequest.browse"/>
         <item screen="wedb$Unit.browse"/>
-        <item screen="wedb$UnitDetailed.browse" caption="msg://com.borets.wedb.web/menu_config.wedb$UnitDetailed.browse"/>
+        <item screen="wedb$UnitDetailed.browse"
+              caption="msg://com.borets.wedb.web/menu_config.wedb$UnitDetailed.browse"/>
         <item screen="wedb_Tracking.browse"/>
         <item screen="wedb_System.browse"/>
         <menu id="newTechnology" caption="msg://com.borets.wedb.web/menu_config.newTechnology">
             <item screen="wedb_Tracker.browse" caption="mainMsg://menu_config.wedb_Tracker.browse"/>
             <item screen="wedb_FieldTrial.browse" caption="mainMsg://menu_config.wedb_FieldTrial.browse"/>
         </menu>
-        <item screen="wedb_ProliftProject.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_ProliftProject.browse"/>
-        <item screen="sec$User.browse" caption="msg://com.borets.wedb.screen.user/UserBrowse.caption"/>
-        <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption"/>
+        <item screen="wedb_ProliftProject.browse"
+              caption="msg://com.borets.wedb.web/menu_config.wedb_ProliftProject.browse"/>
     </menu>
-    <item screen="wedb_PivotActivitiesCount" insertBefore="report_Report.browse"/>
     <menu id="app-settings" insertBefore="administration">
         <menu id="locations">
-            <item id="wedb_country_browse" screen="country_Country.browse"/>
+            <item screen="country_Country.browse" id="wedb_country_browse" caption="msg://menu-config.country_Country.browse"/>
             <item screen="wedb$Area.browse"/>
             <item screen="wedb$District.browse"/>
             <item screen="wedb$Basin.browse"/>
@@ -51,14 +51,18 @@
         <item screen="wedb_PumpFlowrate.browse"/>
         <item screen="wedb_MotorSize.browse"/>
         <item screen="wedb_TechType.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_TechType.browse"/>
-        <item screen="wedb_NTTResponsible.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_NTTResponsible.browse"/>
-        <item screen="wedb_SuccessCriterionType.browse" caption="msg://com.borets.wedb.web/menu_config.wedb_SuccessCriterionType.browse"/>
+        <item screen="wedb_NTTResponsible.browse"
+              caption="msg://com.borets.wedb.web/menu_config.wedb_NTTResponsible.browse"/>
+        <item screen="wedb_SuccessCriterionType.browse"
+              caption="msg://com.borets.wedb.web/menu_config.wedb_SuccessCriterionType.browse"/>
     </menu>
     <menu id="exp" insertBefore="administration"/>
-    <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual" caption="msg://com.borets.wedb.web/menu_config.nt-userManual"
-    />
-    <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual" caption="msg://com.borets.wedb.web/menu_config.kpi-manual"
-          insertAfter="nt-user-manual"/>
+    <item screen="sec$User.browse" caption="msg://com.borets.wedb/menu_config.sec$User.browse" openMode="NEW_TAB" insertBefore="ui_JmxConsoleScreen"/>
+    <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption" insertAfter="sec$User.browse"/>
+    <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual"
+          caption="msg://com.borets.wedb.web/menu_config.nt-userManual"/>
+    <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual"
+          caption="msg://com.borets.wedb.web/menu_config.kpi-manual" insertAfter="nt-user-manual"/>
     <item screen="wedb_DashboardScreen" id="equipmentDashboardScreen"
           caption="msg://com.borets.wedb.web/menu-config.wedb_EquipmentDashboardScreen"
           insertBefore="dshbrd_PersistentDashboard.browse" openMode="NEW_TAB">
@@ -68,8 +72,8 @@
         </properties>
     </item>
     <item screen="wedb_DashboardScreen" id="qualityDashboardScreen"
-          caption="msg://com.borets.wedb.web/menu-config.wedb_QualityDashboardScreen" insertAfter="equipmentDashboardScreen"
-          openMode="NEW_TAB">
+          caption="msg://com.borets.wedb.web/menu-config.wedb_QualityDashboardScreen"
+          insertAfter="equipmentDashboardScreen" openMode="NEW_TAB">
         <properties>
             <property name="code" value="quality-dashboard"/>
             <property name="windowCaption" value="qualityDashboardWindowCaption"/>

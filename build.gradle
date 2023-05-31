@@ -83,9 +83,10 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
 compileWidgets {
     generate "com.borets.wedb.widgets.CustomWidgetSet"
-    excludePaths('**/com/borets/wedb/**')
+    includePaths('**/io/jmix/**/widget/**')
 }
 
 java {

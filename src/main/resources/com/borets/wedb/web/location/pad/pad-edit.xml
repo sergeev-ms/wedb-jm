@@ -5,15 +5,13 @@
         focusComponent="form"
 >
     <data>
-        <instance id="padDc"
-                  class="com.borets.wedb.entity.Pad"
-                  fetchPlan="pad-view-with-country">
+        <instance id="padDc" class="com.borets.wedb.entity.Pad" fetchPlan="pad-view-with-country">
             <loader/>
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="padDc">
