@@ -28,8 +28,11 @@ public class SystemEdit extends StandardEditor<System> {
                 .show();
     }
 
-    @Install(to = "countryField", subject = "optionIconProvider")
-    private String countryFieldOptionIconProvider(CountryExt country) {
+    @Install(to = "countryField", subject = "fieldIconProvider")
+    private String countryFieldIconProvider(CountryExt country) {
+        if (country == null) {
+            return null;
+        }
         return country.getPicture();
     }
 }

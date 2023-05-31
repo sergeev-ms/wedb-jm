@@ -45,23 +45,23 @@ open class System : StandardEntity() {
     @Column(name = "STATUS")
     private var status: Int? = null
 
-    @Temporal(TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.DATE)
     @Column(name = "DATE_INSTALL")
     var dateInstall: Date? = null
 
-    @Temporal(TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.DATE)
     @Column(name = "DATE_COMMISSIONING")
     var dateCommissioning: Date? = null
 
-    @Temporal(TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.DATE)
     @Column(name = "DATE_FAILURE")
     var dateFailure: Date? = null
 
-    @Temporal(TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.DATE)
     @Column(name = "DATE_PULL")
     var datePull: Date? = null
 
-    @Temporal(TemporalType.TIMESTAMP)
+    @Temporal(TemporalType.DATE)
     @Column(name = "DATE_OUT")
     var dateOut: Date? = null
 

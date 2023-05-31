@@ -647,9 +647,13 @@
         <property name="crl"/>
     </fetchPlan>
     <fetchPlan entity="wedb_System" name="system-edit" extends="_local">
-        <property name="country" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name">
+            <property name="iso"/>
+        </property>
         <property name="systemUnits" fetchPlan="_instance_name">
             <property name="unit" fetchPlan="unit-browse-view"/>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
         <property name="activityLog" fetchPlan="activityLog-with-lookups"/>
         <property name="pumpSeries" fetchPlan="_instance_name"/>

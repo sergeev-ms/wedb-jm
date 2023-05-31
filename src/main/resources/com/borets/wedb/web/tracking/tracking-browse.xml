@@ -4,8 +4,7 @@
         caption="msg://browseCaption"
         focusComponent="trackingsTable">
     <data readOnly="true">
-        <collection id="trackingsDc"
-                    class="com.borets.wedb.entity.Tracking"
+        <collection id="trackingsDc" class="com.borets.wedb.entity.Tracking"
                     fetchPlan="with-lookups">
             <loader id="trackingsDl">
                 <query>
@@ -16,7 +15,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="trackingsTable"
             spacing="true">

@@ -4,9 +4,7 @@
         caption="msg://editorCaption"
         focusComponent="form">
     <data>
-        <instance id="systemDc"
-                  class="com.borets.wedb.entity.system.System"
-                  fetchPlan="system-edit">
+        <instance id="systemDc" class="com.borets.wedb.entity.system.System" fetchPlan="system-edit">
             <loader/>
             <collection id="unitsDc" property="systemUnits"/>
             <collection id="activityLogsDc" property="activityLog"/>
@@ -14,7 +12,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <tabSheet id="tabSheet">

@@ -1,18 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+<window xmlns="http://jmix.io/schema/ui/window"
         caption="msg://editorCaption"
         focusComponent="form">
     <data>
-        <instance id="trackingUnitDc"
-                  class="com.borets.wedb.entity.TrackingUnit"
-                  fetchPlan="with-lookups">
+        <instance id="trackingUnitDc" class="com.borets.wedb.entity.TrackingUnit" fetchPlan="with-lookups">
             <loader/>
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="trackingUnitDc">
