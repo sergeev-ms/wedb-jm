@@ -36,7 +36,7 @@
         <item screen="wedb$Manufacturer.browse"/>
         <item screen="wedb$ServiceFacility.browse"/>
         <item screen="wedb$Employee.browse"/>
-        <menu id="difa">
+        <menu id="difa" caption="msg://com.borets.wedb/menu.difa">
             <item screen="wedb$DifaFailureGroup.browse"/>
             <item screen="wedb$DifaFfUnit.browse"/>
             <item screen="wedb$DifaImmediateCause.browse"/>

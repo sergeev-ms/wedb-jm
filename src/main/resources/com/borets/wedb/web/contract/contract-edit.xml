@@ -5,15 +5,13 @@
         focusComponent="form"
 >
     <data>
-        <instance id="contractDc"
-                  class="com.borets.wedb.entity.Contract"
-                  fetchPlan="contract-view-edit">
+        <instance id="contractDc" class="com.borets.wedb.entity.Contract" fetchPlan="contract-view-edit">
             <loader/>
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="contractDc">

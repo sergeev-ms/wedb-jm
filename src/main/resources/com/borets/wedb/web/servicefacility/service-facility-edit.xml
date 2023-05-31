@@ -5,15 +5,14 @@
         focusComponent="form"
 >
     <data>
-        <instance id="serviceFacilityDc"
-                  class="com.borets.wedb.entity.ServiceFacility"
+        <instance id="serviceFacilityDc" class="com.borets.wedb.entity.ServiceFacility"
                   fetchPlan="serviceFacility-with-country">
             <loader/>
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="serviceFacilityDc">
