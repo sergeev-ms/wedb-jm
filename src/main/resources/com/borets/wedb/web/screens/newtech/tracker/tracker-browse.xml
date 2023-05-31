@@ -30,7 +30,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="trackersTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="trackersTable" dataLoader="trackersDl">

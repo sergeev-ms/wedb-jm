@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         xmlns:c="http://jmix.io/schema/ui/jpql-condition"
-        caption="msg://fieldTrialEdit.caption" focusComponent="form"
->
+        caption="msg://fieldTrialEdit.caption" focusComponent="form">
     <data>
         <instance id="fieldTrialDc" class="com.borets.wedb.entity.ft.FieldTrial">
             <fetchPlan extends="_local">

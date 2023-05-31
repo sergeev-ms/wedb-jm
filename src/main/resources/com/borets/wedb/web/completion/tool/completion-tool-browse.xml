@@ -2,8 +2,7 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://browseCaption"
-        focusComponent="completionToolsTable"
->
+        focusComponent="completionToolsTable">
     <data readOnly="true">
         <collection id="completionToolsDc"
                     class="com.borets.wedb.entity.CompletionTool"
@@ -17,7 +16,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="completionToolsTable"
             spacing="true">

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        caption="msg://successCriterionTypeBrowse.caption" focusComponent="successCriteriaTable"
->
+        caption="msg://successCriterionTypeBrowse.caption" focusComponent="successCriteriaTable">
     <data readOnly="true">
         <collection id="successCriteriaDc" class="com.borets.wedb.entity.ft.SuccessCriterionType">
             <fetchPlan extends="_local"/>
@@ -15,7 +14,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="successCriteriaTable" spacing="true">
         <cuba:cubaFilter id="filter" applyTo="successCriteriaTable" dataLoader="successCriteriaDl">

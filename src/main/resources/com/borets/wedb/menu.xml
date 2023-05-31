@@ -42,10 +42,7 @@
             <item screen="wedb$DifaImmediateCause.browse"/>
             <item screen="wedb$DifaRootCause.browse"/>
         </menu>
-        <menu id="completions">
-            <item screen="wedb$CompletionToolType.browse"/>
-            <item screen="wedb$CompletionTool.browse"/>
-        </menu>
+        <item screen="wedb$CompletionToolType.browse"/>
         <item screen="wedb_ProcessRole.browse"/>
         <item screen="wedb_PumpSize.browse"/>
         <item screen="wedb_PumpFlowrate.browse"/>

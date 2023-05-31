@@ -2,19 +2,16 @@
 <window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
         xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
         caption="msg://editorCaption"
-        focusComponent="form"
->
+        focusComponent="form">
     <data>
-        <instance id="processRoleDc"
-                  class="com.borets.wedb.entity.ProcessRole"
-                  fetchPlan="with-users">
+        <instance id="processRoleDc" class="com.borets.wedb.entity.ProcessRole" fetchPlan="with-users">
             <loader/>
             <collection id="usersDc" property="users"/>
         </instance>
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="editActions" spacing="true">
         <form id="form" dataContainer="processRoleDc">
@@ -29,9 +26,9 @@
                     <action id="exclude" type="exclude"/>
                 </actions>
                 <columns>
-                    <column id="name"/>
+                    <column id="username"/>
                     <column id="email"/>
-                    <column id="login" collapsed="true"/>
+                    <column id="lastName" collapsed="true"/>
                 </columns>
                 <buttonsPanel>
                     <button action="usersTable.add"/>

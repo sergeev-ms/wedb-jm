@@ -21,7 +21,7 @@
     </data>
     <dialogMode height="600" width="800"/>
     <facets>
-        <dataLoadCoordinator/>
+        <dataLoadCoordinator auto="true"/>
     </facets>
     <layout expand="scrollBox" spacing="true" width="80%">
         <label id="windowCaption" stylename="bold h3"/>
