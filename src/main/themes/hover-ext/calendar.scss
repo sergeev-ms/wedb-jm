@@ -1,0 +1,56 @@
+@mixin calendar {
+  .v-calendar-event {
+    font-size: 14px;
+
+    &.event-red {
+      background-color: #f4c8c8;
+      color: #e00000;
+    }
+
+    &.event-green {
+      background-color: #c8f4c9;
+      color: #037516;
+    }
+
+    &.event-blue {
+      background-color: #c8daf4;
+      color: #0300e0;
+    }
+
+    &.event-yellow {
+      background-color: #f4efc8;
+      color: #5f5c41;
+    }
+
+    &.event-bold {
+      font-weight: bold;
+    }
+
+    &.event-strike {
+      text-decoration: line-through;
+    }
+
+    &.event-italic {
+      font-style: italic;
+    }
+  }
+
+  .table-bordered {
+    .v-calendar-month td {
+      border-left: solid 1px gray;
+      border-top: solid 1px gray;
+    }
+
+    .v-calendar-month td:last-child {
+      border-right: solid 1px gray;
+    }
+
+    .v-calendar-day-number {
+      border-top: none;
+    }
+
+    .v-calendar-month tr:last-child td {
+      border-bottom: solid 1px gray;
+    }
+  }
+}
