@@ -13,8 +13,6 @@ import com.borets.wedb.web.contract.ContractBrowse;
 import com.borets.wedb.web.customer.CustomerBrowse;
 import com.borets.wedb.web.servicefacility.ServiceFacilityBrowse;
 import com.borets.wedb.web.wells.well.WellBrowse;
-import com.haulmont.cuba.core.global.Configuration;
-import com.haulmont.cuba.security.global.UserSession;
 import io.jmix.core.DataManager;
 import io.jmix.core.FetchPlan;
 import io.jmix.core.Messages;

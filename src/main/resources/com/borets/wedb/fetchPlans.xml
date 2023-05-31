@@ -70,7 +70,10 @@
         <property name="prevActivity" fetchPlan="_instance_name"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityInstall" extends="_local" name="activity-edit-view">
-        <property name="country" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="customer" fetchPlan="_instance_name"/>
         <property name="contract" fetchPlan="_instance_name">
             <property name="contractType"/>
@@ -82,9 +85,7 @@
             <property name="casingDetails" fetchPlan="_local"/>
             <property name="tubingDetails" fetchPlan="_local"/>
         </property>
-        <property name="system" fetchPlan="system-with-units-view">
-            <property name="country" fetchPlan="_instance_name"/>
-        </property>
+        <property name="system" fetchPlan="system-with-units-view"/>
         <property name="prevActivity" fetchPlan="_instance_name"/>
         <property name="fsTechnician" fetchPlan="employee-with-country"/>
         <property name="spoolerTechnician" fetchPlan="employee-with-country"/>
@@ -98,11 +99,14 @@
         <property name="clientRepresentatives" fetchPlan="_local"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityCommissioning" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="prevActivity" fetchPlan="_instance_name">
             <property name="system" fetchPlan="system-with-units-view"/>
         </property>
         <property name="well" fetchPlan="well-with-country-view"/>
-        <property name="country" fetchPlan="_local"/>
         <property name="customer" fetchPlan="_instance_name"/>
         <property name="contract" fetchPlan="_instance_name">
             <property name="contractType"/>
@@ -115,12 +119,15 @@
         <property name="system" fetchPlan="system-with-units-view"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityFailure" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="fsTechnician" fetchPlan="employee-with-country"/>
         <property name="prevActivity" fetchPlan="_instance_name">
             <property name="system" fetchPlan="system-with-units-view"/>
         </property>
         <property name="well" fetchPlan="_instance_name"/>
-        <property name="country" fetchPlan="_instance_name"/>
         <property name="customer" fetchPlan="_instance_name"/>
         <property name="contract" fetchPlan="_instance_name"/>
         <property name="serviceFacility" fetchPlan="_instance_name"/>
@@ -132,12 +139,15 @@
         <property name="system" fetchPlan="system-with-units-view"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityPull" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_local">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="fsTechnician" fetchPlan="employee-with-country"/>
         <property name="prevActivity" fetchPlan="_instance_name">
             <property name="system" fetchPlan="system-with-units-view"/>
         </property>
         <property name="well" fetchPlan="well-with-country-view"/>
-        <property name="country" fetchPlan="_local"/>
         <property name="customer" fetchPlan="_instance_name"/>
         <property name="contract" fetchPlan="_instance_name">
             <property name="contractType"/>
@@ -154,8 +164,11 @@
     </fetchPlan>
 
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityTesting" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_local">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="prevActivity" fetchPlan="_instance_name"/>
-        <property name="country" fetchPlan="_local"/>
         <property name="well" fetchPlan="well-with-country-view"/>
         <property name="customer" fetchPlan="_instance_name"/>
         <property name="contract" fetchPlan="_instance_name">
@@ -170,8 +183,11 @@
     </fetchPlan>
 
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityDIFA" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_local">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="prevActivity" fetchPlan="_instance_name"/>
-        <property name="country" fetchPlan="_local"/>
         <property name="well" fetchPlan="_instance_name">
             <property name="country" fetchPlan="_instance_name"/>
         </property>
@@ -192,13 +208,14 @@
     </fetchPlan>
 
     <fetchPlan class="com.borets.wedb.entity.activities.ActivityOut" extends="_local" name="activity-edit-view">
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+            <property name="iso"/>
+        </property>
         <property name="prevActivity" fetchPlan="_instance_name">
-            <property name="system" fetchPlan="system-with-units-view">
-                <property name="country" fetchPlan="_instance_name"/>
-            </property>
+            <property name="system" fetchPlan="system-with-units-view"/>
         </property>
         <property name="well" fetchPlan="_instance_name"/>
-        <property name="country" fetchPlan="_instance_name"/>
         <property name="customer" fetchPlan="_instance_name"/>
         <property name="contract" fetchPlan="_instance_name"/>
         <property name="serviceFacility" fetchPlan="_instance_name"/>
