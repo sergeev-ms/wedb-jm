@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <window xmlns="http://jmix.io/schema/ui/window"
-        xmlns:c="http://jmix.io/schema/ui/jpql-condition" caption="msg://browseCaption"
->
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition" caption="msg://browseCaption">
     <data readOnly="true">
         <keyValueCollection id="activitySetDc">
             <loader id="activitySetDl">
@@ -45,26 +44,26 @@
                 </query>
             </loader>
             <properties>
-                <property name="system" class="com.borets.wedb.com.borets.wedb.entity.system.System"/>
+                <property name="system" class="com.borets.wedb.entity.system.System"/>
                 <property datatype="uuid" name="id"/>
-                <property name="country" class="com.borets.wedb.com.borets.wedb.entity.CountryExt"/>
-                <property name="customer" class="com.borets.wedb.com.borets.wedb.entity.Customer"/>
-                <property name="contract" class="com.borets.wedb.com.borets.wedb.entity.Contract"/>
-                <property name="contractType" class="com.borets.wedb.com.borets.wedb.entity.enums.ContractType"/>
+                <property name="country" class="com.borets.wedb.entity.CountryExt"/>
+                <property name="customer" class="com.borets.wedb.entity.Customer"/>
+                <property name="contract" class="com.borets.wedb.entity.Contract"/>
+                <property name="contractType" class="com.borets.wedb.entity.enums.ContractType"/>
                 <property name="well" class="com.borets.wedb.entity.Well"/>
-                <property name="activityInstall" class="com.borets.wedb.com.borets.wedb.entity.activities.ActivityInstall"/>
-                <property name="activityCommissioning" class="com.borets.wedb.com.borets.wedb.entity.activities.ActivityCommissioning"/>
-                <property name="activityFailure" class="com.borets.wedb.com.borets.wedb.entity.activities.ActivityFailure"/>
-                <property name="activityPull" class="com.borets.wedb.com.borets.wedb.entity.activities.ActivityPull"/>
+                <property name="install" class="com.borets.wedb.entity.activities.ActivityInstall"/>
+                <property name="commissioning" class="com.borets.wedb.entity.activities.ActivityCommissioning"/>
+                <property name="failure" class="com.borets.wedb.entity.activities.ActivityFailure"/>
+                <property name="pull" class="com.borets.wedb.entity.activities.ActivityPull"/>
                 <property name="targetRunLife" datatype="int"/>
-                <property name="installType" class="com.borets.wedb.com.borets.wedb.entity.enums.InstallType"/>
+                <property name="installType" class="com.borets.wedb.entity.enums.InstallType"/>
                 <property name="currentRunlife" datatype="int"/>
                 <property name="ratio" datatype="decimal"/>
             </properties>
         </keyValueCollection>
         <collection id="countryDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_instance_name">
             <loader id="countryDl">
-                <query><![CDATA[select e from wedb$Country e order by e.name]]></query>
+                <query><![CDATA[select e from country_Country e order by e.name]]></query>
             </loader>
         </collection>
         <collection id="oilfieldDc" class="com.borets.wedb.entity.Oilfield" fetchPlan="_instance_name">
@@ -166,11 +165,11 @@
                 <group>
                     <column id="well" caption="msg://well"/>
                 </group>
-                <column id="install" caption="msg://install" generator="generateInstallCell"/>
+                <column  id="install" caption="msg://install"/>
                 <column id="customer" caption="msg://customer" collapsed="true"/>
-                <column id="commissioning" caption="msg://commissioning" generator="generateCommissioningCell"/>
-                <column id="failure" caption="msg://failure" generator="generateFailureCell"/>
-                <column id="pull" caption="msg://pull" generator="generatePullCell"/>
+                <column id="commissioning" caption="msg://commissioning"/>
+                <column id="failure" caption="msg://failure"/>
+                <column id="pull" caption="msg://pull"/>
                 <column id="targetRunLife" caption="msg://targetRunLife">
                     <formatter>
                         <number format="########"/>

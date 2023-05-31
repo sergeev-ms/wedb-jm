@@ -33,10 +33,10 @@ public class ActivitySetBrowse extends Screen {
     public static final String RED_IMAGE_PATH = "images/circle-16-red.png";
     public static final String GREEN_IMAGE_PATH = "images/circle-16-green.png";
     public static final String YELLOW_IMAGE_PATH = "images/circle-16-yellow.png";
-    public static final String INSTALL_PROPERTY = "activityInstall";
-    public static final String COMMISSIONING_PROPERTY = "activityCommissioning";
-    public static final String FAILURE_PROPERTY = "activityFailure";
-    public static final String PULL_PROPERTY = "activityPull";
+    public static final String INSTALL_PROPERTY = "install";
+    public static final String COMMISSIONING_PROPERTY = "commissioning";
+    public static final String FAILURE_PROPERTY = "failure";
+    public static final String PULL_PROPERTY = "pull";
     public static final String WELL_PROPERTY = "well";
     public static final String SYSTEM_PROPERTY = "system";
     public static final String CUSTOMER_PROPERTY = "customer";
@@ -156,18 +156,19 @@ public class ActivitySetBrowse extends Screen {
         activitySetDl.load();
     }
 
-    public Component generateInstallCell(KeyValueEntity entity) {
+
+    @Install(to = "activitySetsTable.install", subject = "columnGenerator")
+    private Component activitySetsTableInstallColumnGenerator(KeyValueEntity entity) {
         ActivityInstall install = entity.getValue(INSTALL_PROPERTY);
         return install == null ? null : getExistingActivityLink(install, ActivityInstall.class);
     }
 
-
-    public Component generateCommissioningCell(KeyValueEntity entity) {
+    @Install(to = "activitySetsTable.commissioning", subject = "columnGenerator")
+    private Component activitySetsTableCommissioningColumnGenerator(KeyValueEntity entity) {
         ActivityCommissioning commissioning = entity.getValue(COMMISSIONING_PROPERTY);
         final Activity install = entity.getValue(INSTALL_PROPERTY);
         final Activity failure = entity.getValue(FAILURE_PROPERTY);
         final Activity pull = entity.getValue(PULL_PROPERTY);
-
 
         if (commissioning != null)
             return getExistingActivityLink(commissioning, ActivityCommissioning.class);
@@ -176,8 +177,8 @@ public class ActivitySetBrowse extends Screen {
         else return null;
     }
 
-
-    public Component generateFailureCell(KeyValueEntity entity) {
+    @Install(to = "activitySetsTable.failure", subject = "columnGenerator")
+    private Component activitySetsTableFailureColumnGenerator(KeyValueEntity entity) {
         ActivityFailure failure = entity.getValue(FAILURE_PROPERTY);
         final Activity commissioning = entity.getValue(COMMISSIONING_PROPERTY);
         final Activity pull = entity.getValue(PULL_PROPERTY);
@@ -189,7 +190,8 @@ public class ActivitySetBrowse extends Screen {
         else return null;
     }
 
-    public Component generatePullCell(KeyValueEntity entity) {
+    @Install(to = "activitySetsTable.pull", subject = "columnGenerator")
+    private Component activitySetsTablePullColumnGenerator(KeyValueEntity entity) {
         ActivityPull pull = entity.getValue(PULL_PROPERTY);
         final Activity activity = entity.getValue(FAILURE_PROPERTY);
 
@@ -199,6 +201,7 @@ public class ActivitySetBrowse extends Screen {
             return getCreateNewActivityLink(activity, ActivityPull.class, entity);
         else return null;
     }
+
 
     private <T extends Activity> LinkButton getExistingActivityLink(T activity, Class<T> clazz) {
         final LinkButton linkButton = uiComponents.create(LinkButton.class);
@@ -335,4 +338,5 @@ public class ActivitySetBrowse extends Screen {
         kvEntity.setValue("targetRunLife", activity.getTargetRunLife());
         return kvEntity;
     }
+
 }
