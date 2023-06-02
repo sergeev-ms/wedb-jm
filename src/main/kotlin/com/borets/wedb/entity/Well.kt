@@ -2,12 +2,14 @@ package com.borets.wedb.entity
 
 import com.borets.wedb.entity.activities.ActivityInstall
 import com.borets.wedb.entity.enums.WellStatus
+import com.borets.wedb.entity.system.System
 import io.jmix.core.annotation.DeletedBy
 import io.jmix.core.annotation.DeletedDate
-import io.jmix.core.metamodel.annotation.DependsOnProperties
-import io.jmix.core.metamodel.annotation.InstanceName
-import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.metamodel.annotation.*
 import io.jmix.data.impl.lazyloading.NotInstantiatedList
+import io.jmix.maps.Geometry
+import io.jmix.maps.utils.GeometryUtils
+import org.locationtech.jts.geom.Point
 import org.springframework.data.annotation.LastModifiedBy
 import org.springframework.data.annotation.LastModifiedDate
 import java.util.*
@@ -62,10 +64,27 @@ open class Well : WellSC() {
     @Column(name = "DELETED_BY", length = 50)
     var deletedBy: String? = null
 
-    @get:InstanceName
-    @get:DependsOnProperties("wellName", "wellID")
-    val instanceName: String
-        get() = String.format("%s (%s)", wellName, wellID)
+    @OneToMany(mappedBy = "well")
+    var systems: MutableList<System> = NotInstantiatedList()
+
+    @JmixProperty
+    @Transient
+    @DependsOnProperties("wellCoordinateLatitude", "wellCoordinateLongitude")
+    @Geometry
+    @PropertyDatatype("geoPoint")
+    var location: Point? = null
+        get() {
+            return if (wellCoordinateLatitude != null && wellCoordinateLongitude != null) {
+                GeometryUtils.createPoint(wellCoordinateLongitude!!.toDouble(), wellCoordinateLatitude!!.toDouble())
+            } else null
+        }
+        private set
+
+    @InstanceName
+    @DependsOnProperties("wellName", "wellID")
+    fun getInstanceName(): String {
+        return "$wellName ($wellID)"
+    }
 
     @PostConstruct
     protected fun init() {

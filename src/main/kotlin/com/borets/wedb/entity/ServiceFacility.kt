@@ -3,9 +3,10 @@ package com.borets.wedb.entity
 import com.haulmont.cuba.core.entity.BaseUuidEntity
 import io.jmix.core.annotation.DeletedBy
 import io.jmix.core.annotation.DeletedDate
-import io.jmix.core.metamodel.annotation.InstanceName
-import io.jmix.core.metamodel.annotation.JmixEntity
-import io.jmix.core.metamodel.annotation.NumberFormat
+import io.jmix.core.metamodel.annotation.*
+import io.jmix.maps.Geometry
+import io.jmix.maps.utils.GeometryUtils
+import org.locationtech.jts.geom.Point
 import org.springframework.data.annotation.CreatedBy
 import org.springframework.data.annotation.CreatedDate
 import java.math.BigDecimal
@@ -69,6 +70,19 @@ open class ServiceFacility : BaseUuidEntity(), HasGeoCoordinates {
     override fun getGeoMarkerPath(): String? {
         return GEO_MARKER_PATH
     }
+
+    @JmixProperty
+    @Transient
+    @DependsOnProperties("coordinateLatitude", "coordinateLongitude")
+    @Geometry
+    @PropertyDatatype("geoPoint")
+    var location: Point? = null
+        get() {
+            return if (coordinateLatitude != null && coordinateLongitude != null) {
+                GeometryUtils.createPoint(coordinateLongitude!!.toDouble(), coordinateLatitude!!.toDouble())
+            } else null
+        }
+        private set
 
     companion object {
         private const val serialVersionUID = 104333885381295269L

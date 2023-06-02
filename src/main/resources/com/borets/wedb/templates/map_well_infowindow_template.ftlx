@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <style>
+            .with-border{
+            width: 100%; /* Ширина таблицы */
+            border: 1px solid grey; /* Рамка вокруг таблицы */
+            border-collapse: collapse; /* Отображать только одинарные линии */
+            }
+            .with-border th {
+            text-align: center; /* Выравнивание по левому краю */
+            background: #e5e5e5; /* Цвет фона ячеек */
+            padding: 2px; /* Поля вокруг содержимого ячеек */
+            border: 1px solid black; /* Граница вокруг ячеек */
+            }
+            .with-border td {
+            padding: 1px; /* Поля вокруг содержимого ячеек */
+            border: 1px solid black; /* Граница вокруг ячеек */
+            }
+            .dot {
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            display: inline-block;
+            float: right;
+            vertical-align: middle;
+            }
+            .red-background{
+            background-color: #ff4f4a;
+            }
+            .green-background{
+            background-color: #62b854;
+            }
+            .grey-background{
+            background-color: #979295;
+            }
+        </style>
+    </head>
+    <body>
+        <a href=${editUrl} style='text-decoration:underline'>${entity.wellName}</a> <br/>
+        <table>
+            <tr>
+                <td>Well ID:</td>
+                <td><b>${entity.wellID}</b></td>
+            </tr>
+            <tr>
+                <td>Oilfield:</td>
+                <td><b>${entity.oilfield.name}</b></td>
+            </tr>
+            <tr>
+                <td>Well Class:</td>
+                <td><b>${wellType}</b></td>
+            </tr>
+            <tr>
+                <td>Customer:</td>
+                <td><b>${entity.customer.name}</b></td>
+            </tr>
+            <tr>
+                <td>Service Facility:</td>
+                <td><b>${entity.serviceFacility.name}</b></td>
+            </tr>
+            <tr>
+                <td>Well Status:</td>
+                <td><b>${wellStatus}</b></td>
+            </tr>
+        </table>
+        <table class="with-border">
+            <tr>
+                <th>Install Date</th>
+                <th>TRL</th>
+                <th>CRL</th>
+                <th>Ratio, %</th>
+            </tr>
+    <#list systems as system>
+    <tr>
+        <td>${system.dateInstall?date}</td>
+        <td>${system.install.targetRunLife!"-"}</td>
+        <td>${system.crl!"-"}</td>
+        <#assign ratio = ((system.crl/system.install.targetRunLife*100)!0)>
+        <#if ratio=0>
+            <#assign dotBgStyle = "grey-background">
+        <#elseif ratio lt 100>
+            <#assign dotBgStyle = "red-background">
+        <#else>
+            <#assign dotBgStyle = "green-background">
+        </#if>
+        <td>${ratio?int}<span class="dot ${dotBgStyle}"></span></td>
+    </tr>
+    </#list>
+        </table>
+    </body>
+</html>

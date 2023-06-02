@@ -6,11 +6,13 @@ import io.jmix.core.metamodel.annotation.JmixEntity
 import javax.persistence.*
 
 @JmixEntity
-@Table(name = "WEDB_OILFIELD",
-        indexes = [Index(name = "IDX_WEDB_OILFIELD_COUNTRY", columnList = "COUNTRY_ID")],
-        uniqueConstraints = [UniqueConstraint(name = "IDX_WEDB_OILFIELD_UNQ", columnNames = ["NAME"])])
+@Table(name = "WEDB_OILFIELD", indexes = [
+    Index(name = "IDX_WEDB_OILFIELD_COUNTRY", columnList = "COUNTRY_ID")
+], uniqueConstraints = [
+    UniqueConstraint(name = "IDX_WEDB_OILFIELD_UNQ", columnNames = ["NAME"])
+])
 @Entity(name = "wedb\$Oilfield")
-class Oilfield : BaseIntegerIdEntity() {
+open class Oilfield : BaseIntegerIdEntity() {
     @InstanceName
     @Column(name = "NAME")
     var name: String? = null

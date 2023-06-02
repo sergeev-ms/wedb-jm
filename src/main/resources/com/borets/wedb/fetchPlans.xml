@@ -15,18 +15,6 @@
         <property name="pad" fetchPlan="_instance_name"/>
         <property name="geologyFluid" fetchPlan="_local"/>
     </fetchPlan>
-    <fetchPlan class="com.borets.wedb.entity.Well" extends="_instance_name" name="well-forMap-info">
-        <property name="wellCoordinateLatitude"/>
-        <property name="wellCoordinateLongitude"/>
-        <property name="customer" fetchPlan="_instance_name"/>
-        <property name="oilfield" fetchPlan="_instance_name"/>
-        <property name="status"/>
-        <property name="geologyFluid" fetchPlan="_local"/>
-        <property name="country" fetchPlan="_instance_name">
-            <property name="code"/>
-        </property>
-        <property name="serviceFacility" fetchPlan="_local"/>
-    </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-browse-view">
         <property name="country" fetchPlan="_instance_name"/>
         <property name="typeAct"/>
