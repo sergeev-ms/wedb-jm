@@ -1,9 +1,11 @@
 @import "../hover/hover";
 @import "edit-screens";
 @import "calendar";
+@import "dashboard";
 
 @mixin hover-ext {
   @include hover;
   @include responsive-edit-screens;
   @include calendar;
+  @include main-dashboard;
 }

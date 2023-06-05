@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://schemas.haulmont.com/cuba/window.xsd" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        class="com.borets.wedb.screen.widgets.lastactivities.LastPullReasonsWidget"
-        >
-    <dsContext>
-        <collectionDatasource id="pullDs" class="com.borets.wedb.com.borets.wedb.entity.activities.ActivityPull" fetchPlan="activityPull-dash"
-                              maxResults="10" refreshMode="ALWAYS">
-            <query>
-                <![CDATA[select e
-                from wedb$ActivityPull e
-                order by e.dateAct desc, e.createTs desc]]>
-                <cuba:cubaFilter>
-                    <and>
-                        <c>e.country in :custom$countries</c>
-                        <c>e.state = :custom$state</c>
-                    </and>
-                </cuba:cubaFilter>
-            </query>
-        </collectionDatasource>
-    </dsContext>
-    <dialogMode height="600"
-                width="800"/>
+<fragment xmlns="http://jmix.io/schema/ui/fragment"
+          xmlns:c="http://jmix.io/schema/ui/jpql-condition">
+    <data>
+        <collection id="pullsDc" class="com.borets.wedb.entity.activities.ActivityPull"
+                    fetchPlan="activityPull-dash">
+            <loader id="pullsDl">
+                <query>
+                    select e
+                    from wedb$ActivityPull e
+                    order by e.dateAct desc, e.createdDate desc
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.country in :countries</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.state = :state</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
     <layout>
         <table height="100%" width="100%" showSelection="false" reorderingAllowed="false" sortable="false"
                columnHeaderVisible="false" stylename="color-table">
@@ -28,7 +31,6 @@
                 <column id="well.wellName" link="true"/>
                 <column id="pullReason"/>
             </columns>
-            <rows datasource="pullDs"/>
         </table>
     </layout>
-</window>
+</fragment>

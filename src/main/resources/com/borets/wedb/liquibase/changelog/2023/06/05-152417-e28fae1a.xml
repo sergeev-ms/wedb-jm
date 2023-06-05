@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="sergeev_ms">
+        <update tableName="DSHBRD_PERSISTENT_DASHBOARD">
+            <column name="DASHBOARD_MODEL" valueComputed="REPLACE(DASHBOARD_MODEL, 'com.haulmont.addon.dashboard.model.visualmodel.CssLayout', 'io.jmix.dashboards.model.visualmodel.CssLayout')"/>
+        </update>
+        <update tableName="DSHBRD_PERSISTENT_DASHBOARD">
+            <column name="DASHBOARD_MODEL" valueComputed="REPLACE(DASHBOARD_MODEL, 'com.haulmont.addon.dashboard.model.visualmodel.WidgetLayout', 'io.jmix.dashboards.model.visualmodel.WidgetLayout')"/>
+        </update>
+        <update tableName="DSHBRD_PERSISTENT_DASHBOARD">
+            <column name="DASHBOARD_MODEL" valueComputed="REPLACE(DASHBOARD_MODEL, 'com.haulmont.addon.dashboard.model.paramtypes.DateParameterValue', 'io.jmix.dashboards.model.parameter.type.DateParameterValue')"/>
+        </update>
+        <update tableName="DSHBRD_PERSISTENT_DASHBOARD">
+            <column name="DASHBOARD_MODEL" valueComputed="REPLACE(DASHBOARD_MODEL, 'com.haulmont.addon.dashboard.model.paramtypes.IntegerParameterValue', 'io.jmix.dashboards.model.parameter.type.IntegerParameterValue')"/>
+        </update>
+        <update tableName="DSHBRD_PERSISTENT_DASHBOARD">
+            <column name="DASHBOARD_MODEL" valueComputed="REPLACE(DASHBOARD_MODEL, 'com.haulmont.addon.dashboard.model.paramtypes.EntityParameterValue', 'io.jmix.dashboards.model.parameter.type.EntityParameterValue')"/>
+        </update>
+    </changeSet>
+    <changeSet id="2" author="sergeev_ms">
+        <update tableName="DSHBRD_PERSISTENT_DASHBOARD">
+            <column name="DASHBOARD_MODEL" valueComputed="REPLACE(DASHBOARD_MODEL, 'frameId', 'fragmentId')"/>
+        </update>
+    </changeSet>
+</databaseChangeLog>

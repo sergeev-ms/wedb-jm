@@ -160,6 +160,6 @@ open class MainScreen : Screen(), HasWorkArea {
     }
 
     private fun initCountryMultiField() {
-        countryMultiFiled.setValue(countriesDc.items)
+        countryMultiFiled.value = countriesDc.items
     }
 }

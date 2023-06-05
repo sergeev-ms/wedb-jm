@@ -1,17 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <screen-config xmlns="http://schemas.haulmont.com/cuba/screens.xsd">
     <screen id="wedb_MotorInstallsWidget"
-            template="com/borets/wedb/web/screens/widgets/motorinstalls/motor-installs-widget.xml"/>
-    <screen id="wedb_PumpInstallsWidget"
-            template="com/borets/wedb/web/screens/widgets/pumpinstalls/pump-installs-widget.xml"/>
+            template="com/borets/wedb/screen/widgets/motorinstalls/motor-installs-widget.xml"/>
     <screen id="wedb_AverageRunlifeWidget"
-            template="com/borets/wedb/web/screens/widgets/averagerunlife/average-runlife-widget.xml"/>
-    <screen id="wedb_LastPullReasonsWiget"
-            template="com/borets/wedb/web/screens/widgets/lastactivities/last-pull-reasons-widget.xml"/>
-    <screen id="wedb_WellAverageWidget"
-            template="com/borets/wedb/web/screens/widgets/wellaverage/well-average-widget.xml"/>
+            template="com/borets/wedb/screen/widgets/averagerunlife/average-runlife-widget.xml"/>
     <screen id="wedb_WellCasingsWidget"
-            template="com/borets/wedb/web/screens/widgets/wellcasings/well-casings-widget.xml"/>
+            template="com/borets/wedb/screen/widgets/wellcasings/well-casings-widget.xml"/>
     <screen id="wedb_WellStatusWidget"
-            template="com/borets/wedb/web/screens/widgets/wellstatus/well-status-widget.xml"/>
+            template="com/borets/wedb/screen/widgets/wellstatus/well-status-widget.xml"/>
 </screen-config>

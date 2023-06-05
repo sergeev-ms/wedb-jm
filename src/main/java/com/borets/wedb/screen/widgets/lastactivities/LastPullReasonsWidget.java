@@ -3,39 +3,37 @@ package com.borets.wedb.screen.widgets.lastactivities;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.activities.ActivityPull;
 import com.borets.wedb.entity.enums.ActivityStatus;
-import com.haulmont.cuba.gui.components.AbstractFrame;
-import com.haulmont.cuba.gui.data.CollectionDatasource;
-import io.jmix.core.common.util.ParamsMap;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
+import io.jmix.ui.model.CollectionLoader;
+import io.jmix.ui.screen.ScreenFragment;
+import io.jmix.ui.screen.Subscribe;
+import io.jmix.ui.screen.UiController;
+import io.jmix.ui.screen.UiDescriptor;
+import org.springframework.beans.factory.annotation.Autowired;
 
-import javax.inject.Inject;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 import static com.borets.wedb.screen.widgets.lastactivities.LastPullReasonsWidget.CAPTION;
 
 @DashboardWidget(name = CAPTION)
-public class LastPullReasonsWidget extends AbstractFrame {
+@UiController("wedb_LastPullReasonsWiget")
+@UiDescriptor("last-pull-reasons-widget.xml")
+public class LastPullReasonsWidget extends ScreenFragment {
     public static final String CAPTION = "LastPullReasons";
 
     @WidgetParam
     @WindowParam
     public List<CountryExt> countries;
 
-    @Inject
-    private CollectionDatasource<ActivityPull, UUID> pullDs;
+    @Autowired
+    private CollectionLoader<ActivityPull> pullsDl;
 
-    @Override
-    public void init(Map<String, Object> params) {
-        super.init(params);
-
-//        final Country parameter = countries.get(0);
-
-        pullDs.refresh(ParamsMap.of("countries", countries, "state", ActivityStatus.APPROVED));
-
-
+    @Subscribe
+    public void onAfterInit(AfterInitEvent event) {
+        pullsDl.setParameter("countries", countries);
+        pullsDl.setParameter("state", ActivityStatus.APPROVED);
+        pullsDl.load();
     }
 }

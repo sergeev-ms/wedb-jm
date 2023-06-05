@@ -33,17 +33,17 @@
                 <initialLayout spacing="true" margin="true">
                     <hbox spacing="true" expand="welcomeLabel" width="100%">
                         <label id="welcomeLabel" align="MIDDLE_LEFT" stylename="c-welcome-text"
-                               value="mainMsg://application.dashboardCaption"/>
+                               value="msg://application.dashboardCaption"/>
                         <hbox id="mainButtonsBoxDash" stylename="c-main-buttons" align="MIDDLE_LEFT">
                             <button id="refreshButtonDash" description="msg://newWindowBtnDescription"
                                     icon="REFRESH_ACTION" align="MIDDLE_LEFT" stylename="huge icon-only borderless"/>
-                            <button id="logoutButtonDash" description="mainMsg://logoutBtnDescription"
+                            <button id="logoutButtonDash" description="msg://logoutBtnDescription"
                                     icon="font-icon:POWER_OFF" align="MIDDLE_LEFT"
                                     stylename="huge icon-only borderless"/>
                         </hbox>
                     </hbox>
                     <vbox id="contentLayout" expand="mainDash" height="100%" spacing="true">
-                        <groupBox id="groupBoxLayout" caption="mainMsg://filter.groupBoxCaption" orientation="vertical"
+                        <groupBox id="groupBoxLayout" caption="msg://filter.groupBoxCaption" orientation="vertical"
                                   stylename="c-generic-filter" collapsable="true" spacing="true" collapsed="true">
                             <cssLayout id="conditionsLayout" width="100%" stylename="filter-conditions conditions-grid">
                                 <gridLayout spacing="true" width="100%">
@@ -52,7 +52,8 @@
                                         <row>
                                             <hbox spacing="true" expand="countryMultiFiled" width="100%">
                                                 <label value="msg://countryFieldLabel" align="TOP_LEFT" width="82px"/>
-                                                <tagPicker id="countryMultiFiled" optionsContainer="countriesDc"/>
+                                                <tagPicker id="countryMultiFiled" optionsContainer="countriesDc"
+                                                           requiredMessage="msg://countryMultiFiled.required"/>
                                             </hbox>
                                         </row>
                                     </rows>

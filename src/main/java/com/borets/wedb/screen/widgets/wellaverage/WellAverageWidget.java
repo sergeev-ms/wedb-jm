@@ -1,32 +1,36 @@
 package com.borets.wedb.screen.widgets.wellaverage;
 
 import com.borets.wedb.entity.CountryExt;
-import com.haulmont.cuba.core.global.DataManager;
-import com.haulmont.cuba.gui.components.AbstractFrame;
-import com.haulmont.cuba.gui.data.CollectionDatasource;
+import io.jmix.core.DataManager;
 import io.jmix.core.TimeSource;
 import io.jmix.core.entity.KeyValueEntity;
 import io.jmix.dashboardsui.annotation.DashboardWidget;
 import io.jmix.dashboardsui.annotation.WidgetParam;
 import io.jmix.ui.WindowParam;
+import io.jmix.ui.model.KeyValueCollectionContainer;
+import io.jmix.ui.screen.ScreenFragment;
+import io.jmix.ui.screen.Subscribe;
+import io.jmix.ui.screen.UiController;
+import io.jmix.ui.screen.UiDescriptor;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 import static com.borets.wedb.screen.widgets.wellaverage.WellAverageWidget.CAPTION;
 
 @DashboardWidget(name = CAPTION)
-public class WellAverageWidget extends AbstractFrame {
+@UiController("wedb_WellAverageWidget")
+@UiDescriptor("well-average-widget.xml")
+public class WellAverageWidget extends ScreenFragment {
     public static final String CAPTION = "WellAverage";
-
     @Inject
     private DataManager dataManager;
 
-    @Inject
-    private CollectionDatasource<KeyValueEntity, Object> averageDs;
+    @Autowired
+    private KeyValueCollectionContainer averageDc;
 
     @WidgetParam
     @WindowParam
@@ -36,10 +40,8 @@ public class WellAverageWidget extends AbstractFrame {
     @Inject
     private TimeSource timeSource;
 
-    @Override
-    public void init(Map<String, Object> params) {
-        super.init(params);
-
+    @Subscribe
+    public void onAfterInit(AfterInitEvent event) {
         initParams();
 
         processAveragePumps();
@@ -47,6 +49,7 @@ public class WellAverageWidget extends AbstractFrame {
         processAverageMotors();
         processAverageSettingDepth();
     }
+
 
     private void processAverageSettingDepth() {
         final KeyValueEntity kve = dataManager.loadValues(
@@ -61,7 +64,7 @@ public class WellAverageWidget extends AbstractFrame {
                 .properties("indicatorName", "value")
                 .one();
 
-        averageDs.addItem(kve);
+        averageDc.getMutableItems().add(kve);
     }
 
 
@@ -79,7 +82,7 @@ public class WellAverageWidget extends AbstractFrame {
         final KeyValueEntity kve = new KeyValueEntity();
         kve.setValue("indicatorName", "Motors on Well");
         kve.setValue("value", average);
-        averageDs.addItem(kve);
+        averageDc.getMutableItems().add(kve);
     }
 
     private void processAverageStages() {
@@ -93,7 +96,7 @@ public class WellAverageWidget extends AbstractFrame {
                 .parameter("endDate", today)
                 .properties("indicatorName", "value")
                 .one();
-        averageDs.addItem(kve);
+        averageDc.getMutableItems().add(kve);
     }
 
     private void processAveragePumps() {
@@ -111,7 +114,7 @@ public class WellAverageWidget extends AbstractFrame {
         final KeyValueEntity kve = new KeyValueEntity();
         kve.setValue("indicatorName", "Pumps on Well");
         kve.setValue("value", average);
-        averageDs.addItem(kve);
+        averageDc.getMutableItems().add(kve);
     }
 
     private void initParams() {

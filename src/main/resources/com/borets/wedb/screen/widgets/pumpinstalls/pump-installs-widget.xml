@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://schemas.haulmont.com/cuba/window.xsd" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
-        class="com.borets.wedb.screen.widgets.pumpinstalls.PumpInstallsWidget"
-        xmlns:chart="http://jmix.io/schema/ui/charts"
-        >
-    <dialogMode height="600"
-                width="800"/>
+<fragment xmlns="http://jmix.io/schema/ui/fragment"
+          xmlns:chart="http://jmix.io/schema/ui/charts">
     <layout>
         <chart:pieChart id="pumpQtyChart"
                         titleField="value"
@@ -18,4 +14,4 @@
             <chart:export position="TOP_RIGHT"/>
         </chart:pieChart>
     </layout>
-</window>
+</fragment>
