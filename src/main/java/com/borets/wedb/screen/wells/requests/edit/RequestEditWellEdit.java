@@ -4,11 +4,7 @@ import com.borets.wedb.entity.*;
 import com.borets.wedb.entity.enums.WellRemovalReason;
 import com.borets.wedb.screen.wells.ConvertGeoScreen;
 import com.haulmont.cuba.core.global.PersistenceHelper;
-import com.haulmont.cuba.security.global.UserSession;
-import io.jmix.core.DataManager;
-import io.jmix.core.FetchPlan;
-import io.jmix.core.Id;
-import io.jmix.core.QueryUtils;
+import io.jmix.core.*;
 import io.jmix.core.entity.EntityValues;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
@@ -21,6 +17,7 @@ import io.jmix.ui.model.CollectionPropertyContainer;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.screen.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import java.math.BigDecimal;
@@ -41,15 +38,13 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
     @Inject
     private Notifications notifications;
     @Inject
-    private UserSession userSession;
-    @Inject
     private ScreenBuilders screenBuilders;
     @Inject
     private DataContext dataContext;
     @Inject
     private DataManager dataManager;
-//    @Inject
-//    private BpmScreenHelper bpmScreenHelper;
+    @Autowired
+    private EntityStates entityStates;
 
     @Inject
     private InstanceLoader<RequestEditWell> wellDl;
@@ -58,8 +53,6 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
     @Inject
     private CollectionPropertyContainer<WellCasingDetail> casingDetailsDc;
 
-    //    @Inject
-//    private ProcActionsFragment procActionsFragment;
     @Inject
     private DateField<Date> removalDateField;
     @Inject
@@ -110,7 +103,7 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
 
     @Subscribe("wellToEditField")
     private void onWellToEditFieldValueChange(HasValue.ValueChangeEvent<Well> event) {
-        if (PersistenceHelper.isNew(getEditedEntity()) && event.getValue() != null)
+        if (entityStates.isNew(getEditedEntity()) && event.getValue() != null)
             onChangeWell(event.getValue());
     }
 

@@ -6,14 +6,12 @@ import com.borets.wedb.entity.Employee
 import com.borets.wedb.entity.WellGeologyFluid
 import com.borets.wedb.entity.enums.*
 import com.borets.wedb.entity.system.System
-import com.haulmont.cuba.core.global.UserSessionSource
 import io.jmix.core.DataManager
 import io.jmix.core.DeletePolicy
 import io.jmix.core.entity.annotation.OnDelete
 import io.jmix.core.metamodel.annotation.*
-import io.jmix.core.security.UserRepository
+import io.jmix.core.session.SessionData
 import io.jmix.core.validation.group.UiCrossFieldChecks
-import io.jmix.data.impl.lazyloading.NotInstantiatedList
 import java.math.BigDecimal
 import javax.persistence.*
 
@@ -106,8 +104,8 @@ open class ActivityInstall : Activity() {
         this.completion = completion?.id
     }
 
-    override fun initItem(userSessionSource: UserSessionSource, dataManager: DataManager, userRepository: UserRepository) {
-        super.initItem(userSessionSource, dataManager, userRepository)
+    override fun initItem(sessionData: SessionData, dataManager: DataManager) {
+        super.initItem(sessionData, dataManager)
         geologyFluid = dataManager.create(WellGeologyFluid::class.java).apply {
             this.setEnergySource(WellEnergySource.GRID)
             this.setFieldType(WellFieldType.LAND)

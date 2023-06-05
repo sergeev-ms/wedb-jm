@@ -1,15 +1,14 @@
 package com.borets.wedb.entity
 
+import com.borets.wedb.AppBeans
 import com.borets.wedb.entity.enums.WellRequestStatus
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents
-import com.haulmont.cuba.security.global.UserSession
 import io.jmix.core.DataManager
 import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.core.session.SessionData
 import javax.annotation.PostConstruct
 import javax.persistence.*
 
 @JmixEntity
-@PublishEntityChangedEvents
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @Table(name = "WEDB_WELL_REQUEST", indexes = [
     Index(name = "IDX_WEDB_WELL_COUNTRY", columnList = "COUNTRY_ID"),
@@ -43,16 +42,13 @@ open class RequestWell : WellSC() {
     @PostConstruct
     protected open fun init() {
         setRequestStatus(WellRequestStatus.EDITING)
-        val userSession = com.borets.wedb.AppBeans.getBean(UserSession::class.java)
-        author = userSession.user as User
-        val dataManager = com.borets.wedb.AppBeans.getBean(DataManager::class.java)
+        val sessionData = AppBeans.getBean(SessionData::class.java)
+        author = sessionData.getAttribute("author") as User
+        val dataManager = AppBeans.getBean(DataManager::class.java)
         dataManager.load(CountryExt::class.java)
                 .all()
                 .optional()
                 .ifPresent { country = it }
     }
 
-    companion object {
-        private const val serialVersionUID = 2158502708462888647L
-    }
 }

@@ -9,8 +9,6 @@ import com.borets.wedb.entity.enums.ActivityType
 import com.borets.wedb.entity.enums.ContractType
 import com.borets.wedb.entity.system.System
 import com.haulmont.cuba.core.entity.FileDescriptor
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents
-import com.haulmont.cuba.core.global.UserSessionSource
 import io.jmix.core.*
 import io.jmix.core.annotation.DeletedBy
 import io.jmix.core.annotation.DeletedDate
@@ -21,7 +19,7 @@ import io.jmix.core.metamodel.annotation.DependsOnProperties
 import io.jmix.core.metamodel.annotation.InstanceName
 import io.jmix.core.metamodel.annotation.JmixEntity
 import io.jmix.core.metamodel.datatype.DatatypeFormatter
-import io.jmix.core.security.UserRepository
+import io.jmix.core.session.SessionData
 import io.jmix.core.validation.group.UiCrossFieldChecks
 import io.jmix.data.impl.lazyloading.NotInstantiatedList
 import org.springframework.data.annotation.CreatedBy
@@ -36,7 +34,6 @@ import javax.persistence.Id
 
 @JmixEntity
 @CheckActivityDate(groups = [UiCrossFieldChecks::class])
-@PublishEntityChangedEvents
 @Inheritance(strategy = InheritanceType.JOINED)
 @Table(name = "WEDB_ACTIVITY", indexes = [
     Index(name = "IDX_WEDB_ACTIVITY_AUTHOR", columnList = "AUTHOR_ID"),
@@ -188,37 +185,34 @@ abstract class Activity {
     @Temporal(TemporalType.TIMESTAMP)
     var deletedDate: Date? = null
 
-    @get:InstanceName
-    @get:DependsOnProperties("numberAct", "dateAct")
-    val namePattern: String
-        get() {
-            val messageTools = AppBeans.getBean(MessageTools::class.java)
-            val metadata = AppBeans.getBean(Metadata::class.java)
-            val formatter = AppBeans.getBean(DatatypeFormatter::class.java)
-            val entityStates = AppBeans.getBean(EntityStates::class.java)
-            val isNew = entityStates.isNew(this)
-            val namePattern: String
-            val instanceName: String
-            if (isNew) {
-                val message = messageTools.getEntityCaption(metadata.getClass(this.javaClass))
-                namePattern = "New %s"
-                instanceName = String.format(namePattern, message)
-            } else {
-                namePattern = "%s on %s"
-                instanceName = String.format(namePattern, numberAct, formatter.formatDate(dateAct))
-            }
-            return instanceName
+    @InstanceName
+    @DependsOnProperties("numberAct", "dateAct")
+    fun getNamePattern(): String {
+        val messageTools = AppBeans.getBean(MessageTools::class.java)
+        val metadata = AppBeans.getBean(Metadata::class.java)
+        val formatter = AppBeans.getBean(DatatypeFormatter::class.java)
+        val entityStates = AppBeans.getBean(EntityStates::class.java)
+        val isNew = entityStates.isNew(this)
+        val namePattern: String
+        val instanceName: String
+        if (isNew) {
+            val message = messageTools.getEntityCaption(metadata.getClass(this.javaClass))
+            namePattern = "New %s"
+            instanceName = String.format(namePattern, message)
+        } else {
+            namePattern = "%s on %s"
+            instanceName = String.format(namePattern, numberAct, formatter.formatDate(dateAct))
         }
+        return instanceName
+    }
 
     @PostConstruct
-    protected open fun initItem(userSessionSource: UserSessionSource, dataManager: DataManager, userRepository: UserRepository) {
-        val userSession = userSessionSource.userSession
-        val user = userRepository.loadUserByUsername(userSession.user.username)
-        author = user as User
+    protected open fun initItem(sessionData: SessionData, dataManager: DataManager) {
+        author = sessionData.getAttribute("author") as User
         dataManager.load(CountryExt::class.java)
                 .all()
                 .optional()
-                .ifPresent { country: CountryExt? -> this.country = country }
+                .ifPresent { this.country = it }
         setState(ActivityStatus.EDITING)
         setTypeAct(getActivityType())
     }
@@ -230,8 +224,4 @@ abstract class Activity {
     }
 
     fun getState(): ActivityStatus? = state?.let { ActivityStatus.fromId(it) }
-
-    companion object {
-        private const val serialVersionUID = 6528845364507708044L
-    }
 }

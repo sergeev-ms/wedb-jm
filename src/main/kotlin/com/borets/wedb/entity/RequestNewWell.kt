@@ -23,8 +23,4 @@ class RequestNewWell : RequestWell() {
     fun getInstanceName(): String {
         return "$wellName ($wellID)"
     }
-
-    companion object {
-        private const val serialVersionUID = 8299555089958916703L
-    }
 }

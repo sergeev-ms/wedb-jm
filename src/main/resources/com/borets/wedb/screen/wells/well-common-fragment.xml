@@ -45,25 +45,25 @@
                             <textField id="wellIdTextField" property="wellID" required="true" width="100%"/>
                             <maskedField id="wellIdMaskedField" mask="##-###-#####-####" property="wellID"
                                          required="true" visible="false" width="100%" valueMode="masked"/>
-                            <entityComboBox id="countryField" property="country" required="true" width="100%">
+                            <entityPicker id="countryField" property="country" required="true" width="100%">
                                 <actions>
                                     <action id="lookup" type="entity_lookup"/>
                                     <action id="clear" type="entity_clear"/>
                                 </actions>
-                            </entityComboBox>
-                            <entityComboBox id="customerField" property="customer" required="true" width="100%">
+                            </entityPicker>
+                            <entityPicker id="customerField" property="customer" required="true" width="100%">
                                 <actions>
                                     <action id="lookup" type="entity_lookup"/>
                                     <action id="clear" type="entity_clear"/>
                                 </actions>
-                            </entityComboBox>
-                            <entityComboBox id="serviceFacilityField" property="serviceFacility" required="true"
+                            </entityPicker>
+                            <entityPicker id="serviceFacilityField" property="serviceFacility" required="true"
                                          width="100%">
                                 <actions>
                                     <action id="lookup" type="entity_lookup"/>
                                     <action id="clear" type="entity_clear"/>
                                 </actions>
-                            </entityComboBox>
+                            </entityPicker>
                             <entityComboBox id="areaField" property="area" optionsContainer="areasDc" required="true"
                                                width="100%">
                                 <actions>

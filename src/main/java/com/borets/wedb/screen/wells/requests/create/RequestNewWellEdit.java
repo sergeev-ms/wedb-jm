@@ -6,8 +6,8 @@ import com.borets.wedb.helper.WellDwhExcelHelper;
 import com.borets.wedb.screen.wells.ConvertGeoScreen;
 import com.haulmont.chile.core.datatypes.Datatypes;
 import com.haulmont.cuba.core.global.PersistenceHelper;
-import com.haulmont.cuba.security.global.UserSession;
 import io.jmix.core.DataManager;
+import io.jmix.core.EntityStates;
 import io.jmix.core.metamodel.datatype.Datatype;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
@@ -18,6 +18,7 @@ import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.screen.*;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
 import javax.persistence.EntityManager;
@@ -42,21 +43,13 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
     @Inject
     private ScreenBuilders screenBuilders;
     @Inject
-    private UserSession userSession;
-    @Inject
     private Logger log;
     @Inject
     private DataManager dataManager;
-//    @Inject
-//    private BpmScreenHelper bpmScreenHelper;
-
-    @PersistenceContext
-    private EntityManager entityManager;
-
+    @Autowired
+    private EntityStates entityStates;
     @Inject
     private InstanceLoader<RequestNewWell> wellDl;
-//    @Inject
-//    private ProcActionsFragment procActionsFragment;
 
     @Subscribe
     public void onAfterInit(AfterInitEvent event) {
@@ -83,7 +76,7 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
 
     @Subscribe("commonFragment.wellIdMaskedField")
     private void onWellIdMaskedFieldValueChange(HasValue.ValueChangeEvent<User> event) {
-        if (!PersistenceHelper.isNew(getEditedEntity()))
+        if (!entityStates.isNew(getEditedEntity()))
             return;
         if (event.getValue() == null || !"USA".equals(getEditedEntity().getCountry().getCode()))
             return;
@@ -166,7 +159,7 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
 
     @Subscribe("commonFragment.countryField")
     private void onCountryFieldValueChange(EntityPicker.ValueChangeEvent<CountryExt> event) {
-        if (PersistenceHelper.isNew(getEditedEntity()))
+        if (entityStates.isNew(getEditedEntity()))
             initDefaultValues();
 //        initProcActionFrame();
     }
@@ -175,7 +168,7 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
         final String code = getEditedEntity().getCountry().getCode();
 
         switch (code) {
-            case "OMN": {
+            case "OMN" -> {
                 getEditedEntity().setCustomer(dataManager.load(Customer.class)
                         .id(UUID.fromString("a36a9df1-e607-5fce-6d15-4865c6e40456"))
                         .one());
@@ -187,15 +180,13 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
                 getEditedEntity().getGeologyFluid().setGeometry(WellGeometry.HORIZONTAL);
                 getEditedEntity().getGeologyFluid().setEnergySource(WellEnergySource.GRID);
             }
-            break;
-            case "USA": {
+            case "USA" -> {
                 getEditedEntity().setServiceFacility(dataManager.load(ServiceFacility.class)
                         .id(UUID.fromString("6797bef1-c244-8b00-8c12-ad5157091210"))
                         .one());
                 getEditedEntity().getGeologyFluid().setEnergySource(WellEnergySource.GRID);
             }
-            break;
-            case "KWT": {
+            case "KWT" -> {
                 getEditedEntity().setServiceFacility(dataManager.load(ServiceFacility.class)
                         .id(UUID.fromString("16de8ead-3921-bef6-c261-8ded2ce2265f"))
                         .one());
@@ -205,7 +196,6 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
 
                 getEditedEntity().getGeologyFluid().setFieldType(WellFieldType.LAND);
             }
-            break;
         }
     }
 

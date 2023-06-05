@@ -21,8 +21,4 @@ class RequestEditWell : RequestWell() {
     fun getInstanceName(): String {
         return "$wellName ($wellID)"
     }
-
-    companion object {
-        private const val serialVersionUID = -5505624343736730146L
-    }
 }

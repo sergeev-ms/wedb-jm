@@ -43,8 +43,7 @@
                 <column id="oilfield"/>
                 <column id="customer"/>
                 <column id="author"/>
-                <column id="createTs"
-                        caption="msg://createTs"/>
+                <column id="createdDate" caption="msg://createTs"/>
             </columns>
             <simplePagination/>
             <buttonsPanel id="buttonsPanel"
