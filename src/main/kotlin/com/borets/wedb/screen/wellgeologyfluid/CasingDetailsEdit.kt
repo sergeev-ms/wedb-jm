@@ -7,10 +7,10 @@ import com.borets.wedb.entity.WellTubingDetail
 import com.borets.wedb.entity.enums.WellCasingSize
 import com.borets.wedb.entity.enums.WellCasingWeight
 import com.borets.wedb.entity.enums.WellTubeSize
-import com.haulmont.chile.core.datatypes.DatatypeRegistry
 import com.haulmont.cuba.gui.components.*
 import io.jmix.core.LoadContext
 import io.jmix.core.metamodel.datatype.Datatype
+import io.jmix.core.metamodel.datatype.DatatypeRegistry
 import io.jmix.ui.UiComponents
 import io.jmix.ui.action.Action
 import io.jmix.ui.action.BaseAction
@@ -66,7 +66,8 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
     }
 
     @Install(to = "wellGeologyFluidDl", target = Target.DATA_LOADER)
-    private fun wellGeologyFluidDlLoadDelegate(loadContext: LoadContext<WellGeologyFluid>): WellGeologyFluid {
+    private fun wellGeologyFluidDlLoadDelegate(@Suppress("UNUSED_PARAMETER") loadContext:
+                                                   LoadContext<WellGeologyFluid>): WellGeologyFluid {
         return geologyFluid
     }
 
@@ -107,11 +108,10 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "casingDetailTable.casingSize", subject = "columnGenerator")
     private fun casingDetailTableCasingSizeColumnGenerator(wellCasingDetail: WellCasingDetail): Component {
-        return uiComponents.create(LookupField::class.java).apply {
+        return uiComponents.create(ComboBox.of(WellCasingSize::class.java)).apply {
             this.setWidthFull()
             this.isRequired = true
-            @Suppress("UNCHECKED_CAST")
-            (this as ComboBox<WellCasingSize>).setOptionsEnum(WellCasingSize::class.java)
+            this.setOptionsEnum(WellCasingSize::class.java)
             this.valueSource =
                 ContainerValueSource(casingDetailTable.getInstanceContainer(wellCasingDetail), "casingSize")
         }
@@ -119,11 +119,10 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "casingDetailTable.casingWeight", subject = "columnGenerator")
     private fun casingDetailTableCasingWeightColumnGenerator(wellCasingDetail: WellCasingDetail): Component {
-        return uiComponents.create(LookupField::class.java).apply {
+        return uiComponents.create(ComboBox.of(WellCasingWeight::class.java)).apply {
             this.setWidthFull()
             this.isRequired = true
-            @Suppress("UNCHECKED_CAST")
-            (this as ComboBox<WellCasingWeight>).setOptionsEnum(WellCasingWeight::class.java)
+            this.setOptionsEnum(WellCasingWeight::class.java)
             this.valueSource =
                 ContainerValueSource(casingDetailTable.getInstanceContainer(wellCasingDetail), "casingWeight")
         }
@@ -131,11 +130,12 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "casingDetailTable.casingLength", subject = "columnGenerator")
     private fun casingDetailTableCasingLengthColumnGenerator(wellCasingDetail: WellCasingDetail): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(TextField.TYPE_BIGDECIMAL).apply {
             this.setWidthFull()
             this.isRequired = true
-            this.datatype = datatypeRegistry.get(Length.NAME) as Datatype<BigDecimal>
+            val lengthDatatype = datatypeRegistry.get(Length::class.java)
+            @Suppress("UNCHECKED_CAST")
+            this.datatype = lengthDatatype as Datatype<BigDecimal>
             this.valueSource =
                 ContainerValueSource(casingDetailTable.getInstanceContainer(wellCasingDetail), "casingLength")
         }
@@ -165,7 +165,6 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "tubingDetailTable.order", subject = "columnGenerator")
     private fun tubingDetailTableOrderColumnGenerator(wellTubingDetail: WellTubingDetail): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(Label.TYPE_INTEGER).apply {
             this.setWidthFull()
             this.valueSource = ContainerValueSource(tubingDetailTable.getInstanceContainer(wellTubingDetail), "order")
@@ -174,11 +173,10 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "tubingDetailTable.tubeSize", subject = "columnGenerator")
     private fun tubingDetailTableTubeSizeColumnGenerator(wellTubingDetail: WellTubingDetail): Component {
-        return uiComponents.create(LookupField::class.java).apply {
+        return uiComponents.create(ComboBox.of(WellTubeSize::class.java)).apply {
             this.setWidthFull()
             this.isRequired = true
-            @Suppress("UNCHECKED_CAST")
-            (this as ComboBox<WellTubeSize>).setOptionsEnum(WellTubeSize::class.java)
+            this.setOptionsEnum(WellTubeSize::class.java)
             this.valueSource =
                 ContainerValueSource(tubingDetailTable.getInstanceContainer(wellTubingDetail), "tubeSize")
         }
@@ -186,10 +184,10 @@ class CasingDetailsEdit : StandardEditor<WellGeologyFluid>() {
 
     @Install(to = "tubingDetailTable.tubeLength", subject = "columnGenerator")
     private fun tubingDetailTableTubeLengthColumnGenerator(wellTubingDetail: WellTubingDetail): Component {
-        @Suppress("UnstableApiUsage")
         return uiComponents.create(TextField.TYPE_BIGDECIMAL).apply {
             this.setWidthFull()
             this.isRequired = true
+            @Suppress("UNCHECKED_CAST")
             this.datatype = datatypeRegistry.get(Length.NAME) as Datatype<BigDecimal>
             this.valueSource =
                 ContainerValueSource(tubingDetailTable.getInstanceContainer(wellTubingDetail), "tubeLength")

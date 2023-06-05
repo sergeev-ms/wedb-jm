@@ -54,7 +54,7 @@ class WellMapScreen : Screen() {
     }
 
     @Install(to = "map.sfLayer", subject = "styleProvider")
-    private fun sfLayerStyleProvider(serviceFacility: ServiceFacility): GeometryStyle {
+    private fun sfLayerStyleProvider(@Suppress("UNUSED_PARAMETER") serviceFacility: ServiceFacility): GeometryStyle {
         return geometryStyles.point()
                 .withFontIcon(JmixIcon.WRENCH)
                 .setIconTextFillColor(Color.BLUE.value)

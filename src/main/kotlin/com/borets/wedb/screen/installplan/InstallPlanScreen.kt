@@ -1,10 +1,8 @@
 package com.borets.wedb.screen.installplan
 
 import com.borets.wedb.entity.InstallPlan
-import com.borets.wedb.screen.installplan.InstallPlanBrowse
-import com.haulmont.cuba.core.global.DataManager
 import com.haulmont.cuba.gui.screen.*
-import com.haulmont.cuba.security.global.UserSession
+import io.jmix.core.DataManager
 import io.jmix.ui.ScreenBuilders
 import io.jmix.ui.UiComponents
 import io.jmix.ui.action.BaseAction
@@ -25,13 +23,8 @@ import javax.inject.Inject
 class InstallPlanScreen : Screen() {
     @Inject
     private lateinit var dataManager: DataManager
-
     @Inject
     private lateinit var screenBuilders: ScreenBuilders
-
-    @Inject
-    private lateinit var userSession: UserSession
-
     @Inject
     private lateinit var uiComponents: UiComponents
 
@@ -43,7 +36,7 @@ class InstallPlanScreen : Screen() {
 
     @Subscribe
     private fun onInit(@Suppress("UNUSED_PARAMETER") event: InitEvent) {
-        sdf = SimpleDateFormat("MMMM yyyy", userSession.locale)
+        sdf = SimpleDateFormat("MMMM yyyy")
 
         calendarHolders.addAll(
             listOf(
@@ -118,7 +111,7 @@ class InstallPlanScreen : Screen() {
                     ChronoUnit.MILLIS.between(installPlan.startDate!!.toInstant(), installPlan.endDate!!.toInstant())
                 installPlan.startDate = it.newStart
                 installPlan.endDate = Date(it.newStart!!.time + between)
-                dataManager.commit(installPlan)
+                dataManager.save(installPlan)
                 installPlanDc.replaceItem(installPlan)
 
             }

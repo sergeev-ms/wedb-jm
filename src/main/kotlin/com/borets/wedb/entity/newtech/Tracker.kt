@@ -7,12 +7,12 @@ import com.borets.wedb.entity.User
 import com.borets.wedb.entity.ft.FieldTrial
 import com.borets.wedb.entity.units.Unit
 import com.haulmont.cuba.core.entity.StandardEntity
-import com.haulmont.cuba.core.global.UserSessionSource
 import io.jmix.core.*
 import io.jmix.core.metamodel.annotation.DependsOnProperties
 import io.jmix.core.metamodel.annotation.InstanceName
 import io.jmix.core.metamodel.annotation.JmixEntity
 import io.jmix.core.metamodel.annotation.JmixProperty
+import io.jmix.core.session.SessionData
 import io.jmix.data.DdlGeneration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -184,15 +184,12 @@ open class Tracker : StandardEntity() {
         this.status = status?.id
     }
     @PostConstruct
-    fun postConstruct(dataManager: DataManager, userSessionSource: UserSessionSource) {
+    fun postConstruct(dataManager: DataManager, sessionData: SessionData) {
         dataManager.load(CountryExt::class.java)
                 .all()
                 .optional()
-                .ifPresent { country: CountryExt? -> this.country = country }
-        if (userSessionSource.checkCurrentUserSession()) {
-            val user = userSessionSource.userSession.user as User
-            author = user
-        }
+                .ifPresent { this.country = it }
+        author = sessionData.getAttribute("author") as User
     }
 
     companion object {

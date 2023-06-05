@@ -285,13 +285,12 @@ class FieldTrialEdit : StandardEditor<FieldTrial>() {
 
     @Install(to = "trialResultsTable.isSucceedColumn", subject = "columnGenerator")
     private fun trialResultsTableIsSucceedColumnGenerator(event: DataGrid.ColumnGeneratorEvent<TrialResultDetail>): Component {
-        return uiComponents.create(LookupField::class.java).apply {
+        return uiComponents.create(ComboBox.of(Boolean::class.java)).apply {
             this.setWidth("100px")
-            val options: Map<String, Boolean> = mapOf(Pair("Succeed", true), Pair("Failed", false))
-            this.setOptionsMap(options as Map<String, Nothing>)
+            this.setOptionsMap(mapOf("Succeed" to true, "Failed" to false))
             this.value = event.item.isSucceed
             this.addValueChangeListener {
-                event.item.isSucceed = it.value as Boolean?
+                event.item.isSucceed = it.value
                 trialResultTextAreaMap[event.item]?.apply {
                     trialResultsTable.repaint()
                 }

@@ -105,7 +105,7 @@ abstract class Unit : StandardEntity() {
         if (getUnitType() != null) {
             val messages = AppBeans.getBean(Messages::class.java)
             val joiner = StringJoiner(" - ")
-            joiner.add(messages.getMessage(getUnitType()))
+            joiner.add(messages.getMessage(getUnitType()!!))
             if (additionalType != null) {
                 joiner.add(additionalType!!.name)
             }

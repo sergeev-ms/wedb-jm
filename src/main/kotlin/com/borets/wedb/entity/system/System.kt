@@ -4,7 +4,6 @@ import com.borets.wedb.entity.*
 import com.borets.wedb.entity.activities.*
 import com.borets.wedb.entity.enums.*
 import com.haulmont.cuba.core.entity.StandardEntity
-import com.haulmont.cuba.core.entity.annotation.PublishEntityChangedEvents
 import io.jmix.core.DeletePolicy
 import io.jmix.core.entity.annotation.Listeners
 import io.jmix.core.entity.annotation.OnDelete
@@ -15,7 +14,6 @@ import javax.annotation.PostConstruct
 import javax.persistence.*
 
 @JmixEntity
-@PublishEntityChangedEvents
 @Listeners("wedb_SystemEntityListener")
 @Table(name = "WEDB_SYSTEM", indexes = [
     Index(name = "IDX_WEDB_SYSTEM_COUNTRY", columnList = "COUNTRY_ID"),

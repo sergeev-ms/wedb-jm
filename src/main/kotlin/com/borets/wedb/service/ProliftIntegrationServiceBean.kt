@@ -4,7 +4,7 @@ import com.borets.wedb.entity.prolift.ProliftCase
 import com.borets.wedb.entity.prolift.ProliftEquipment
 import com.borets.wedb.entity.prolift.ProliftProject
 import com.borets.wedb.prolift.worker.ProliftIntegrationWorker
-import com.haulmont.cuba.core.global.DataManager
+import io.jmix.core.DataManager
 import org.springframework.stereotype.Service
 import javax.inject.Inject
 
