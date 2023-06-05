@@ -378,7 +378,9 @@
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitBoltIntake" extends="_local" name="unit-edit-view">
-        <property name="country" fetchPlan="_instance_name"/>
+        <property name="country" fetchPlan="_instance_name">
+            <property name="code"/>
+        </property>
         <property name="partNumber" fetchPlan="_instance_name"/>
         <property name="manufacturer" fetchPlan="_instance_name"/>
         <property name="activityLog" fetchPlan="activityLog-with-lookups"/>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://com.borets.wedb.screen.units/editorCaption" focusComponent="form">
+    <data>
+        <instance id="unitDc" class="com.borets.wedb.entity.units.Unit">
+            <loader id="unitDl"/>
+            <collection id="activityLogsDc" property="activityLog"/>
+        </instance>
+        <collection id="manufacturersDc" class="com.borets.wedb.entity.Manufacturer">
+            <loader id="manufacturersDl">
+                <query><![CDATA[select e from wedb$Manufacturer e]]></query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="600" width="800"/>
+    <layout expand="editActions" spacing="true" maxWidth="1280px" minWidth="800px">
+        <label id="windowCaption" stylename="h3 bold"/>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab" caption="msg://com.borets.wedb.screen.units.unit/mainTab" margin="true,false,false,false"
+                 spacing="true">
+                <scrollBox id="scrollBox" spacing="true" height="100%">
+                    <flowBox spacing="true">
+                        <groupBox id="commonGb" spacing="true" width="600px">
+                            <scrollBox spacing="true">
+                                <form id="form" dataContainer="unitDc" width="100%" childrenCaptionWidth="120px">
+                                    <column width="100%">
+                                        <entityComboBox id="manufacturerField" property="manufacturer" required="true"
+                                                        optionsContainer="manufacturersDc" width="100%"/>
+                                        <radioButtonGroup id="rbGroup" orientation="horizontal"
+                                                          contextHelpText="msg://rbGroupContextHelpText"/>
+                                        <entitySuggestionField id="partNumberField" dataContainer="unitDc"
+                                                               minSearchStringLength="5"
+                                                               property="partNumber" width="100%" required="true">
+                                            <actions>
+                                                <action id="lookup" type="entity_lookup"/>
+                                                <action id="open" type="entity_open"/>
+                                                <action id="clear" type="entity_clear"/>
+                                            </actions>
+                                        </entitySuggestionField>
+                                        <textField id="partNumberStringField" property="partNumberString"/>
+                                        <textField id="partDescriptionField" property="partDescription" required="true"
+                                                   width="100%"/>
+                                        <textField id="serialNumberField" property="serialNumber" required="true"
+                                                   width="100%"/>
+                                        <textField id="ownField" property="own" required="true" width="100%"
+                                                   editable="false" stylename="borderless"/>
+                                        <textField id="unitConditionField" property="unitCondition" required="true"
+                                                   width="100%"
+                                                   editable="false" stylename="borderless"/>
+                                        <textField id="statusField" property="status" editable="false" width="100%"
+                                                   stylename="borderless"/>
+                                        <entityPicker id="countryField" property="country" required="true"
+                                                      editable="false" width="100%">
+                                            <actions>
+                                                <action id="lookup" type="entity_lookup"/>
+                                                <action id="clear" type="entity_clear"/>
+                                            </actions>
+                                        </entityPicker>
+                                        <textField id="runlifeField" property="runlife" editable="false" width="100%"
+                                                   stylename="borderless"/>
+                                    </column>
+                                </form>
+                            </scrollBox>
+                        </groupBox>
+                        <groupBox id="paramsGb" width="AUTO" visible="false">
+                            <form dataContainer="unitDc" width="200px"/>
+                        </groupBox>
+                    </flowBox>
+                </scrollBox>
+            </tab>
+            <tab id="activityLogTab" caption="msg://com.borets.wedb.screen.units.unit/activityLogTab"
+                 margin="true,false,false,false" spacing="true" expand="alScroll">
+                <scrollBox id="alScroll" contentMinHeight="300px">
+                    <fragment id="activityLogFragment" screen="wedb_ActivityLogFragment"/>
+                </scrollBox>
+            </tab>
+        </tabSheet>
+        <hbox id="editActions" spacing="true">
+            <button action="windowCommitAndClose"/>
+            <button action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

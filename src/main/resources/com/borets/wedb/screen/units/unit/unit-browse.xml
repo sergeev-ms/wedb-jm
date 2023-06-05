@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        caption="msg://browseCaption"
+        focusComponent="unitsTable">
+    <data readOnly="true">
+        <collection id="unitsDc"
+                    class="com.borets.wedb.entity.units.Unit"
+                    fetchPlan="unit-browse-view">
+            <loader id="unitsDl">
+                <query><![CDATA[select e from wedb$Unit e order by e.createTs desc]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
+    <layout expand="unitsTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="unitsTable" dataLoader="unitsDl">
+            <properties include=".*"/>
+        </cuba:cubaFilter>
+        <groupTable id="unitsTable" width="100%" dataContainer="unitsDc">
+            <actions>
+                <action id="create" type="create" enable="false" visible="false"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+                <action id="usage" trackSelection="true" enable="true" caption="Show Usages"/>
+                <action id="newTrackingAction" trackSelection="true" caption="msg://com.borets.wedb.screen.units/newTrackingAction"/>
+<!--                <action id="openInInspector" type="openInEntityInspector"/>-->
+<!--                <action id="attachmentsAction" type="openAttachmentList"/>-->
+            </actions>
+            <columns>
+                <column id="unitType"/>
+                <column id="serialNumber"/>
+                <column id="partNumber.wtPartNumber"/>
+                <column id="partDescription"/>
+                <column id="status"/>
+                <column id="country" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel" alwaysVisible="true">
+                <popupButton id="createNewBtn" caption="msg://Unit.createBtn" icon="ADD_ACTION">
+                    <actions>
+                        <action id="newCableBtn" caption="msg://Unit.newCableBtn"/>
+                        <action id="newMleBtn" caption="msg://Unit.newMleBtn"/>
+                        <action id="newBoltOnDhBtn" caption="msg://Unit.newBoltOnDhBtn"/>
+                        <action id="newPumpBtn" caption="msg://Unit.newPumpBtn"/>
+                        <action id="newGSBtn" caption="msg://Unit.newGSBtn"/>
+                        <action id="newGHBtn" caption="msg://Unit.newGHBtn"/>
+                        <action id="newGCBtn" caption="msg://Unit.newGCBtn"/>
+                        <action id="newBoltOnIntakeBtn" caption="msg://Unit.newBoltOnIntakeBtn"/>
+                        <action id="newMotorSealBtn" caption="msg://Unit.newMotorSealBtn"/>
+                        <action id="newMotorBtn" caption="msg://Unit.newMotorBtn"/>
+                        <action id="newSensorBtn" caption="msg://Unit.newSensorBtn"/>
+                        <action id="newDriveBtn" caption="msg://Unit.newDriveBtn"/>
+                    </actions>
+                </popupButton>
+                <button id="createBtn" action="unitsTable.create"/>
+                <button id="editBtn" action="unitsTable.edit"/>
+                <button id="removeBtn" action="unitsTable.remove"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

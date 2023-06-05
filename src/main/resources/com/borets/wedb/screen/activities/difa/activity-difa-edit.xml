@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:ext="http://jmix.io/schema/ui/window-ext"
+        extends="/com/borets/wedb/screen/activities/activity/edit/activity-edit.xml"
+        caption="msg://editorCaption">
+    <data>
+        <instance id="activityDc" class="com.borets.wedb.entity.activities.ActivityDIFA"
+                  fetchPlan="activity-edit-view"/>
+        <collection id="ffUnitDc" class="com.borets.wedb.entity.DifaFfUnit" fetchPlan="_instance_name">
+            <loader id="ffUnitDl">
+                <query><![CDATA[select e from wedb$DifaFfUnit e order by e.name]]></query>
+            </loader>
+        </collection>
+        <collection id="rootCausesDc" class="com.borets.wedb.entity.DifaRootCause" fetchPlan="_instance_name">
+            <loader id="rootCausesDl">
+                <query><![CDATA[select e from wedb$DifaRootCause e order by e.name]]></query>
+            </loader>
+        </collection>
+        <collection id="immediateCausesDc" class="com.borets.wedb.entity.DifaImmediateCause" fetchPlan="_instance_name">
+            <loader id="immediateCausesDl">
+                <query><![CDATA[select e from wedb$DifaImmediateCause e order by e.name]]></query>
+            </loader>
+        </collection>
+        <collection id="failureGroupsDc" class="com.borets.wedb.entity.DifaFailureGroup" fetchPlan="_instance_name">
+            <loader id="failureGroupsDl">
+                <query><![CDATA[select e from wedb$DifaFailureGroup e order by e.name]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator/>
+    </facets>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab">
+                <hbox>
+                    <vbox id="leftContainer">
+                        <cssLayout responsive="true" width="100%"
+                                   stylename="responsive-container-two-column-difa">
+                            <cssLayout stylename="group-panel">
+                                <groupBox caption="msg://ffUnit" spacing="true" width="100%">
+                                    <cssLayout stylename="margin" width="100%">
+                                        <form dataContainer="activityDc" width="100%">
+                                            <column width="94%" childrenCaptionWidth="115px">
+                                                <entityComboBox id="ffUnitField" property="ffUnit"
+                                                          optionsContainer="ffUnitDc"/>
+                                                <entityComboBox id="failureGroupField" property="failureGroup" required="true"
+                                                          optionsContainer="failureGroupsDc"/>
+                                                <entityComboBox id="immediateCauseField" property="immediateCause"
+                                                          required="true"
+                                                          optionsContainer="immediateCausesDc"/>
+                                                <entityComboBox id="rootCauseField" property="rootCause" required="true"
+                                                          optionsContainer="rootCausesDc"/>
+                                                <comboBox id="responsiblePartyField" property="responsibleParty"
+                                                          required="true"/>
+                                            </column>
+                                        </form>
+                                    </cssLayout>
+                                </groupBox>
+                            </cssLayout>
+                            <cssLayout stylename="group-panel margin">
+                                <groupBox caption="msg://difaDetailsGb" spacing="true" width="100%">
+                                    <form dataContainer="activityDc" childrenCaptionWidth="125px" width="100%">
+                                        <hbox caption="msg://ehsNumber" spacing="true" width="100%">
+                                            <maskedField id="ehsNumberField" dataContainer="activityDc" width="100%"
+                                                         property="ehsNumber" mask="QE-####-####" valueMode="masked"/>
+                                            <linkButton id="ehsSearchBtn" caption="msg://ehsSearchBtn" icon="SEARCH"
+                                                        width="125px"
+                                                        align="TOP_LEFT"/>
+                                        </hbox>
+                                    </form>
+                                </groupBox>
+                            </cssLayout>
+                        </cssLayout>
+                    </vbox>
+                </hbox>
+            </tab>
+            <tab ext:index="1" id="failedUnitTab" caption="msg://failedUnitTab.caption" icon="LIST_OL">
+                <groupBox id="unitsGB" caption="msg://unitsGB" expand="unitsTable" height="100%">
+                    <table id="unitsTable" columnControlVisible="false" editable="true" multiselect="true"
+                           width="100%" dataContainer="systemUnitsDc">
+                        <columns>
+                            <column id="unit.unitType"/>
+                            <column id="unit.serialNumber"/>
+                            <column id="unit.partNumber.wtPartNumber"/>
+                            <column id="unit.partDescription"/>
+                            <column id="owner"/>
+                        </columns>
+                        <simplePagination/>
+                    </table>
+                </groupBox>
+            </tab>
+        </tabSheet>
+    </layout>
+</window>

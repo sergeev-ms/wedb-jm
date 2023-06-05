@@ -1,6 +1,7 @@
-package com.borets.wedb.web.installplan
+package com.borets.wedb.screen.installplan
 
 import com.borets.wedb.entity.InstallPlan
+import com.borets.wedb.screen.installplan.InstallPlanBrowse
 import com.haulmont.cuba.core.global.DataManager
 import com.haulmont.cuba.gui.screen.*
 import com.haulmont.cuba.security.global.UserSession

@@ -1,4 +1,4 @@
-package com.borets.wedb.web.screens.ft.fieldtrial
+package com.borets.wedb.screen.screens.ft.fieldtrial
 
 import com.borets.wedb.entity.ft.FieldTrial
 import com.haulmont.cuba.gui.screen.*

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://browseCaption"
+        focusComponent="activitiesTable">
+    <data readOnly="true">
+        <collection id="activitiesDc" class="com.borets.wedb.entity.activities.Activity" fetchPlan="activity-browse-view">
+            <loader id="activitiesDl">
+                <query>
+                    <![CDATA[select e from wedb$Activity e order by e.createdDate desc]]>
+                    <condition>
+                        <and>
+                            <c:jpql>
+                                <c:where>e.well = :well</c:where>
+                            </c:jpql>
+                            <c:jpql>
+                                <c:where>e.typeAct in :types</c:where>
+                            </c:jpql>
+                        </and>
+                    </condition>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode height="800" width="1100"/>
+    <layout expand="activitiesTable" spacing="true">
+        <cuba:cubaFilter id="filter" applyTo="activitiesTable" dataLoader="activitiesDl" columnsCount="4">
+            <properties include=".*"/>
+            <custom name="installType" caption="msg://filter.installType.caption"
+                    join="wedb$ActivityInstall ai ON ai.id = {E}.id"
+                    paramClass="com.borets.wedb.com.borets.wedb.entity.enums.InstallType">
+                ai.installType = ?
+            </custom>
+            <custom name="ehsNumberIsEmpty" caption="msg://filter.ehsNumberIsEmpty.caption"
+                    join="wedb$ActivityFailure af ON af.id = {E}.id">
+                af.ehsNumber IS NULL
+            </custom>
+        </cuba:cubaFilter>
+        <groupTable id="activitiesTable" width="100%" dataContainer="activitiesDc">
+            <actions>
+                <action id="create" type="create" visible="false"/>
+                <action id="edit" type="edit"/>
+                <action id="remove" type="remove"/>
+                <action id="excel" type="excelExport"/>
+                <action id="report" type="listPrintForm"/>
+                <action id="processHistory" trackSelection="true" caption="msg://processHistory"/>
+<!--                <action id="openInInspector" type="openInEntityInspector"/>-->
+<!--                <action id="copyUrl" type="copyUrlAction"/>-->
+                <action id="copyInstall" trackSelection="true" caption="msg://copyInstall" icon="COPY"/>
+            </actions>
+            <columns>
+                <column id="country"/>
+                <column id="well"/>
+                <column id="well.oilfield" collapsed="true"/>
+                <column id="numberAct"/>
+                <column id="typeAct"/>
+                <column id="dateAct"/>
+                <column id="state"/>
+                <column id="author.username" caption="msg://author.name"/>
+                <column id="createdDate" caption="msg://createTs"/>
+                <column id="prevActivity" collapsed="true"/>
+                <column id="customer" collapsed="true"/>
+                <column id="rootActivity" collapsed="true"/>
+            </columns>
+            <simplePagination/>
+            <buttonsPanel id="buttonsPanel">
+                <popupButton id="newActivityBtn" stylename="friendly"
+                             caption="msg://com.borets.wedb.screen.wells.well/Activity.addActivityBtn">
+                    <actions>
+                        <action id="newInstallActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newInstallActivity"/>
+                        <action id="newCommissioningActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newCommissioningActivity"/>
+                        <action id="newStopActivity" enable="false" visible="false"
+                                caption="msg://com.borets.wedb.screen.wells.well/newStopActivity"/>
+                        <action id="newRestartActivity" enable="false" visible="false"
+                                caption="msg://com.borets.wedb.screen.wells.well/newRestartActivity" />
+                        <action id="newFailureActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newFailureActivity"/>
+                        <action id="newPullActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newPullActivity"/>
+                        <action id="newTestingActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newTestingActivity"/>
+                        <action id="newDifaActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newPullActivity"/>
+                        <action id="newOutActivity"
+                                caption="msg://com.borets.wedb.screen.wells.well/newOutActivity"/>
+                    </actions>
+                </popupButton>
+                <button id="createBtn" action="activitiesTable.create"/>
+                <button id="editBtn" action="activitiesTable.edit"/>
+                <button id="removeBtn" action="activitiesTable.remove"/>
+                <button id="excelBtn" action="activitiesTable.excel"/>
+                <button id="reportBtn" action="activitiesTable.report"/>
+                <button id="copyInstallBtn" action="activitiesTable.copyInstall"/>
+            </buttonsPanel>
+        </groupTable>
+        <hbox id="lookupActions" spacing="true" visible="false">
+            <button action="lookupSelectAction"/>
+            <button action="lookupCancelAction"/>
+        </hbox>
+    </layout>
+</window>

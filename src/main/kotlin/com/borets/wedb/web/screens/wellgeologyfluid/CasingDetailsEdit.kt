@@ -1,4 +1,4 @@
-package com.borets.wedb.web.screens.wellgeologyfluid
+package com.borets.wedb.screen.screens.wellgeologyfluid
 
 import com.borets.addon.mu.datatypes.Length
 import com.borets.wedb.entity.WellCasingDetail

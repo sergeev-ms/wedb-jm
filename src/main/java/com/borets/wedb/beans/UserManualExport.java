@@ -56,7 +56,7 @@ public class UserManualExport {
 
         if (fileDescriptorId == null) {
             notifications.create(Notifications.NotificationType.WARNING)
-                    .withCaption(messages.getMessage("com.borets.wedb.web/wedb_UserManualExport.notification.descriptorIsNull"))
+                    .withCaption(messages.getMessage("com.borets.wedb.screen/wedb_UserManualExport.notification.descriptorIsNull"))
                     .show();
             return;
         }
@@ -71,7 +71,7 @@ public class UserManualExport {
                     } catch (FileStorageException e) {
                         log.debug(ExceptionUtils.getStackTrace(e));
                         notifications.create(Notifications.NotificationType.ERROR)
-                                .withCaption(messages.getMessage("com.borets.wedb.web/wedb_UserManualExport.notification.fileNotExists"))
+                                .withCaption(messages.getMessage("com.borets.wedb.screen/wedb_UserManualExport.notification.fileNotExists"))
                                 .show();
                     }
                 });

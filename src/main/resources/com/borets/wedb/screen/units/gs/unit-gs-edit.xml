@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        extends="/com/borets/wedb/screen/units/unit/unit-edit.xml">
+    <data>
+        <instance id="unitDc" class="com.borets.wedb.entity.units.UnitGS"
+                  fetchPlan="unit-edit-view">
+        </instance>
+    </data>
+    <dialogMode/>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab">
+                <scrollBox id="scrollBox">
+                    <flowBox>
+                        <groupBox id="commonGb"/>
+                        <groupBox id="paramsGb">
+                            <form>
+                                <column width="100%">
+                                    <textField id="unitSizeField" property="unitSize" required="true"/>
+                                    <textField id="flowrateField" property="flowrate" required="true"/>
+                                    <textField id="rotationField" property="rotation"/>
+                                    <textField id="materialSpecField" property="materialSpec"/>
+                                    <textField id="shaftMaterialField" property="shaftMaterial"/>
+                                    <textField id="rubberTypeField" property="rubberType"/>
+                                </column>
+                            </form>
+                        </groupBox>
+                    </flowBox>
+                </scrollBox>
+            </tab>
+        </tabSheet>
+    </layout>
+</window>

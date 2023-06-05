@@ -1,4 +1,4 @@
-package com.borets.wedb.web.screens.prolift.proliftproject
+package com.borets.wedb.screen.screens.prolift.proliftproject
 
 import com.borets.wedb.entity.prolift.ProliftCase
 import com.borets.wedb.entity.prolift.ProliftEquipment

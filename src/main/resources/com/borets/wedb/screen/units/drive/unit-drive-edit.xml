@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        extends="/com/borets/wedb/screen/units/unit/unit-edit.xml">
+    <data>
+        <instance id="unitDc" class="com.borets.wedb.entity.units.UnitDrive"
+                  fetchPlan="unit-edit-view">
+        </instance>
+    </data>
+    <dialogMode/>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab">
+                <scrollBox id="scrollBox">
+                    <flowBox>
+                        <groupBox id="commonGb">
+                            <scrollBox>
+                                <form id="form">
+                                    <column>
+                                        <optionsGroup id="panelTypeOG"
+                                                      optionsEnum="com.borets.wedb.entity.enums.UnitPanelType"
+                                                      orientation="horizontal" property="panelType"/>
+                                    </column>
+                                </form>
+                            </scrollBox>
+                        </groupBox>
+                        <groupBox id="paramsGb">
+                            <form>
+                                <column width="100%">
+                                    <textField id="systemTypeField" property="systemType"/>
+                                    <textField id="powerField" property="power" required="true"/>
+                                    <textField id="voltageField" property="voltage" required="true"/>
+                                    <textField id="enclosureDesignField" property="enclosureDesign"/>
+                                </column>
+                            </form>
+                        </groupBox>
+                    </flowBox>
+                </scrollBox>
+            </tab>
+        </tabSheet>
+    </layout>
+</window>

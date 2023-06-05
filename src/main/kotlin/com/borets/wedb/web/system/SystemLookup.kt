@@ -1,4 +1,4 @@
-package com.borets.wedb.web.system
+package com.borets.wedb.screen.system
 
 import com.borets.wedb.entity.CountryExt
 import com.borets.wedb.entity.Well

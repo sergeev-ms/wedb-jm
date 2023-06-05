@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
+        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        extends="/com/borets/wedb/screen/units/unit/unit-edit.xml"
+>
+    <data>
+        <instance id="unitDc" class="com.borets.wedb.entity.units.UnitPump"
+                  fetchPlan="unit-edit-view">
+        </instance>
+        <collection id="sizesDc" class="com.borets.wedb.entity.system.PumpSize" fetchPlan="_instance_name">
+            <loader id="sizesDl">
+                <query>select e from wedb_PumpSize e</query>
+            </loader>
+        </collection>
+        <collection id="flowratesDc" class="com.borets.wedb.entity.system.PumpFlowrate" fetchPlan="_instance_name">
+            <loader id="flowratesDl">
+                <query>select e from wedb_PumpFlowrate e</query>
+            </loader>
+        </collection>
+    </data>
+    <dialogMode/>
+    <layout>
+        <tabSheet id="tabSheet">
+            <tab id="mainTab">
+                <scrollBox id="scrollBox">
+                    <flowBox>
+                        <groupBox id="commonGb"/>
+                        <groupBox id="paramsGb">
+                            <form width="300px">
+                                <column width="100%">
+                                    <comboBox id="systemTypeType" property="systemType" required="true"/>
+                                    <entityComboBox id="unitSizeField" optionsContainer="sizesDc" property="unitSize"
+                                              required="true"/>
+                                    <entityComboBox id="flowrateField" optionsContainer="flowratesDc" property="flowrate"
+                                              required="true"/>
+                                    <textField id="rotationField" property="rotation"/>
+                                    <textField id="materialSpecField" property="materialSpec"/>
+                                    <textField id="bearingsSchemeField" property="bearingsScheme"/>
+                                    <textField id="shaftMaterialField" property="shaftMaterial"/>
+                                    <textField id="rubberTypeField" property="rubberType"/>
+                                    <textField id="sectionTypeField" property="sectionType"/>
+                                    <textField id="lengthField" property="length"/>
+                                    <comboBox id="assemblyTypeField" property="assemblyType"/>
+                                    <textField id="stageMaterialField" property="stageMaterial"/>
+                                    <textField id="stageCountField" property="stageCount"/>
+                                </column>
+                            </form>
+                        </groupBox>
+                    </flowBox>
+                </scrollBox>
+            </tab>
+        </tabSheet>
+    </layout>
+</window>

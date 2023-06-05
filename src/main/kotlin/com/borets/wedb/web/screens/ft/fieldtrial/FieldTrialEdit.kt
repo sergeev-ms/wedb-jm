@@ -1,4 +1,4 @@
-package com.borets.wedb.web.screens.ft.fieldtrial
+package com.borets.wedb.screen.screens.ft.fieldtrial
 
 import com.borets.wedb.entity.activities.ActivityCommissioning
 import com.borets.wedb.entity.activities.ActivityFailure
@@ -8,7 +8,7 @@ import com.borets.wedb.entity.enums.UnitTestingResult
 import com.borets.wedb.entity.ft.*
 import com.borets.wedb.entity.newtech.TechType
 import com.borets.wedb.entity.system.System
-import com.borets.wedb.web.system.SystemLookup
+import com.borets.wedb.screen.system.SystemLookup
 import com.haulmont.cuba.gui.components.*
 import com.haulmont.cuba.gui.screen.*
 import io.jmix.core.EntityStates

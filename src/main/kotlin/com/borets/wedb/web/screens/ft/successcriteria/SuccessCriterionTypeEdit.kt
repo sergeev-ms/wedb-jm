@@ -1,4 +1,4 @@
-package com.borets.wedb.web.screens.ft.successcriteria
+package com.borets.wedb.screen.screens.ft.successcriteria
 
 import com.borets.wedb.entity.ft.SuccessCriterionType
 import com.haulmont.cuba.gui.screen.*

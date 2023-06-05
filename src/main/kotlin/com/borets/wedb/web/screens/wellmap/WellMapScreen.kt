@@ -1,4 +1,4 @@
-package com.borets.wedb.web.screens.wellmap
+package com.borets.wedb.screen.screens.wellmap
 
 import com.borets.wedb.entity.ServiceFacility
 import com.borets.wedb.entity.Well
