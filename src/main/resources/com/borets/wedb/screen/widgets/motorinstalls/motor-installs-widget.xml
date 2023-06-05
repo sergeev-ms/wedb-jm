@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://schemas.haulmont.com/cuba/window.xsd" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:chart="http://jmix.io/schema/ui/charts"
+        class="com.borets.wedb.screen.widgets.motorinstalls.MotorInstallsWidget"
+        >
+    <dialogMode height="600"
+                width="800"/>
+    <layout>
+        <chart:pieChart id="motorQntyChart"
+                        titleField="value"
+                        valueField="qty"
+                        pulledField="pulled"
+                        width="100%"
+                        autoResize="true"
+                        autoDisplay="true"
+                        creditsPosition="BOTTOM_RIGHT"
+                        minRadius="50"
+                        maxLabelWidth="85"
+                        height="100%"
+                        labelsEnabled="false"
+                        innerRadius="60%">
+            <chart:legend markerType="CIRCLE" autoMargins="false" marginLeft="25"/>
+            <chart:export position="TOP_RIGHT"/>
+        </chart:pieChart>
+    </layout>
+</window>

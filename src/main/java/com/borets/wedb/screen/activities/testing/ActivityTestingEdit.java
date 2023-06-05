@@ -6,7 +6,7 @@ import com.borets.wedb.entity.enums.ActivityType;
 import com.borets.wedb.entity.enums.UnitVisualCheck;
 import com.borets.wedb.entity.system.SystemUnit;
 import com.borets.wedb.screen.activities.activity.edit.ActivityEdit;
-import com.borets.wedb.screen.screens.system.systemunit.SystemUnitLookup;
+import com.borets.wedb.screen.system.systemunit.SystemUnitLookup;
 import io.jmix.core.Messages;
 import io.jmix.core.common.util.ParamsMap;
 import io.jmix.ui.UiComponents;

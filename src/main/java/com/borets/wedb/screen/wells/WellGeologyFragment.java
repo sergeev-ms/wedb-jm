@@ -4,7 +4,7 @@ import com.borets.addon.mu.app.MeasurementUnitsBean;
 import com.borets.addon.mu.entity.MeasurementUnit;
 import com.borets.addon.mu.entity.MuType;
 import com.borets.wedb.entity.WellGeologyFluid;
-import com.borets.wedb.screen.screens.wellgeologyfluid.CasingDetailsEdit;
+import com.borets.wedb.screen.wellgeologyfluid.CasingDetailsEdit;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.component.Button;
 import io.jmix.ui.component.TextField;

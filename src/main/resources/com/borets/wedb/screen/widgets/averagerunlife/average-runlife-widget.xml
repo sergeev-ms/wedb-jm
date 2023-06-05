@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://schemas.haulmont.com/cuba/window.xsd" xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+        xmlns:chart="http://jmix.io/schema/ui/charts"
+        class="com.borets.wedb.screen.widgets.averagerunlife.AverageRunlifeWidget"
+        >
+    <dialogMode height="600"
+                width="800"/>
+    <layout>
+        <chart:serialChart id="runLifeChart"
+                           addClassNames="true"
+                           categoryField="country"
+                           theme="LIGHT"
+                           width="100%"
+                           creditsPosition="BOTTOM_RIGHT"
+                           height="100%">
+            <chart:graphs>
+                <chart:graph fillAlphas="0.8"
+                             lineAlpha="0.2"
+                             title="Running"
+                             type="COLUMN"
+                             valueField="runLifeRunning">
+                </chart:graph>
+                <chart:graph fillAlphas="0.8"
+                             lineAlpha="0"
+                             title="Failed"
+                             type="COLUMN"
+                             valueField="runLifeFailed">
+                </chart:graph>
+            </chart:graphs>
+            <chart:categoryAxis axisAlpha="0" gridAlpha="0"/>
+            <chart:valueAxes>
+                <chart:axis gridAlpha="0"
+                            axisAlpha="0"
+                            position="LEFT"
+                            title="Days" labelsEnabled="false"/>
+            </chart:valueAxes>
+            <chart:legend enabled="true"
+                          position="BOTTOM"
+                          useGraphSettings="true"
+                          valueText="runLifeRunning">
+            </chart:legend>
+            <chart:export position="TOP_RIGHT"/>
+        </chart:serialChart>
+    </layout>
+</window>
