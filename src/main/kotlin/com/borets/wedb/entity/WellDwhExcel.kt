@@ -8,7 +8,7 @@ import javax.persistence.*
 
 @DbView
 @JmixEntity
-@Store(name = "wedb_utility")
+@Store(name = "utility")
 @Table(name = "WELL_DWH_EXCEL")
 @Entity(name = "wedb_WellDwhExcel")
 open class WellDwhExcel {
