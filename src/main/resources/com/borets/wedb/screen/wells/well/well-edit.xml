@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://editorCaption"
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://editorCaption"
         focusComponent="form"
         xmlns:chart="http://jmix.io/schema/ui/charts">
     <data>
@@ -78,10 +78,6 @@
                 <scrollBox id="alScroll" spacing="true">
                     <fragment id="alFragment" screen="wedb_ActivityLogFragment"/>
                 </scrollBox>
-            </tab>
-            <tab id="mapTab" caption="msg://mapTab" margin="true,false,false,false" spacing="true"
-                 icon="MAP_MARKER">
-                <!--                <chart:mapViewer id="map" width="100%" mapType="terrain"/>-->
             </tab>
         </tabSheet>
         <hbox id="editActions" spacing="true">
