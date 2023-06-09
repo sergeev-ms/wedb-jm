@@ -56,10 +56,6 @@
     <menu id="exp" insertBefore="administration"/>
     <item screen="sec$User.browse" caption="msg://com.borets.wedb/menu_config.sec$User.browse" openMode="NEW_TAB" insertBefore="ui_JmxConsoleScreen"/>
     <item screen="themeSettingsScreen" caption="msg://io.jmix.ui.app.themesettings/themeSettings.caption" insertAfter="sec$User.browse"/>
-    <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual"
-          caption="msg://com.borets.wedb.screen/menu_config.nt-userManual"/>
-    <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual"
-          caption="msg://com.borets.wedb.screen/menu_config.kpi-manual" insertAfter="nt-user-manual"/>
     <item screen="wedb_DashboardScreen" id="equipmentDashboardScreen"
           caption="msg://com.borets.wedb.screen/menu-config.wedb_EquipmentDashboardScreen"
           insertBefore="dshbrd_PersistentDashboard.browse" openMode="NEW_TAB">
@@ -76,5 +72,10 @@
             <property name="windowCaption" value="qualityDashboardWindowCaption"/>
         </properties>
     </item>
-
+    <menu id="helpMenu" insertAfter="administration" caption="msg://com.borets.wedb/helpMenu">
+        <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual"
+              caption="msg://com.borets.wedb.screen/menu_config.nt-userManual"/>
+        <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual"
+              caption="msg://com.borets.wedb.screen/menu_config.kpi-manual"/>
+    </menu>
 </menu-config>
