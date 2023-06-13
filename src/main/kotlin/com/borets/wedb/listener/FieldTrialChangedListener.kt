@@ -1,4 +1,4 @@
-package com.borets.wedb.listeners
+package com.borets.wedb.listener
 
 import com.borets.wedb.entity.ft.FieldTrial
 import io.jmix.core.DataManager
