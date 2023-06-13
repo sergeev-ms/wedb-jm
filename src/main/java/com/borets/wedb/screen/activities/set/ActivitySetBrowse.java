@@ -5,6 +5,7 @@ import com.borets.wedb.entity.Oilfield;
 import com.borets.wedb.entity.Well;
 import com.borets.wedb.entity.activities.*;
 import com.borets.wedb.entity.enums.ActivityStatus;
+import com.borets.wedb.entity.enums.ContractType;
 import com.borets.wedb.entity.system.System;
 import com.borets.wedb.screen.activities.install.ActivityInstallEdit;
 import com.haulmont.cuba.core.global.UserSessionSource;
@@ -248,7 +249,7 @@ public class ActivitySetBrowse extends Screen {
                                 activity.setWell(kvEntity.getValue(WELL_PROPERTY));
                                 activity.setCustomer(kvEntity.getValue(CUSTOMER_PROPERTY));
                                 activity.setContract(kvEntity.getValue("contract"));
-                                activity.setContractType(kvEntity.getValue("contractType"));
+                                activity.setContractType(ContractType.fromId(kvEntity.getValue("contractType")));
                                 activity.setPrevActivity(prevActivity);
                             })
                             .build();
