@@ -58,7 +58,7 @@ abstract class Activity {
     var dateAct: Date? = null
 
     @Column(name = "TYPE_ACT", length = 50)
-    protected var typeAct: String? = null
+    private var typeAct: String? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "PREV_ACTIVITY_ID")
@@ -84,7 +84,7 @@ abstract class Activity {
     var customer: Customer? = null
 
     @Column(name = "CONTRACT_TYPE")
-    protected var contractType: Int? = null
+    private var contractType: Int? = null
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "CONTRACT_ID")
