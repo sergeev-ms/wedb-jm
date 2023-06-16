@@ -4,7 +4,10 @@ import com.borets.addons.pna.entity.Part;
 import com.borets.addons.pna.entity.PartType;
 import com.borets.wedb.entity.CountryExt;
 import com.borets.wedb.entity.Manufacturer;
+import com.borets.wedb.entity.enums.ActivityStatus;
+import com.borets.wedb.entity.enums.UnitStatus;
 import com.borets.wedb.entity.units.Unit;
+import com.borets.wedb.helper.AccessHelper;
 import com.borets.wedb.screenoptions.UnitEditScreenOption;
 import com.borets.wedb.service.UnitDataService;
 import io.jmix.core.*;
@@ -19,6 +22,7 @@ import io.jmix.ui.model.InstanceContainer;
 import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.screen.*;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
 import javax.inject.Inject;
@@ -73,6 +77,8 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
     private String manufacturerId;
 
     private String serialNumber;
+    @Autowired
+    private AccessHelper accessHelper;
 
 
     @Subscribe
@@ -104,6 +110,10 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
         setCaptions(getEditedEntity());
     }
 
+    @Subscribe
+    public void onAfterShow(AfterShowEvent event) {
+        setFieldsModifications();
+    }
 
 
     @Install(to = "partNumberField", subject = "searchExecutor")
@@ -221,5 +231,14 @@ public abstract class UnitEdit<T extends Unit> extends StandardEditor<T> {
 
     protected boolean isSerialNumberRequired() {
         return true;
+    }
+
+    protected void setFieldsModifications() {
+//        if (accessHelper.isUserAdmin()) return;
+        if (UnitStatus.READY.equals(getEditedEntity().getStatus())) return;
+        getWindow().getComponents().stream()
+                .filter(Component.Editable.class::isInstance)
+                .forEach(component -> ((Component.Editable) component).setEditable(false));
+
     }
 }
