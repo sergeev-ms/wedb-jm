@@ -1,47 +1,36 @@
-package com.borets.wedb.jmx;
+package com.borets.wedb.jmx
 
-import com.borets.wedb.entity.enums.UnitStatus;
-import com.borets.wedb.entity.system.System;
-import com.borets.wedb.entity.system.SystemUnit;
-import com.haulmont.cuba.core.global.CommitContext;
-import com.haulmont.cuba.core.global.DataManager;
-import com.haulmont.cuba.core.global.EntitySet;
-import io.jmix.core.security.Authenticated;
-import org.springframework.stereotype.Component;
-
-import javax.inject.Inject;
-import java.util.Objects;
-import java.util.UUID;
-import java.util.stream.Collectors;
+import com.borets.wedb.entity.enums.UnitStatus.Companion.fromId
+import com.borets.wedb.entity.system.System
+import com.borets.wedb.entity.system.SystemUnit
+import io.jmix.core.DataManager
+import io.jmix.core.SaveContext
+import io.jmix.core.security.Authenticated
+import org.springframework.stereotype.Component
+import java.util.*
+import javax.inject.Inject
 
 @Component("wedb_FixData")
-public class FixData implements FixDataMBean {
+open class FixData : FixDataMBean {
     @Inject
-    private DataManager dataManager;
-
+    private lateinit var dataManager: DataManager
     @Authenticated
-    @Override
-    public String setupUnitStatus(String systemId, int statusId) {
-        final UUID uuid = UUID.fromString(systemId);
-        final System system = dataManager.load(System.class)
+    override fun setupUnitStatus(systemId: String, statusId: Int): String {
+        val uuid = UUID.fromString(systemId)
+        val system = dataManager.load(System::class.java)
                 .id(uuid)
-                .view(viewBuilder -> viewBuilder
-                        .add("systemUnits", systemUnitVb -> systemUnitVb
-                                .add("unit", unitVb -> unitVb.add("status"))
-                        )
-                )
+                .fetchPlan { it.add("systemUnits") { systemUnitVb ->
+                    systemUnitVb.add("unit") { unitVb -> unitVb.add("status") }}}
                 .optional()
-                .orElse(null);
-        if (system == null)
-            return "Can`t find System with id " + systemId;
-        final CommitContext cc = new CommitContext();
-        system.getSystemUnits().stream()
-                .map(SystemUnit::getUnit)
-                .forEach(unit -> {
-                    unit.setStatus(UnitStatus.fromId(statusId));
-                    cc.addInstanceToCommit(unit);
-                });
-        final EntitySet entities = dataManager.commit(cc);
-        return entities.stream().map(Objects::toString).collect(Collectors.joining("\n"));
+                .orElse(null) ?: return "Can`t find System with id $systemId"
+        val cc = SaveContext()
+        system.systemUnits
+                .map(SystemUnit::unit)
+                .forEach {
+                    it!!.setStatus(fromId(statusId))
+                    cc.saving(it)
+                }
+        val entities = dataManager.save(cc)
+        return entities.joinToString("\n") { Objects.toString(it) }
     }
 }
