@@ -2,17 +2,15 @@ package com.borets.wedb.screen.wells.requests.edit;
 
 import com.borets.wedb.entity.*;
 import com.borets.wedb.entity.enums.WellRemovalReason;
+import com.borets.wedb.entity.enums.WellRequestStatus;
+import com.borets.wedb.helper.AccessHelper;
 import com.borets.wedb.screen.wells.ConvertGeoScreen;
-import com.haulmont.cuba.core.global.PersistenceHelper;
 import io.jmix.core.*;
 import io.jmix.core.entity.EntityValues;
 import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.BaseAction;
-import io.jmix.ui.component.ComboBox;
-import io.jmix.ui.component.DateField;
-import io.jmix.ui.component.EntityPicker;
-import io.jmix.ui.component.HasValue;
+import io.jmix.ui.component.*;
 import io.jmix.ui.model.CollectionPropertyContainer;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceLoader;
@@ -57,6 +55,8 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
     private DateField<Date> removalDateField;
     @Inject
     private ComboBox<WellRemovalReason> removalReasonField;
+    @Autowired
+    private AccessHelper accessHelper;
 
 
     @Subscribe
@@ -84,6 +84,12 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
         removalDateField.setVisible(removalDateField.getValue() != null);
         removalReasonField.setVisible(removalDateField.getValue() != null);
     }
+
+    @Subscribe
+    public void onAfterShow(AfterShowEvent event) {
+        setFieldsModifications();
+    }
+
 
     @Subscribe("commonFragment.countryField")
     private void onCountryFieldValueChange(EntityPicker.ValueChangeEvent<CountryExt> event) {
@@ -166,6 +172,16 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
             createTo.setTubeLength(createFrom.getTubeLength());
             tubingDetailsDc.getMutableItems().add(createTo);
         });
+    }
+
+    protected void setFieldsModifications() {
+        if (accessHelper.isUserAdmin()) return;
+        if (WellRequestStatus.EDITING.equals(getEditedEntity().getRequestStatus())) return;
+
+        getWindow().getComponents().stream()
+                .filter(Component.Editable.class::isInstance)
+                .forEach(component -> ((Component.Editable) component).setEditable(false));
+
     }
 
 //    private void initProcActionFrame() {
