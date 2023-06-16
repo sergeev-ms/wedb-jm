@@ -9,6 +9,7 @@ import io.jmix.core.entity.annotation.SystemLevel
 import io.jmix.core.metamodel.annotation.DependsOnProperties
 import io.jmix.core.metamodel.annotation.InstanceName
 import io.jmix.core.metamodel.annotation.JmixEntity
+import io.jmix.data.impl.lazyloading.NotInstantiatedList
 import io.jmix.security.authentication.JmixUserDetails
 import org.springframework.data.annotation.CreatedBy
 import org.springframework.data.annotation.CreatedDate
@@ -89,6 +90,12 @@ open class User : JmixUserDetails, HasTimeZone {
 
     @Column(name = "POSITION_")
     var position: String? = null
+
+    @JoinTable(name = "WEDB_USER_COUNTRY_LINK",
+            joinColumns = [JoinColumn(name = "USER_ID")],
+            inverseJoinColumns = [JoinColumn(name = "COUNTRY_ID")])
+    @ManyToMany
+    var regions: MutableList<CountryExt> = NotInstantiatedList()
 
     @Transient
     protected var userAuthorities: Collection<GrantedAuthority?>? = null

@@ -3,28 +3,21 @@
         caption="msg://UserEdit.caption"
         focusComponent="form">
     <data>
-        <instance id="userDc"
-                  class="com.borets.wedb.entity.User">
+        <instance id="userDc" class="com.borets.wedb.entity.User">
             <fetchPlan extends="_base"/>
             <loader/>
+            <collection id="regionDc" property="regions"/>
         </instance>
     </data>
     <actions>
-        <action id="windowCommitAndClose"
-                caption="msg:///actions.Ok"
-                icon="EDITOR_OK"
-                primary="true"
-                shortcut="${COMMIT_SHORTCUT}"/>
-        <action id="windowClose"
-                caption="msg:///actions.Close"
-                icon="EDITOR_CANCEL"/>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK" primary="true" shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose" caption="msg:///actions.Close" icon="EDITOR_CANCEL"/>
     </actions>
     <facets>
         <dataLoadCoordinator auto="true"/>
-        <dynattr:dynamicAttributes/>
     </facets>
-    <dialogMode height="600"
-                width="800"/>
+    <dialogMode height="600" width="800"/>
     <layout spacing="true" expand="editActions">
         <form id="form" dataContainer="userDc">
             <column width="350px">
@@ -44,6 +37,23 @@
                 <checkBox id="activeField" property="active"/>
             </column>
         </form>
+        <table id="countryExtsTable" height="auto" width="100%" dataContainer="regionDc" multiselect="true">
+            <actions>
+                <action id="add" type="add"/>
+                <action id="exclude" type="exclude"/>
+            </actions>
+            <buttonsPanel alwaysVisible="true">
+                <button id="countryExtsTableAddBtn" action="countryExtsTable.add"/>
+                <button id="countryExtsTableExcludeBtn" action="countryExtsTable.exclude"/>
+            </buttonsPanel>
+            <columns>
+                <column id="name"/>
+                <column id="code"/>
+                <column id="iso"/>
+                <column id="latitude"/>
+                <column id="longitude"/>
+            </columns>
+        </table>
         <hbox id="editActions" spacing="true">
             <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
             <button id="closeBtn" action="windowClose"/>

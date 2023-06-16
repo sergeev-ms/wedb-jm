@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="wedb">
+        <createTable tableName="WEDB_USER_COUNTRY_LINK">
+            <column name="COUNTRY_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_WEDB_USER_COUNTRY_LINK"/>
+            </column>
+            <column name="USER_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_WEDB_USER_COUNTRY_LINK"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="wedb">
+        <addForeignKeyConstraint baseColumnNames="COUNTRY_ID" baseTableName="WEDB_USER_COUNTRY_LINK"
+                                 constraintName="FK_WEDUSECOU_ON_COUNTRY_EXT" referencedColumnNames="ID"
+                                 referencedTableName="COUNTRY_COUNTRY"/>
+    </changeSet>
+    <changeSet id="3" author="wedb">
+        <addForeignKeyConstraint baseColumnNames="USER_ID" baseTableName="WEDB_USER_COUNTRY_LINK"
+                                 constraintName="FK_WEDUSECOU_ON_USER" referencedColumnNames="ID"
+                                 referencedTableName="SEC_USER"/>
+    </changeSet>
+</databaseChangeLog>
