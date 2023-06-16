@@ -6,14 +6,13 @@ import com.borets.addon.mu.entity.MuType;
 import com.borets.wedb.entity.*;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.entity.enums.*;
-import com.borets.wedb.helper.AccessHelper;
 import com.borets.wedb.screen.activities.activity.edit.ActivityEdit;
-import com.borets.wedb.screen.wells.well.WellBrowse;
 import com.borets.wedb.screen.activities.activity.fragments.ActivityUnitsFragment;
 import com.borets.wedb.screen.employee.EmployeeBrowse;
+import com.borets.wedb.screen.wells.WellGeologyFragment;
+import com.borets.wedb.screen.wells.well.WellBrowse;
 import com.haulmont.cuba.core.global.PersistenceHelper;
 import com.haulmont.cuba.core.global.Security;
-import com.haulmont.cuba.core.global.UserSessionSource;
 import io.jmix.core.FetchPlan;
 import io.jmix.core.Id;
 import io.jmix.core.entity.EntityValues;
@@ -45,8 +44,6 @@ import java.util.Set;
 @UiDescriptor("activity-install-edit.xml")
 @EditedEntityContainer("activityDc")
 public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
-    @Inject
-    private UserSessionSource userSessionSource;
 
     @Autowired
     private MeasurementUnitsBean measurementUnitsBean;
@@ -99,6 +96,12 @@ public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
     private ComboBox<InstallType> installTypeField;
     @Inject
     private LinkButton addCrewMemberBtn;
+    @Autowired
+    private WellGeologyFragment geologyFluidFragment;
+    @Autowired
+    private TextField<Integer> targetRunLifeField;
+    @Named("geologyFluidFragment.energySourceField")
+    private ComboBox<WellEnergySource> energySourceField;
 
 
     @Override
@@ -362,7 +365,7 @@ public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
 
 
     private boolean isEditingAllowed() {
-        final boolean isAdmin = AccessHelper.isUserAdmin(userSessionSource);
+        final boolean isAdmin = accessHelper.isUserAdmin();
         final boolean isStatusEditing = ActivityStatus.EDITING.equals(getEditedEntity().getState());
         final boolean isEditingAllowedByPermission = security.isSpecificPermitted("wedb.activityEditingAllowed");
 
@@ -372,5 +375,26 @@ public class ActivityInstallEdit extends ActivityEdit<ActivityInstall> {
     @Override
     protected boolean isPreviousActivityVisible() {
         return false;
+    }
+
+    @Override
+    protected void setFieldsModifications() {
+        super.setFieldsModifications();
+
+        final ActivityStatus state = getEditedEntity().getState();
+        if (ActivityStatus.UNDER_AE_APPROVAL.equals(state)) {
+            targetRunLifeField.setRequired(true);
+            energySourceField.setRequired(true);
+            appEngineerLPF.setRequired(true);
+
+            final CountryExt country = getEditedEntity().getCountry();
+            if (country != null) {
+                if ("USA".equals(country.getCode())) {
+                    nptField.setRequired(true);
+                } else if ("OMN".equals(country.getCode())) {
+                    contractField.setRequired(true);
+                }
+            }
+        }
     }
 }

@@ -23,7 +23,7 @@
                             <textField id="tvdField" property="tvd" required="true" colspan="2"/>
                             <textField id="lengthField" property="length" required="true" visible="false" colspan="2"/>
                             <textField id="topPerfsField" property="topPerfs" required="true" colspan="2"/>
-                            <comboBox property="energySource" required="true" colspan="2"/>
+                            <comboBox id="energySourceField" property="energySource" required="true" colspan="2"/>
                             <dateField property="age" colspan="2"/>
                             <comboBox property="depthGroup" required="true" colspan="2"
                                          contextHelpText="mainMsg://depthGroupContextHelp"/>

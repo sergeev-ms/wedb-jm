@@ -38,14 +38,14 @@
                                 <cssLayout stylename="group-panel margin">
                                     <form dataContainer="activityDc" width="100%">
                                         <column childrenCaptionWidth="115px" width="100%">
-                                            <comboBox property="completion" required="true"/>
-                                            <textField property="targetRunLife" required="true">
+                                            <comboBox id="completionField" property="completion" required="true"/>
+                                            <textField id="targetRunLifeField" property="targetRunLife" required="true">
                                                 <validators>
                                                     <positive/>
                                                 </validators>
                                             </textField>
                                             <textField id="settingDepthField" property="settingDepth" required="true"/>
-                                            <textField property="deviationSettingDepth"/>
+                                            <textField id="deviationSettingDepthField" property="deviationSettingDepth"/>
                                         </column>
                                     </form>
                                 </cssLayout>
@@ -84,7 +84,7 @@
                                 <cssLayout stylename="group-panel margin">
                                     <form dataContainer="systemDc" width="100%">
                                         <column childrenCaptionWidth="115px" width="100%">
-                                            <textField property="type" editable="false"/>
+                                            <textField id="systemTypeField" property="type" editable="false"/>
                                         </column>
                                         <column childrenCaptionWidth="115px" width="100%">
                                             <textField editable="false" property="pumpSeries"/>

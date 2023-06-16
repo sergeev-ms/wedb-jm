@@ -4,15 +4,17 @@ import com.borets.wedb.entity.*;
 import com.borets.wedb.entity.activities.Activity;
 import com.borets.wedb.entity.activities.ActivityInstall;
 import com.borets.wedb.entity.activities.representative.ClientRepresentative;
+import com.borets.wedb.entity.enums.ActivityStatus;
 import com.borets.wedb.entity.enums.ActivityType;
-import com.borets.wedb.screen.activities.activity.edit.representative.RepresentativeSelectorScreen;
-import com.borets.wedb.screen.wells.well.WellBrowse;
-import com.borets.wedb.screenoptions.ActivityBrowseOptions;
+import com.borets.wedb.helper.AccessHelper;
 import com.borets.wedb.screen.activities.activity.ActivityBrowse;
 import com.borets.wedb.screen.activities.activity.crew.CrewSelectorScreen;
+import com.borets.wedb.screen.activities.activity.edit.representative.RepresentativeSelectorScreen;
 import com.borets.wedb.screen.contract.ContractBrowse;
 import com.borets.wedb.screen.customer.CustomerBrowse;
 import com.borets.wedb.screen.servicefacility.ServiceFacilityBrowse;
+import com.borets.wedb.screen.wells.well.WellBrowse;
+import com.borets.wedb.screenoptions.ActivityBrowseOptions;
 import io.jmix.core.DataManager;
 import io.jmix.core.FetchPlan;
 import io.jmix.core.Messages;
@@ -34,6 +36,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import javax.inject.Inject;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -58,6 +61,8 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     private Messages messages;
     @Autowired
     private Actions actions;
+    @Autowired
+    protected AccessHelper accessHelper;
 
     @Inject
     protected InstanceLoader<Activity> activityDl;
@@ -93,6 +98,7 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
     @Subscribe
     protected void onAfterShow(AfterShowEvent event) {
         windowCaption.setValue(metadataTools.getInstanceName(getEditedEntity()));
+        setFieldsModifications();
     }
 
     @Subscribe("countryField")
@@ -260,6 +266,20 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
             ((Button) printActivityBtn).setAction(printActivityAction);
         }
     }
+
+
+    protected void setFieldsModifications() {
+        if (accessHelper.isUserAdmin()) return;
+        boolean isApproved = ActivityStatus.APPROVED.equals(getEditedEntity().getState());
+
+        if (isApproved) {
+            getWindow().getComponents().stream()
+                    .filter(Component.Editable.class::isInstance)
+                    .forEach(component -> ((Component.Editable) component).setEditable(false));
+        }
+    }
+
+
 
 //    protected void initProcActionFrame() {
 //        final boolean isApproved = ActivityStatus.APPROVED.equals(getEditedEntity().getState());
