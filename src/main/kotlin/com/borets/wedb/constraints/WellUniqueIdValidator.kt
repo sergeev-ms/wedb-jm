@@ -2,6 +2,7 @@ package com.borets.wedb.constraints
 
 import com.borets.wedb.AppBeans.Companion.getBean
 import com.borets.wedb.entity.RequestNewWell
+import com.borets.wedb.entity.Well
 import io.jmix.core.DataManager
 import io.jmix.core.FetchPlan
 import javax.validation.ConstraintValidator
@@ -14,7 +15,7 @@ class WellUniqueIdValidator : ConstraintValidator<CheckWellUniqueId, RequestNewW
         val wellId = value.wellID
         var count = 0
         if (!wellId.isNullOrEmpty())
-            count = dataManager.load(value.javaClass)
+            count = dataManager.load(Well::class.java)
                 .query(query)
                 .parameter("wellId", wellId)
                 .fetchPlan(FetchPlan.INSTANCE_NAME)
