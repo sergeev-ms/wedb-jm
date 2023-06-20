@@ -43,7 +43,6 @@
         <property name="contract" fetchPlan="_instance_name"/>
         <property name="author" fetchPlan="_instance_name"/>
         <property name="rootActivity" fetchPlan="_instance_name"/>
-        <property name="system" fetchPlan="_instance_name"/>
         <property name="createdDate"/>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.activities.Activity" extends="_instance_name" name="activity-prevActivity-view">
