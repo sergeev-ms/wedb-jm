@@ -7,7 +7,6 @@ import com.borets.wedb.helper.AccessHelper;
 import com.borets.wedb.screen.wells.ConvertGeoScreen;
 import io.jmix.core.*;
 import io.jmix.core.entity.EntityValues;
-import io.jmix.ui.Notifications;
 import io.jmix.ui.ScreenBuilders;
 import io.jmix.ui.action.BaseAction;
 import io.jmix.ui.component.*;
@@ -28,13 +27,6 @@ import java.util.Map;
 @UiDescriptor("request-edit-well-edit.xml")
 @EditedEntityContainer("wellDc")
 public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
-    private static final String DEFAULT_PROCESS_CODE = "wellApprovalHistoricalData";
-    private static final Map<String, String> processCodes = Map.of(
-            "OMN", DEFAULT_PROCESS_CODE,
-            "USA", "wellApprovalHistoricalDataUsa");
-
-    @Inject
-    private Notifications notifications;
     @Inject
     private ScreenBuilders screenBuilders;
     @Inject
@@ -43,6 +35,8 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
     private DataManager dataManager;
     @Autowired
     private EntityStates entityStates;
+    @Autowired
+    private AccessHelper accessHelper;
 
     @Inject
     private InstanceLoader<RequestEditWell> wellDl;
@@ -55,8 +49,6 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
     private DateField<Date> removalDateField;
     @Inject
     private ComboBox<WellRemovalReason> removalReasonField;
-    @Autowired
-    private AccessHelper accessHelper;
 
 
     @Subscribe
@@ -183,30 +175,4 @@ public class RequestEditWellEdit extends StandardEditor<RequestEditWell> {
                 .forEach(component -> ((Component.Editable) component).setEditable(false));
 
     }
-
-//    private void initProcActionFrame() {
-//        final boolean isApproved = WellRequestStatus.APPROVED.equals(getEditedEntity().getRequestStatus());
-//        final String processCode = processCodes.getOrDefault(getEditedEntity().getCountry().getCode(), DEFAULT_PROCESS_CODE);
-//        procActionsFragment.initializer()
-//                .standard()
-//                .setButtonWidth("150")
-//                .setStartProcessEnabled(!isApproved)
-//                .setAfterCompleteTaskListener(() -> {
-//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Task completed").show();
-//                    this.close(StandardOutcome.COMMIT);
-//                })
-//                .setBeforeStartProcessPredicate(() -> {
-//                    if (commitChanges().equals(OperationResult.success())) {
-//                        final ProcInstance procInstance = procActionsFragment.getProcInstance();
-//                        final ProcActor initiator = bpmScreenHelper.createProcActor(BpmHelperService.INITIATOR, processCode, procInstance, userSession.getUser());
-//                        procInstance.setProcActors(Sets.newHashSet(initiator));
-//                        return true;
-//                    } else return false;
-//                })
-//                .setAfterStartProcessListener(() -> {
-//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Process started").show();
-//                    this.close(StandardOutcome.COMMIT);
-//                })
-//                .init(processCode, getEditedEntity());
-//    }
 }

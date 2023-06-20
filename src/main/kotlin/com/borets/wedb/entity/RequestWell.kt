@@ -27,7 +27,7 @@ import javax.persistence.*
 open class RequestWell : WellSC() {
 
     @Column(name = "REQUEST_STATUS")
-    private var requestStatus: Int? = null
+    private var requestStatus: Int? = WellRequestStatus.APPROVED.id
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "AUTHOR_ID")
@@ -41,14 +41,11 @@ open class RequestWell : WellSC() {
 
     @PostConstruct
     protected open fun init() {
-        setRequestStatus(WellRequestStatus.EDITING)
         val sessionData = AppBeans.getBean(SessionData::class.java)
         author = sessionData.getAttribute("author") as User
-        val dataManager = AppBeans.getBean(DataManager::class.java)
-        dataManager.load(CountryExt::class.java)
-                .all()
-                .optional()
-                .ifPresent { country = it }
+        author?.regions?.firstOrNull()?.let {
+            country = it
+        }
     }
 
 }

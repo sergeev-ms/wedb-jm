@@ -43,9 +43,8 @@
                         </column>
                     </form>
                 </groupBox>
-                <groupBox caption="mainMsg://procGB" spacing="true" width="400px">
-<!--                    <fragment id="procActionsFragment" screen="bpm_ProcActionsFragment" width="AUTO"/>-->
-                </groupBox>
+<!--                <groupBox caption="mainMsg://procGB" spacing="true" width="400px">-->
+<!--                </groupBox>-->
             </flowBox>
             <fragment id="commonFragment" screen="wedb_WellCommonFragment"/>
         </scrollBox>

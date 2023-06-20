@@ -5,7 +5,6 @@ import com.borets.wedb.entity.enums.*;
 import com.borets.wedb.helper.WellDwhExcelHelper;
 import com.borets.wedb.screen.wells.ConvertGeoScreen;
 import com.haulmont.chile.core.datatypes.Datatypes;
-import com.haulmont.cuba.core.global.PersistenceHelper;
 import io.jmix.core.DataManager;
 import io.jmix.core.EntityStates;
 import io.jmix.core.metamodel.datatype.Datatype;
@@ -21,23 +20,18 @@ import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.text.ParseException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Optional;
+import java.util.UUID;
 
 @UiController("wedb$WellRequestNew.edit")
 @UiDescriptor("request-new-well-edit.xml")
 @EditedEntityContainer("wellDc")
 public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
-    private static final String DEFAULT_PROCESS_CODE = "wellApprovalHistoricalData";
-
-    private static final Map<String, String> processCodes = Map.of(
-            "OMN", DEFAULT_PROCESS_CODE,
-            "USA", "wellApprovalHistoricalDataUsa");
-
     @Inject
     private Notifications notifications;
     @Inject
@@ -161,7 +155,6 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
     private void onCountryFieldValueChange(EntityPicker.ValueChangeEvent<CountryExt> event) {
         if (entityStates.isNew(getEditedEntity()))
             initDefaultValues();
-//        initProcActionFrame();
     }
 
     private void initDefaultValues() {
@@ -198,30 +191,4 @@ public class RequestNewWellEdit extends StandardEditor<RequestNewWell> {
             }
         }
     }
-
-//    private void initProcActionFrame() {
-//        final boolean isApproved = WellRequestStatus.APPROVED.equals(getEditedEntity().getRequestStatus());
-//        final String processCode = processCodes.getOrDefault(getEditedEntity().getCountry().getCode(), DEFAULT_PROCESS_CODE);
-//        procActionsFragment.initializer()
-//                .standard()
-//                .setButtonWidth("150")
-//                .setStartProcessEnabled(!isApproved)
-//                .setAfterCompleteTaskListener(() -> {
-//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Task completed").show();
-//                    this.close(StandardOutcome.COMMIT);
-//                })
-//                .setBeforeStartProcessPredicate(() -> {
-//                    if (commitChanges().equals(OperationResult.success())) {
-//                        final ProcInstance procInstance = procActionsFragment.getProcInstance();
-//                        final ProcActor initiator = bpmScreenHelper.createProcActor(BpmHelperService.INITIATOR, processCode, procInstance, userSession.getUser());
-//                        procInstance.setProcActors(Sets.newHashSet(initiator));
-//                        return true;
-//                    } else return false;
-//                })
-//                .setAfterStartProcessListener(() -> {
-//                    notifications.create(Notifications.NotificationType.TRAY).withCaption("Process started").show();
-//                    this.close(StandardOutcome.COMMIT);
-//                })
-//                .init(processCode, getEditedEntity());
-//    }
 }

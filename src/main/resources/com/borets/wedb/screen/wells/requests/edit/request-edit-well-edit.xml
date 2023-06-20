@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility" caption="msg://editorCaption"
-        focusComponent="form"
->
+<window xmlns="http://jmix.io/schema/ui/window"
+        caption="msg://editorCaption"
+        focusComponent="form">
     <data>
         <instance id="wellDc" class="com.borets.wedb.entity.RequestEditWell">
             <fetchPlan extends="_local">
@@ -63,10 +62,8 @@
                         </column>
                     </form>
                 </groupBox>
-                <!--                <hbox id="dummy" spacing="true" width="400px"/>-->
-                <groupBox caption="mainMsg://procGB" spacing="true" width="400px">
-<!--                    <fragment id="procActionsFragment" screen="bpm_ProcActionsFragment" width="AUTO"/>-->
-                </groupBox>
+                <!--                <groupBox caption="mainMsg://procGB" spacing="true" width="400px">-->
+                <!--                </groupBox>-->
             </flowBox>
             <fragment id="commonFragment" screen="wedb_WellCommonFragment"/>
         </scrollBox>
