@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+<window xmlns="http://jmix.io/schema/ui/window"
         xmlns:c="http://jmix.io/schema/ui/jpql-condition"
         caption="msg://editorCaption"
         focusComponent="mainTab">
@@ -8,7 +7,7 @@
         <instance id="activityDc" class="com.borets.wedb.entity.activities.Activity">
             <loader id="activityDl"/>
             <collection id="activityLogsDc" property="activityLog"/>
-            <collection id="filesDc" property="files"/>
+<!--            <collection id="filesDc" property="files"/>-->
             <instance id="systemDc" property="system">
                 <collection id="systemUnitsDc" property="systemUnits"/>
                 <collection id="completionsDc" property="completionTools"/>
@@ -158,7 +157,7 @@
             </tab>
             <tab id="attachTab" caption="msg://com.borets.wedb.screen.activities/attachTab" margin="true,false,false,false"
                  spacing="true" expand="attachFragment" icon="PAPERCLIP">
-                <fragment id="attachFragment" screen="wedb_AttachmentsFragment" width="60%"/>
+                <fragment id="attachFragment" screen="att_AttachmentsFragment" width="60%"/>
                 <fragment id="alFragment" screen="wedb_ActivityLogFragment"/>
                 <hbox id="dummy"/>
             </tab>
@@ -168,7 +167,4 @@
             <button action="windowClose"/>
         </hbox>
     </layout>
-    <facets>
-        <dynattr:dynamicAttributes/>
-    </facets>
 </window>
