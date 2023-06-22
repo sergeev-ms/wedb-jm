@@ -1,66 +1,65 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <window xmlns="http://jmix.io/schema/ui/window"
-        xmlns:c="http://jmix.io/schema/ui/jpql-condition" caption="msg://browseCaption">
+        xmlns:c="http://jmix.io/schema/ui/jpql-condition"
+        caption="msg://browseCaption">
     <data readOnly="true">
-        <keyValueCollection id="activitySetDc">
-            <loader id="activitySetDl">
-                <query><![CDATA[select system, system.id, system.country, system.install.customer, system.install.contract,
-                                    system.install.contractType, system.well,
-                                    system.install, system.commissioning, system.failure, system.pull,
-                                    system.install.targetRunLife, system.install.installType
-                                from wedb_System system
-                                order by system.install.customer.name, system.well.wellName, system.install.dateAct]]>
+        <collection id="systemsDc" class="com.borets.wedb.entity.system.System">
+            <fetchPlan>
+                <property name="country" fetchPlan="_local"/>
+                <property name="install">
+                    <property name="customer" fetchPlan="_instance_name"/>
+                    <property name="contract" fetchPlan="_instance_name"/>
+                    <property name="contractType"/>
+                    <property name="targetRunLife"/>
+                    <property name="installType"/>
+                    <property name="state"/>
+                </property>
+                <property name="commissioning"/>
+                <property name="failure"/>
+                <property name="pull"/>
+                <property name="well" fetchPlan="_instance_name"/>
+                <property name="dateInstall"/>
+                <property name="dateCommissioning"/>
+                <property name="dateFailure"/>
+                <property name="datePull"/>
+            </fetchPlan>
+            <loader id="systemsDl">
+                <query>
+                    select e from wedb_System e order by e.install.customer.name, e.well.wellName, e.dateInstall
                     <condition>
                         <and>
                             <c:jpql>
-                                <c:where>system.country = :country</c:where>
+                                <c:where>e.country = :country</c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where>system.well.oilfield = :oilfield</c:where>
+                                <c:where>e.well.oilfield = :oilfield</c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where>system.well = :well</c:where>
+                                <c:where>e.well = :well</c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where><![CDATA[system.dateInstall >= :instDateFrom]]></c:where>
+                                <c:where><![CDATA[e.dateInstall >= :instDateFrom]]></c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where><![CDATA[system.dateInstall <= :instDateTo]]></c:where>
+                                <c:where><![CDATA[e.dateInstall <= :instDateTo]]></c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where><![CDATA[system.dateCommissioning >= :commDateFrom]]></c:where>
+                                <c:where><![CDATA[e.dateCommissioning >= :commDateFrom]]></c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where><![CDATA[system.dateCommissioning <= :commDateTo]]></c:where>
+                                <c:where><![CDATA[e.dateCommissioning <= :commDateTo]]></c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where><![CDATA[system.dateFailure >= :failDateFrom]]></c:where>
+                                <c:where><![CDATA[e.dateFailure >= :failDateFrom]]></c:where>
                             </c:jpql>
                             <c:jpql>
-                                <c:where><![CDATA[system.dateFailure <= :failDateTo]]></c:where>
+                                <c:where><![CDATA[e.dateFailure <= :failDateTo]]></c:where>
                             </c:jpql>
                         </and>
                     </condition>
                 </query>
             </loader>
-            <properties>
-                <property name="system" class="com.borets.wedb.entity.system.System"/>
-                <property datatype="uuid" name="id"/>
-                <property name="country" class="com.borets.wedb.entity.CountryExt"/>
-                <property name="customer" class="com.borets.wedb.entity.Customer"/>
-                <property name="contract" class="com.borets.wedb.entity.Contract"/>
-                <property name="contractType" class="com.borets.wedb.entity.enums.ContractType"/>
-                <property name="well" class="com.borets.wedb.entity.Well"/>
-                <property name="install" class="com.borets.wedb.entity.activities.ActivityInstall"/>
-                <property name="commissioning" class="com.borets.wedb.entity.activities.ActivityCommissioning"/>
-                <property name="failure" class="com.borets.wedb.entity.activities.ActivityFailure"/>
-                <property name="pull" class="com.borets.wedb.entity.activities.ActivityPull"/>
-                <property name="targetRunLife" datatype="int"/>
-                <property name="installType" class="com.borets.wedb.entity.enums.InstallType"/>
-                <property name="currentRunlife" datatype="int"/>
-                <property name="ratio" datatype="decimal"/>
-            </properties>
-        </keyValueCollection>
+        </collection>
         <collection id="countryDc" class="com.borets.wedb.entity.CountryExt" fetchPlan="_instance_name">
             <loader id="countryDl">
                 <query><![CDATA[select e from country_Country e order by e.name]]></query>
@@ -77,7 +76,10 @@
             </loader>
         </collection>
     </data>
-    <layout expand="activitySetsTable" spacing="true">
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <layout expand="systemsTable" spacing="true">
         <groupBox id="groupBoxLayout" caption="mainMsg://filter.groupBoxCaption" orientation="vertical"
                   stylename="c-generic-filter" collapsable="true" spacing="true">
             <cssLayout id="conditionsLayout" width="100%" stylename="filter-conditions conditions-grid">
@@ -151,7 +153,7 @@
                 </cssLayout>
             </hbox>
         </groupBox>
-        <groupTable id="activitySetsTable" sortable="false" width="100%" dataContainer="activitySetDc"
+        <groupTable id="systemsTable" sortable="false" width="100%" dataContainer="systemsDc"
                     contextHelpText="msg://activityInstallsTable.legend" contextHelpTextHtmlEnabled="true">
             <actions>
                 <action id="create"/>
@@ -165,29 +167,29 @@
                 <group>
                     <column id="well" caption="msg://well"/>
                 </group>
-                <column  id="install" caption="msg://install"/>
-                <column id="customer" caption="msg://customer" collapsed="true"/>
+                <column id="install" caption="msg://install"/>
+                <column id="install.customer" caption="msg://customer" collapsed="true"/>
                 <column id="commissioning" caption="msg://commissioning"/>
                 <column id="failure" caption="msg://failure"/>
                 <column id="pull" caption="msg://pull"/>
-                <column id="targetRunLife" caption="msg://targetRunLife">
+                <column id="install.targetRunLife" caption="msg://targetRunLife">
                     <formatter>
                         <number format="########"/>
                     </formatter>
                 </column>
-                <column id="currentRunlife" caption="msg://currentRunlife">
+                <column id="crl" caption="msg://currentRunlife">
                     <formatter>
                         <number format="########"/>
                     </formatter>
                 </column>
                 <column id="ratio" caption="msg://percent"/>
-                <column id="installType" caption="msg://installType" collapsed="true"/>
+                <column id="install.installType" caption="msg://installType" collapsed="true"/>
             </columns>
             <simplePagination/>
             <buttonsPanel>
-                <button id="newInstallBtn" action="activitySetsTable.newInstall" stylename="small friendly icon-only"/>
-                <button id="expandAllBtn" action="activitySetsTable.expand" icon="EXPAND" stylename="icon-only small"/>
-                <button id="collapseAllBtn" action="activitySetsTable.collapse" icon="COMPRESS"
+                <button id="newInstallBtn" action="systemsTable.newInstall" stylename="small friendly icon-only"/>
+                <button id="expandAllBtn" action="systemsTable.expand" icon="EXPAND" stylename="icon-only small"/>
+                <button id="collapseAllBtn" action="systemsTable.collapse" icon="COMPRESS"
                         stylename="icon-only small"/>
                 <button id="refreshBtn" description="msg://refreshBtn" icon="REFRESH" stylename="icon-only small"/>
             </buttonsPanel>
