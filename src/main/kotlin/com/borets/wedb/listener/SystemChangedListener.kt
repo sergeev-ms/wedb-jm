@@ -64,6 +64,10 @@ open class SystemChangedListener {
                         .one() }
                 .toList()
         val cableList = units.filterIsInstance<UnitCable>()
+                .map { dataManager.load(UnitCable::class.java)
+                        .id(it.id)
+                        .fetchPlan("unitChangedListener-view")
+                        .one() }
                 .toList()
         if (pumpList.isNotEmpty()) {
             entity.stageQnty = getStageCount(pumpList)

@@ -5,6 +5,8 @@ import io.jmix.core.DataManager;
 import io.jmix.core.event.EntityChangedEvent;
 import io.jmix.data.Sequence;
 import io.jmix.data.Sequences;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
@@ -23,6 +25,7 @@ public class ActivityChangedListener {
     private final Sequences sequences;
     private final DataManager dataManager;
 
+    @Order(Ordered.HIGHEST_PRECEDENCE + 100)
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
     public <T extends Activity> void beforeCommit(io.jmix.core.event.EntityChangedEvent<T> event) {
         if (EntityChangedEvent.Type.CREATED.equals(event.getType())) {
