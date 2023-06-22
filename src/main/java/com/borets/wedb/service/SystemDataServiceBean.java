@@ -1,6 +1,6 @@
 package com.borets.wedb.service;
 
-import com.borets.wedb.listeners.entity.SystemEntityListener;
+import com.borets.wedb.listener.detach.SystemEntityListener;
 import com.haulmont.cuba.core.global.DataManager;
 import com.haulmont.cuba.core.global.LoadContext;
 import io.jmix.core.Entity;
