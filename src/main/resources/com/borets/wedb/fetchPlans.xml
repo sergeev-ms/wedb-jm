@@ -273,6 +273,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitCable" extends="_local" name="unit-edit-view">
@@ -284,6 +286,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitDrive" extends="_local" name="unit-edit-view">
@@ -295,6 +299,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitPump" extends="_local" name="unit-edit-view">
@@ -308,6 +314,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitGS" extends="_local" name="unit-edit-view">
@@ -319,6 +327,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitGH" extends="_local" name="unit-edit-view">
@@ -330,6 +340,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitGC" extends="_local" name="unit-edit-view">
@@ -341,6 +353,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitMotorSeal" extends="_local" name="unit-edit-view">
@@ -352,6 +366,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitMLE" extends="_local" name="unit-edit-view">
@@ -363,6 +379,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitSensor" extends="_local" name="unit-edit-view">
@@ -374,6 +392,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitBoltIntake" extends="_local" name="unit-edit-view">
@@ -387,6 +407,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.units.UnitBoltDischargeHead" extends="_local" name="unit-edit-view">
@@ -398,6 +420,8 @@
             <property name="system" fetchPlan="_instance_name">
                 <property name="crl"/>
             </property>
+            <property name="owner"/>
+            <property name="condition"/>
         </property>
     </fetchPlan>
     <fetchPlan class="com.borets.wedb.entity.Employee"
