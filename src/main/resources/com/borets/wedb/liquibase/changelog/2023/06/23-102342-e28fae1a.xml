@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="sergeev_ms">
+        <update tableName="ACT_RE_MODEL">
+            <column name="DEPLOYMENT_ID_"/>
+        </update>
+        <update tableName="ACT_GE_BYTEARRAY">
+            <column name="DEPLOYMENT_ID_"/>
+        </update>
+    </changeSet>
+    <changeSet id="2" author="sergeev_ms">
+        <update tableName="ACT_RE_DEPLOYMENT">
+            <column name="PARENT_DEPLOYMENT_ID_"/>
+        </update>
+    </changeSet>
+    <changeSet id="3" author="sergeev_ms">
+        <sql splitStatements="true">
+            TRUNCATE TABLE ACT_RU_VARIABLE;
+            TRUNCATE TABLE ACT_RU_TIMER_JOB;
+            TRUNCATE TABLE ACT_RU_SUSPENDED_JOB;
+            TRUNCATE TABLE ACT_RU_JOB;
+            TRUNCATE TABLE ACT_RU_EXTERNAL_JOB;
+            TRUNCATE TABLE ACT_PROCDEF_INFO;
+            TRUNCATE TABLE ACT_RU_DEADLETTER_JOB;
+            TRUNCATE TABLE ACT_RE_MODEL;
+            TRUNCATE TABLE ACT_HI_TASKINST;
+            TRUNCATE TABLE ACT_HI_PROCINST;
+            TRUNCATE TABLE ACT_RU_IDENTITYLINK;
+        </sql>
+    </changeSet>
+    <changeSet id="4" author="sergeev_ms">
+        <sql splitStatements="true">
+            DELETE FROM ACT_GE_BYTEARRAY;
+        </sql>
+    </changeSet>
+    <changeSet id="5" author="sergeev_ms">
+        <sql splitStatements="true">
+            DELETE FROM ACT_RE_DEPLOYMENT;
+        </sql>
+    </changeSet>
+    <changeSet id="6" author="sergeev_ms">
+        <update tableName="ACT_RU_EXECUTION">
+            <column name="PARENT_ID_"/>
+        </update>
+        <sql splitStatements="true">
+            DELETE FROM ACT_RU_TASK;
+            DELETE FROM ACT_RU_EXECUTION;
+            DELETE FROM ACT_RE_PROCDEF;
+        </sql>
+    </changeSet>
+    <changeSet id="7" author="sergeev_ms">
+        <sql splitStatements="true">
+            TRUNCATE TABLE ACT_HI_VARINST;
+            TRUNCATE TABLE ACT_HI_ENTITYLINK;
+            TRUNCATE TABLE ACT_HI_ACTINST;
+        </sql>
+    </changeSet>
+    <changeSet id="8" author="sergeev_ms">
+        <sql splitStatements="true">
+            TRUNCATE TABLE ACT_HI_IDENTITYLINK;
+        </sql>
+    </changeSet>
+</databaseChangeLog>
