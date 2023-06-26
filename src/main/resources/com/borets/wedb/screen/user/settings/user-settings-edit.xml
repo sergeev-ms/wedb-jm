@@ -9,9 +9,6 @@
             </fetchPlan>
             <loader id="userDl"/>
         </instance>
-        <collection id="measurementSetOptionsDc" class="com.borets.addon.mu.entity.MeasurementUnitSet">
-            <loader id="measurementSetOptionsDl"/>
-        </collection>
     </data>
     <facets>
         <dataLoadCoordinator auto="true"/>
@@ -28,9 +25,6 @@
                 <textField id="emailField" property="email"/>
                 <comboBox id="timeZoneField" property="timeZoneId"/>
                 <textField id="positionField" property="position"/>
-                <entityComboBox id="measurementUnitSetField" optionsContainer="measurementSetOptionsDc"
-                                nullOptionVisible="false"
-                                caption="msg://measurementUnitSetField.caption"/>
             </column>
         </form>
         <hbox id="editActions" spacing="true">

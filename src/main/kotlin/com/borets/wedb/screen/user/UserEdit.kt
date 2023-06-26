@@ -1,5 +1,6 @@
 package com.borets.wedb.screen.user
 
+import com.borets.addon.mu.mixin.HasMeasurementSet
 import com.borets.wedb.entity.User
 import io.jmix.core.EntityStates
 import io.jmix.core.security.event.SingleUserPasswordChangeEvent
@@ -17,7 +18,7 @@ import java.util.*
 @UiDescriptor("user-edit.xml")
 @EditedEntityContainer("userDc")
 @Route(value = "users/edit", parentPrefix = "users")
-open class UserEdit : StandardEditor<User>() {
+open class UserEdit : StandardEditor<User>(), HasMeasurementSet {
 
     @Autowired
     private lateinit var entityStates: EntityStates
