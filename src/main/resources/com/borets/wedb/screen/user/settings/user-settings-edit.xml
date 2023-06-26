@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<window xmlns="http://jmix.io/schema/ui/window" caption="msg://userSettingsEdit.caption" focusComponent="form">
+    <data>
+        <instance id="userDc" class="com.borets.wedb.entity.User">
+            <fetchPlan extends="_instance_name">
+                <property name="email"/>
+                <property name="timeZoneId"/>
+                <property name="position"/>
+            </fetchPlan>
+            <loader id="userDl"/>
+        </instance>
+        <collection id="measurementSetOptionsDc" class="com.borets.addon.mu.entity.MeasurementUnitSet">
+            <loader id="measurementSetOptionsDl"/>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="windowCommitAndClose" caption="msg:///actions.Ok"
+                icon="EDITOR_OK" primary="true" shortcut="${COMMIT_SHORTCUT}"/>
+        <action id="windowClose" caption="msg:///actions.Close" icon="EDITOR_CANCEL"/>
+    </actions>
+    <dialogMode height="600" width="800"/>
+    <layout spacing="true" expand="editActions">
+        <form id="form" dataContainer="userDc">
+            <column width="350px">
+                <textField id="emailField" property="email"/>
+                <comboBox id="timeZoneField" property="timeZoneId"/>
+                <textField id="positionField" property="position"/>
+                <entityComboBox id="measurementUnitSetField" optionsContainer="measurementSetOptionsDc"
+                                nullOptionVisible="false"
+                                caption="msg://measurementUnitSetField.caption"/>
+            </column>
+        </form>
+        <hbox id="editActions" spacing="true">
+            <button id="commitAndCloseBtn" action="windowCommitAndClose"/>
+            <button id="closeBtn" action="windowClose"/>
+        </hbox>
+    </layout>
+</window>

@@ -73,6 +73,8 @@
         </properties>
     </item>
     <menu id="helpMenu" insertAfter="administration" caption="msg://com.borets.wedb/helpMenu">
+        <item bean="wedb_UserSettingsScreenOpener" beanMethod="openCurrentUserSettings" openMode="NEW_TAB"
+              caption="msg://com.borets.wedb.screen.user.settings/userSettingsEdit.caption"/>
         <item bean="wedb_UserManualExport" beanMethod="ntUserManual" id="nt-user-manual"
               caption="msg://com.borets.wedb.screen/menu_config.nt-userManual"/>
         <item bean="wedb_UserManualExport" beanMethod="boretsKpiManual" id="kpi-manual"
