@@ -37,7 +37,7 @@
                         <hbox id="mainButtonsBoxDash" stylename="c-main-buttons" align="MIDDLE_LEFT">
                             <button id="refreshButtonDash" description="msg://newWindowBtnDescription"
                                     icon="REFRESH_ACTION" align="MIDDLE_LEFT" stylename="huge icon-only borderless"/>
-                            <button id="logoutButtonDash" description="msg://logoutBtnDescription"
+                            <logoutButton id="logoutButtonDash" description="msg://logoutBtnDescription"
                                     icon="font-icon:POWER_OFF" align="MIDDLE_LEFT"
                                     stylename="huge icon-only borderless"/>
                         </hbox>
