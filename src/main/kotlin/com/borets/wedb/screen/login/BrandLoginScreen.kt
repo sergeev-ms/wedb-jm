@@ -135,6 +135,6 @@ open class BrandLoginScreen : Screen() {
 
     private fun initLogoImage() {
         logoImage.setSource(RelativePathResource::class.java).path =
-            "VAADIN/brand-login-screen/LevareLogoSmall.svg"
+            "VAADIN/brand-login-screen/LevareLogo.svg"
     }
 }

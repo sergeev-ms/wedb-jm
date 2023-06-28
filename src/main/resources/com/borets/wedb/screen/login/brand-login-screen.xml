@@ -9,7 +9,7 @@
             <vbox id="loginPanel" height="100%" stylename="jmix-brandlogin-login-panel">
                 <vbox id="loginBox" align="MIDDLE_CENTER" margin="true" width="AUTO">
                     <image id="logoImage" align="MIDDLE_CENTER" height="AUTO" scaleMode="SCALE_DOWN"
-                           stylename="jmix-login-logo" width="AUTO"/>
+                           stylename="jmix-login-logo" width="350px"/>
                     <label id="welcomeLabel" stylename="jmix-brandlogin-welcome-label h1"
                            value="msg://welcomeLabel" width="350px"/>
                     <capsLockIndicator id="capsLockIndicator" align="MIDDLE_CENTER"/>

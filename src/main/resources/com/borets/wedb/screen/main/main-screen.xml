@@ -12,9 +12,9 @@
         <cssLayout id="horizontalWrap" stylename="jmix-drawer-layout">
             <drawer id="drawer" expandOnHover="true">
                 <cssLayout id="appTitleBox" stylename="jmix-drawer-header" width="100%">
-                    <image id="logoImage" stylename="app-icon" scaleMode="SCALE_DOWN">
+                    <image id="logoImage" stylename="app-icon" scaleMode="SCALE_DOWN" width="AUTO">
                         <resource>
-                            <theme path="branding/app-icon-menu.svg"/>
+                            <theme path="branding/LevareLogoSmall.svg"/>
                         </resource>
                     </image>
                     <label id="appTitleLabel" stylename="app-title"
