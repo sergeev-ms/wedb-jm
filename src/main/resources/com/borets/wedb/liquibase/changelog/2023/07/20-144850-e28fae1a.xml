@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.11.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="sergeev_ms">
+        <sql>
+            UPDATE DSHBRD_PERSISTENT_DASHBOARD
+            SET DASHBOARD_MODEL = '{
+                                      "id": "e9b2f4eb-321b-4620-a760-b1b100430462",
+                                      "title": "Equipment Dashboard",
+                                      "code": "equipment-dashboard",
+                                      "visualModel": {
+                                        "id": "dcfcc806-3993-2886-daed-5d4dab032dba",
+                                        "children": [
+                                          {
+                                            "className": "io.jmix.dashboards.model.visualmodel.CssLayout",
+                                            "data": {
+                                              "responsive": true,
+                                              "id": "f8e718ef-3939-4313-7eeb-9c25d5724b18",
+                                              "children": [
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "30d1e283-2abc-a547-6cd3-d3b934c26a6d",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "mTBFStatistic",
+                                                      "caption": "Rolling MTBF",
+                                                      "name": "MTBF Statistic",
+                                                      "description": null,
+                                                      "parameters": [
+                                                        {
+                                                          "id": "10543629-12ef-5138-68d9-1d6ba10e4488",
+                                                          "name": "Period",
+                                                          "alias": "period",
+                                                          "value": {
+                                                            "className": "io.jmix.dashboards.model.parameter.type.IntegerParameterValue",
+                                                            "data": {
+                                                              "value": 12
+                                                            }
+                                                          }
+                                                        },
+                                                        {
+                                                          "id": "570e4cf8-6361-e49c-caef-28c5a54a9bd3",
+                                                          "name": "Window Size",
+                                                          "alias": "windowSize",
+                                                          "value": {
+                                                            "className": "io.jmix.dashboards.model.parameter.type.IntegerParameterValue",
+                                                            "data": {
+                                                              "value": 12
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_MtbfStatisticWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "35ad074a-4389-01c4-6bd6-e208a3dcf286",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "ce3786c8-3fa9-ace0-d785-a9e8eceff55a",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "runlife",
+                                                      "caption": "Runlife",
+                                                      "name": "Runlife Statistic",
+                                                      "description": null,
+                                                      "parameters": [
+                                                        {
+                                                          "id": "caea11d9-a933-881b-d680-2b37a69aa06f",
+                                                          "name": "windowSize",
+                                                          "alias": "windowSize",
+                                                          "value": {
+                                                            "className": "io.jmix.dashboards.model.parameter.type.IntegerParameterValue",
+                                                            "data": {
+                                                              "value": 12
+                                                            }
+                                                          }
+                                                        }
+                                                      ],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_RunlifeStatisticWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "a46d4d69-7fdd-17b6-229e-64be3a01e690",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "1902de1c-9c6d-3231-7f9e-5eaeae825d50",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "wellType",
+                                                      "caption": "Well Type",
+                                                      "name": "Well Types",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_WellTypeWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "0ef69ea6-02c5-c148-3895-864795ba2d53",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "27422092-50bd-170a-5550-d62685f6ca9c",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "pumpInstall",
+                                                      "caption": "Pump by Type",
+                                                      "name": "PumpInstalls",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_PumpInstallsWidget",
+                                                      "createdBy": "pk\\kokurin_ee"
+                                                    },
+                                                    "id": "402c59de-26d5-7738-f91e-424c193de179",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "63bd8c79-14cb-1e3c-220d-aca1badeed6f",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "motorInstall",
+                                                      "caption": "Induction Motor by Type",
+                                                      "name": "MotorInstalls",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_MotorInstallsWidget",
+                                                      "createdBy": "pk\\kokurin_ee"
+                                                    },
+                                                    "id": "02cdd393-72e1-0c75-f752-9072a9ee2f03",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "229c394c-41b4-cd11-8b9f-13c07d842497",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "wellCasing",
+                                                      "caption": "Well Casing Size",
+                                                      "name": "Well Casing Size",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_WellCasingsWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "7954e772-62eb-87ea-e2a6-9353952f516d",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                }
+                                              ],
+                                              "weight": 1,
+                                              "expand": null,
+                                              "styleName": "responsive-all",
+                                              "width": 100,
+                                              "height": 100,
+                                              "widthUnit": "%",
+                                              "heightUnit": "%"
+                                            }
+                                          }
+                                        ],
+                                        "weight": 1,
+                                        "expand": "f1f59038-6c7b-3c0b-2c8a-f91adbb68474",
+                                        "styleName": null,
+                                        "width": 100,
+                                        "height": 100,
+                                        "widthUnit": "%",
+                                        "heightUnit": "%"
+                                      },
+                                      "parameters": [
+                                        {
+                                          "id": "edf4feca-0776-effe-3a1f-4e954e533c10",
+                                          "name": "startDate",
+                                          "alias": "Start Date",
+                                          "value": {
+                                            "className": "io.jmix.dashboards.model.parameter.type.DateParameterValue",
+                                            "data": {
+                                              "value": "May 24, 2019, 12:00:00 AM"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "id": "96bf27be-75ea-a3d5-50b1-3756831d0c43",
+                                          "name": "window",
+                                          "alias": "Window",
+                                          "value": {
+                                            "className": "io.jmix.dashboards.model.parameter.type.IntegerParameterValue",
+                                            "data": {
+                                              "value": 12
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "id": "84dd62d4-9404-6d62-441a-0d85759b03d1",
+                                          "name": "countries",
+                                          "alias": "countries",
+                                          "value": {
+                                            "className": "io.jmix.dashboards.model.parameter.type.EntityListParameterValue",
+                                            "data": {
+                                              "entityValues": [
+                                                {
+                                                  "metaClassName": "CountryExt",
+                                                  "entityId": "1b51b2ef-8864-f9ed-3ace-b4b3942387cf",
+                                                  "fetchPlanName": "_instance_name"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "isAvailableForAllUsers": true,
+                                      "createdBy": "pk\\sergeev_ms",
+                                      "timerDelay": 0,
+                                      "assistantBeanName": null
+                                    }'
+            WHERE CODE = 'equipment-dashboard'
+        </sql>
+    </changeSet>
+    <changeSet id="2" author="sergeev_ms">
+        <sql>
+            UPDATE DSHBRD_PERSISTENT_DASHBOARD
+            SET DASHBOARD_MODEL = '{
+                                      "id": "c19a1227-93af-4ba5-866f-5d1e691b264d",
+                                      "title": "Quality Dashboard",
+                                      "code": "quality-dashboard",
+                                      "visualModel": {
+                                        "id": "dcfcc806-3993-2886-daed-5d4dab032dba",
+                                        "children": [
+                                          {
+                                            "className": "io.jmix.dashboards.model.visualmodel.CssLayout",
+                                            "data": {
+                                              "responsive": true,
+                                              "id": "f8e718ef-3939-4313-7eeb-9c25d5724b18",
+                                              "children": [
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "e4750e81-decb-6764-6248-17ba23514bdb",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "pullReasons",
+                                                      "caption": "Pull Reasons",
+                                                      "name": "Pull Reasons",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_PullReasonWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "2869c549-ef1d-9d31-2520-8e3eaa596e0a",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "c70d3553-0498-f254-318f-f4cc5f2ccc42",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "difaPerformance",
+                                                      "caption": "DIFA Performance",
+                                                      "name": "DIFA Performance",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_DifaPerformanceWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "602501b7-1e72-5a69-af04-8f47172b7d75",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "a8f3e80c-e406-3ae4-3c5f-9286513aa6c2",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "failureRp",
+                                                      "caption": "Failure Process Owner",
+                                                      "name": "Failure Responsible Party",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_FailureRpWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "b26bb165-8c77-3991-e447-37e237640117",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                },
+                                                {
+                                                  "className": "io.jmix.dashboards.model.visualmodel.WidgetLayout",
+                                                  "data": {
+                                                    "widget": {
+                                                      "id": "78535cc0-13de-9aca-2260-1923bdd2bfe6",
+                                                      "showWidgetCaption": true,
+                                                      "widgetId": "firstFailedUnit",
+                                                      "caption": "First Failed Unit",
+                                                      "name": "First Failed Unit",
+                                                      "description": null,
+                                                      "parameters": [],
+                                                      "widgetFields": [],
+                                                      "fragmentId": "wedb_FfUnitWidget",
+                                                      "createdBy": "pk\\sergeev_ms"
+                                                    },
+                                                    "id": "b12e0483-8e08-728d-7810-92c17655b927",
+                                                    "children": [],
+                                                    "weight": 1,
+                                                    "expand": null,
+                                                    "styleName": "panel panel-three-widget-container",
+                                                    "width": 100,
+                                                    "height": 100,
+                                                    "widthUnit": "%",
+                                                    "heightUnit": "%"
+                                                  }
+                                                }
+                                              ],
+                                              "weight": 1,
+                                              "expand": null,
+                                              "styleName": "responsive-all",
+                                              "width": 100,
+                                              "height": 100,
+                                              "widthUnit": "%",
+                                              "heightUnit": "%"
+                                            }
+                                          }
+                                        ],
+                                        "weight": 1,
+                                        "expand": "f1f59038-6c7b-3c0b-2c8a-f91adbb68474",
+                                        "styleName": null,
+                                        "width": 100,
+                                        "height": 100,
+                                        "widthUnit": "%",
+                                        "heightUnit": "%"
+                                      },
+                                      "parameters": [
+                                        {
+                                          "id": "edf4feca-0776-effe-3a1f-4e954e533c10",
+                                          "name": "startDate",
+                                          "alias": "Start Date",
+                                          "value": {
+                                            "className": "io.jmix.dashboards.model.parameter.type.DateParameterValue",
+                                            "data": {
+                                              "value": "May 24, 2019, 12:00:00 AM"
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "id": "96bf27be-75ea-a3d5-50b1-3756831d0c43",
+                                          "name": "window",
+                                          "alias": "Window",
+                                          "value": {
+                                            "className": "io.jmix.dashboards.model.parameter.type.IntegerParameterValue",
+                                            "data": {
+                                              "value": 12
+                                            }
+                                          }
+                                        },
+                                        {
+                                          "id": "84dd62d4-9404-6d62-441a-0d85759b03d1",
+                                          "name": "countries",
+                                          "alias": "countries",
+                                          "value": {
+                                            "className": "io.jmix.dashboards.model.parameter.type.EntityListParameterValue",
+                                            "data": {
+                                              "entityValues": [
+                                                {
+                                                  "metaClassName": "CountryExt",
+                                                  "entityId": "1b51b2ef-8864-f9ed-3ace-b4b3942387cf",
+                                                  "fetchPlanName": "_minimal"
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "isAvailableForAllUsers": true,
+                                      "createdBy": "pk\\sergeev_ms",
+                                      "timerDelay": 0,
+                                      "assistantBeanName": null
+                                    }'
+            WHERE CODE = 'quality-dashboard'
+        </sql>
+    </changeSet>
+</databaseChangeLog>

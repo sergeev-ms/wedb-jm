@@ -1,7 +1,6 @@
 package com.borets.wedb.screen.widgets.mtbf;
 
 import com.borets.wedb.entity.CountryExt;
-import com.borets.wedb.service.ReportHelperService;
 import com.borets.wedb.service.RunlifeService;
 import io.jmix.charts.component.SerialChart;
 import io.jmix.charts.model.axis.CategoryAxis;
@@ -32,8 +31,6 @@ import java.util.stream.Collectors;
 @UiDescriptor("mtbf-statistic-widget.xml")
 public class MtbfStatisticWidget extends ScreenFragment {
     public static final String CAPTION = "MTBF Statistic";
-    @Inject
-    private ReportHelperService reportHelperService;
     @Inject
     private SerialChart mtbfStatisticChart;
 

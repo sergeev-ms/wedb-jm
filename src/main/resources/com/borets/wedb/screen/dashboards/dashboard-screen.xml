@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<window xmlns="http://jmix.io/schema/ui/window" xmlns:dynattr="http://jmix.io/schema/dynattr/ui"
-        xmlns:cuba="http://schemas.haulmont.com/cuba/screen/compatibility"
+<window xmlns="http://jmix.io/schema/ui/window"
         xmlns:dashboard="http://jmix.io/schema/dashboards/ui"
         caption="msg://equipmentDashboardWindowCaption">
     <data>
@@ -19,8 +18,9 @@
                         <rows>
                             <row>
                                 <hbox spacing="true" expand="countryMultiFiled" width="100%">
-                                    <label value="msg://countryFieldLabel" align="TOP_LEFT" width="82px"/>
-                                    <tagPicker id="countryMultiFiled" optionsContainer="countriesDc"/>
+                                    <label value="msg://com.borets.wedb.screen.main/countryFieldLabel" align="TOP_LEFT"
+                                           width="82px"/>
+                                    <tagPicker id="countryMultiFiled" optionsContainer="countriesDc" inlineTags="true"/>
                                 </hbox>
                             </row>
                         </rows>
@@ -30,16 +30,10 @@
                       margin="true">
                     <cssLayout id="filtersPopupBox" stylename="v-component-group filter-search-button-layout">
                         <button id="searchBtn" stylename="filter-search-button" caption="mainMsg://filter.search"
-                                icon="icons/search.png" description="mainMsg://filter.searchBtn.description"/>
+                                icon="SEARCH" description="mainMsg://filter.searchBtn.description"/>
                         <popupButton id="filtersPopupButton" stylename="icon-only"/>
                     </cssLayout>
                 </hbox>
-            </tab>
-            <tab id="dashTab" caption="msg://equipmentDashboardCaption">
-                <dashboard:dashboard id="dash"
-                                     code="equipment-dashboard"
-                                     timerDelay="60">
-                </dashboard:dashboard>
             </tab>
         </accordion>
     </layout>
