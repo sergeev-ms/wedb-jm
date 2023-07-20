@@ -37,7 +37,7 @@ public class RecentActivitiesWidget extends ScreenFragment {
 
     @Subscribe
     public void onAfterInit(AfterInitEvent event) {
-        activitiesDl.setMaxResults(maxResults);
+        activitiesDl.setMaxResults(maxResults != null ? maxResults : 10);
         activitiesDl.setParameter("countries", countries);
         activitiesDl.setParameter("states", Arrays.asList(ActivityStatus.APPROVED, ActivityStatus.UNDER_FS_APPROVAL));
         activitiesDl.load();

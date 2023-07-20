@@ -30,10 +30,10 @@
                 </cssLayout>
             </drawer>
             <workArea id="workArea" stylename="jmix-workarea" height="100%">
-                <initialLayout spacing="true" margin="true">
+                <initialLayout spacing="true" margin="true" expand="contentLayout">
                     <hbox spacing="true" expand="welcomeLabel" width="100%">
-                        <label id="welcomeLabel" align="MIDDLE_LEFT" stylename="c-welcome-text"
-                               value="msg://application.dashboardCaption"/>
+                        <label id="welcomeLabel" align="MIDDLE_LEFT"
+                               value="msg://application.dashboardCaption" stylename="h1 bold"/>
                         <hbox id="mainButtonsBoxDash" stylename="c-main-buttons" align="MIDDLE_LEFT">
                             <button id="refreshButtonDash" description="msg://newWindowBtnDescription"
                                     icon="REFRESH_ACTION" align="MIDDLE_LEFT" stylename="huge icon-only borderless"/>
@@ -42,7 +42,7 @@
                                     stylename="huge icon-only borderless"/>
                         </hbox>
                     </hbox>
-                    <vbox id="contentLayout" expand="mainDash" height="100%" spacing="true">
+                    <vbox id="contentLayout" spacing="true">
                         <groupBox id="groupBoxLayout" caption="msg://filter.groupBoxCaption" orientation="vertical"
                                   stylename="c-generic-filter" collapsable="true" spacing="true" collapsed="true">
                             <cssLayout id="conditionsLayout" width="100%" stylename="filter-conditions conditions-grid">
@@ -53,6 +53,7 @@
                                             <hbox spacing="true" expand="countryMultiFiled" width="100%">
                                                 <label value="msg://countryFieldLabel" align="TOP_LEFT" width="82px"/>
                                                 <tagPicker id="countryMultiFiled" optionsContainer="countriesDc"
+                                                           inlineTags="true"
                                                            requiredMessage="msg://countryMultiFiled.required"/>
                                             </hbox>
                                         </row>
@@ -65,13 +66,13 @@
                                            stylename="v-component-group filter-search-button-layout">
                                     <button id="searchBtn" stylename="filter-search-button"
                                             caption="mainMsg://filter.search"
-                                            icon="icons/search.png"
+                                            icon="SEARCH"
                                             description="mainMsg://filter.searchBtn.description"/>
                                     <popupButton id="filtersPopupButton" stylename="icon-only"/>
                                 </cssLayout>
                             </hbox>
                         </groupBox>
-                        <dashboard:dashboard id="mainDash" timerDelay="60"/>
+
                     </vbox>
                 </initialLayout>
             </workArea>

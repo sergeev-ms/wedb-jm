@@ -2,15 +2,10 @@ package com.borets.wedb.screen.main
 
 import com.borets.wedb.entity.CountryExt
 import io.jmix.core.AccessManager
-import io.jmix.core.FetchPlan
-import io.jmix.core.Metadata
 import io.jmix.core.accesscontext.SpecificOperationAccessContext
-import io.jmix.dashboards.model.parameter.Parameter
-import io.jmix.dashboards.model.parameter.type.EntityListParameterValue
-import io.jmix.dashboards.model.parameter.type.EntityParameterValue
 import io.jmix.dashboardsui.component.Dashboard
-import io.jmix.ui.Notifications
 import io.jmix.ui.ScreenTools
+import io.jmix.ui.UiComponents
 import io.jmix.ui.component.*
 import io.jmix.ui.component.Window.HasWorkArea
 import io.jmix.ui.component.mainwindow.Drawer
@@ -29,18 +24,10 @@ open class MainScreen : Screen(), HasWorkArea {
 
     @Autowired
     private lateinit var screenTools: ScreenTools
-
     @Autowired
     private lateinit var accessManager: AccessManager
-
     @Autowired
-    private lateinit var metadata: Metadata
-
-    @Autowired
-    private lateinit var notifications: Notifications
-
-    @Autowired
-    private lateinit var messageBundle: MessageBundle
+    private lateinit var uiComponents: UiComponents
 
     @Autowired
     private lateinit var countriesDc: CollectionContainer<CountryExt>
@@ -49,9 +36,6 @@ open class MainScreen : Screen(), HasWorkArea {
 
     @Autowired
     private lateinit var workArea: AppWorkArea
-
-    @Autowired
-    private lateinit var mainDash: Dashboard
 
     @Autowired
     private lateinit var drawer: Drawer
@@ -71,25 +55,30 @@ open class MainScreen : Screen(), HasWorkArea {
     @Autowired
     private lateinit var contentLayout: VBoxLayout
 
-    @Value("\${wedb.dashboards.emptyDashboardId:empty-dash}")
-    private lateinit var emptyDashCode: String
-
     @Value("\${wedb.dashboards.mainDashboardId:mainDash}")
     private lateinit var mainDashCode: String
 
     override fun getWorkArea(): AppWorkArea = workArea
+
+    private var dashboard : Dashboard? = null
 
     @Subscribe
     fun onInit(@Suppress("UNUSED_PARAMETER") event: InitEvent) {
         val accessContext = SpecificOperationAccessContext("wedb.mainDashboardAvailable")
         accessManager.applyRegisteredConstraints(accessContext)
         if (accessContext.isPermitted) {
-            mainDash.setCode(mainDashCode)
             countriesDl.load()
             initCountryMultiField()
-            setDashboardParameters()
+
+            dashboard = uiComponents.create(Dashboard::class.java).apply {
+                setCode(mainDashCode)
+            }.also {
+                contentLayout.add(it)
+                contentLayout.expand(it)
+                it.init(mutableMapOf("countries" to countryMultiFiled.value) as Map<String, Any>?)
+            }
+
         } else {
-            mainDash.setCode(emptyDashCode)
             welcomeLabel.value = ""
             refreshButtonDash.isEnabled = false
             contentLayout.isVisible = false
@@ -121,43 +110,14 @@ open class MainScreen : Screen(), HasWorkArea {
 
     @Subscribe("searchBtn")
     fun onSearchBtnClick(@Suppress("UNUSED_PARAMETER") event: Button.ClickEvent) {
-        if (!setDashboardParameters()) return
-        mainDash.refresh()
+        dashboard?.refresh(mutableMapOf("countries" to countryMultiFiled.value) as Map<String, Any>?)
     }
 
-
-    @Suppress("JmixIncorrectCreateEntity")
-    private fun setDashboardParameters(): Boolean {
-        val countries = countryMultiFiled.value
-
-
-        if (countries.isNullOrEmpty()) {
-            notifications.create(Notifications.NotificationType.WARNING)
-                .withCaption(messageBundle.getMessage("countryMultiFiled.required")).show()
-            return false
-        } else {
-            //        When dashboard add-on bug fix, then uncomment this and remove all other
-            //        mainDash.refresh(ParamsMap.of("countries", countries));
-
-            val parameter = metadata.create(Parameter::class.java).apply {
-                alias = "countries"
-                name = "Countries"
-            }
-
-            val entityParameterValues = countries.map {
-                EntityParameterValue(
-                    metadata.getClass(it).name,
-                    it.id.toString(),
-                    FetchPlan.INSTANCE_NAME
-                )
-            }.toList()
-
-            val entityListParameterValue = EntityListParameterValue(entityParameterValues)
-            parameter.value = entityListParameterValue
-            mainDash.setXmlParameters(mutableListOf(parameter))
-            return true
-        }
+    @Subscribe("refreshButtonDash")
+    private fun onRefreshButtonDashClick(event: Button.ClickEvent) {
+        dashboard?.refresh(mutableMapOf("countries" to countryMultiFiled.value) as Map<String, Any>?)
     }
+
 
     private fun initCountryMultiField() {
         countryMultiFiled.value = countriesDc.items

@@ -1,0 +1,74 @@
+DECLARE @date date
+
+DECLARE @dates varchar(MAX)
+DECLARE @datesTable table([date] date)
+DECLARE @result table([DATE] date
+					,ACTIVITY_TYPE varchar(10)
+					,QTY integer)
+
+SET @dates = #dates;
+
+INSERT
+INTO @datesTable
+SELECT * FROM [dbo].Split(@dates, '|')
+
+DECLARE CURSOR_ACT CURSOR FOR
+		SELECT [date] from @datesTable
+		OPEN CURSOR_ACT
+				FETCH NEXT FROM CURSOR_ACT INTO @date
+				WHILE @@FETCH_STATUS = 0
+				BEGIN
+					WITH ACTIVITY_SET AS (
+						SELECT I.[COUNTRY_ID]
+							  ,I.[WELL_ID]
+							  ,I.DATE_ACT AS INSTALL_DATE
+							  ,C.DATE_ACT AS COMM_DATE
+							  ,F.DATE_ACT AS FAIL_DATE
+							  ,P.DATE_ACT AS PULL_DATE
+							  ,ROW_NUMBER() OVER (PARTITION BY (I.[WELL_ID]) ORDER BY I.DATE_ACT DESC) [ROW]
+							  ,CASE
+								WHEN O.DATE_ACT IS NOT NULL THEN 'Out'
+								WHEN P.DATE_ACT IS NOT NULL THEN 'Pulled'
+								WHEN F.DATE_ACT IS NOT NULL THEN 'Failed'
+								WHEN C.DATE_ACT IS NOT NULL THEN 'Running'
+								ELSE 'Installed'
+							  END AS WELL_STATE
+						FROM
+							[dbo].[WEDB_ACTIVITY] I
+						LEFT JOIN
+							[dbo].[WEDB_ACTIVITY] C ON C.ROOT_ACTIVITY_ID = I.ID AND C.TYPE_ACT = 'C' AND C.DELETE_TS IS NULL AND C.STATE IN (50, 20) AND C.DATE_ACT <= @date
+						LEFT JOIN
+							[dbo].[WEDB_ACTIVITY] F ON F.ROOT_ACTIVITY_ID = I.ID AND F.TYPE_ACT = 'F' AND F.DELETE_TS IS NULL AND F.STATE IN (50, 20) AND F.DATE_ACT <= @date
+						LEFT JOIN
+							[dbo].[WEDB_ACTIVITY] P ON P.ROOT_ACTIVITY_ID = I.ID AND P.TYPE_ACT = 'P' AND P.DELETE_TS IS NULL AND P.STATE IN (50, 20) AND P.DATE_ACT <= @date
+						LEFT JOIN
+							[dbo].[WEDB_ACTIVITY] O ON O.ROOT_ACTIVITY_ID = I.ID AND O.TYPE_ACT = 'O' AND O.DELETE_TS IS NULL AND O.STATE IN (50, 20) AND O.DATE_ACT <= @date
+						WHERE I.TYPE_ACT = 'I' AND I.DELETE_TS IS NULL AND I.STATE IN (50, 20) AND I.DATE_ACT <= @date
+						    AND I.[COUNTRY_ID] IN (%s)
+						)
+						INSERT INTO @result
+						SELECT
+							@date AS [DATE]
+							, WELL_STATE
+							,COUNT(WELL_ID) QTY
+						FROM ACTIVITY_SET
+						WHERE [ROW] = 1
+						    AND WELL_STATE <> 'Out'
+						GROUP BY WELL_STATE
+						UNION ALL
+						SELECT
+							@date AS [DATE]
+							,'Total'
+							,COUNT(WELL_ID) QTY
+						FROM
+							ACTIVITY_SET
+						WHERE [ROW] = 1
+							AND WELL_STATE <> 'Out'
+
+					FETCH NEXT FROM CURSOR_ACT INTO @date
+				END
+		CLOSE CURSOR_ACT
+DEALLOCATE CURSOR_ACT
+
+SELECT *
+FROM @result
