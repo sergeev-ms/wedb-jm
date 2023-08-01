@@ -62,8 +62,6 @@ dependencies {
     implementation 'io.jmix.bpm:jmix-bpm-ui-starter'
     implementation 'io.jmix.bpm:jmix-bpm-starter'
 
-    implementation 'com.borets.addon:country-addon-jmix-starter:0.2.0'
-    implementation 'com.borets.addons:part-numbers-addon-starter:0.3.1'
 
     implementation "io.jmix.ui:jmix-pivot-table-starter"
     widgets "io.jmix.ui:jmix-pivot-table-widgets"
@@ -73,9 +71,12 @@ dependencies {
     testAnnotationProcessor "org.mapstruct:mapstruct-processor:1.5.5.Final"
 
     themes 'io.jmix.dashboards:jmix-dashboards-ui'
-    implementation 'com.borets.addon:measurement-units-jmix-starter:0.3.0-SNAPSHOT'
     themes 'io.jmix.ui:jmix-ui-themes'
     implementation 'io.jmix.ui:jmix-ui-themes'
+
+    implementation 'com.borets.addon:country-addon-jmix-starter:0.2.0'
+    implementation 'com.borets.addons:part-numbers-addon-starter:0.3.1'
+    implementation 'com.borets.addon:measurement-units-jmix-starter:0.3.0-SNAPSHOT'
     implementation 'com.borets.addon:attachment-addon-jmix-starter:0.0.1-SNAPSHOT'
 
 //    maps
