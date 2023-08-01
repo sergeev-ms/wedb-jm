@@ -30,10 +30,7 @@ import org.springframework.stereotype.Component;
 
 import javax.inject.Inject;
 import javax.validation.constraints.NotNull;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -66,6 +63,7 @@ public class ActivityListenerHelper {
     public void changeUnitsStatus(@NotNull System system, @NotNull UnitStatus unitStatus) {
         system.getSystemUnits().stream()
                 .map(SystemUnit::getUnit)
+                .filter(Objects::nonNull)
                 .forEach(unit -> {
                     unit.setStatus(unitStatus);
                     log.info("{} status was changed to {}", unit, unitStatus.name());
@@ -100,14 +98,14 @@ public class ActivityListenerHelper {
         List<Unit> copyOfLogUnits = new ArrayList<>(logUnits);
 
         logUnits.removeAll(copyOfUnits);
-        if (logUnits.size() > 0) {
+        if (!logUnits.isEmpty()) {
             activity.getActivityLog().stream()
                     .filter(activityLog -> logUnits.contains(activityLog.getUnit()))
                     .forEach(dataManager::remove);
         }
 
         copyOfUnits.removeAll(copyOfLogUnits);
-        if (copyOfUnits.size() > 0) {
+        if (!copyOfUnits.isEmpty()) {
             copyOfUnits.forEach(unit -> {
                 ActivityLog logItem = dataManager.create(ActivityLog.class);
                 logItem.setWell(activity.getWell());
@@ -118,7 +116,7 @@ public class ActivityListenerHelper {
 
                 //quickfix
                 systemUnits.stream()
-                        .filter(systemUnit -> systemUnit.getUnit().equals(unit))
+                        .filter(systemUnit -> unit.equals(systemUnit.getUnit()))
                         .findFirst()
                         .ifPresent(systemUnit -> logItem.setUnitCondition(systemUnit.getCondition()));
 
@@ -137,6 +135,7 @@ public class ActivityListenerHelper {
     public void processTracking(@NotNull Activity activity) {
         activity.getSystem().getSystemUnits().stream()
                 .map(SystemUnit::getUnit)
+                .filter(Objects::nonNull)
                 .forEach(unit -> {
                     log.info("{} status is {}", unit, unit.getStatus().name());
 
