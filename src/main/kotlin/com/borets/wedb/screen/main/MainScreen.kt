@@ -75,6 +75,7 @@ open class MainScreen : Screen(), HasWorkArea {
             }.also {
                 contentLayout.add(it)
                 contentLayout.expand(it)
+                @Suppress("UNCHECKED_CAST")
                 it.init(mutableMapOf("countries" to countryMultiFiled.value) as Map<String, Any>?)
             }
 
@@ -110,11 +111,13 @@ open class MainScreen : Screen(), HasWorkArea {
 
     @Subscribe("searchBtn")
     fun onSearchBtnClick(@Suppress("UNUSED_PARAMETER") event: Button.ClickEvent) {
+        @Suppress("UNCHECKED_CAST")
         dashboard?.refresh(mutableMapOf("countries" to countryMultiFiled.value) as Map<String, Any>?)
     }
 
     @Subscribe("refreshButtonDash")
-    private fun onRefreshButtonDashClick(event: Button.ClickEvent) {
+    private fun onRefreshButtonDashClick(@Suppress("UNUSED_PARAMETER") event: Button.ClickEvent) {
+        @Suppress("UNCHECKED_CAST")
         dashboard?.refresh(mutableMapOf("countries" to countryMultiFiled.value) as Map<String, Any>?)
     }
 
