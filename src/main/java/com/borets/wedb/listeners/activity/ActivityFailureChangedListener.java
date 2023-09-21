@@ -37,9 +37,10 @@ public class ActivityFailureChangedListener {
             case CREATED, UPDATED -> {
                 ActivityFailure activity = dataManager.load(event.getEntityId())
                         .fetchPlan(viewBuilder -> viewBuilder
-                                .addAll("dateAct", "state", "reason")
+                                .addAll("dateAct", "typeAct", "state", "reason")
                                 .add("system", vb -> vb.addAll("dateFailure", "failure", "failReason", "status")
                                         .add("systemUnits", systemUnitsVb -> systemUnitsVb
+                                                .add("condition")
                                                 .add("unit", unitVb -> unitVb
                                                         .add("status")
                                                 )

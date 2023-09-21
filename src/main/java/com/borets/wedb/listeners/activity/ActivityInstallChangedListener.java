@@ -48,10 +48,11 @@ public class ActivityInstallChangedListener {
             case CREATED, UPDATED -> {
                 ActivityInstall activity = dataManager.load(event.getEntityId())
                         .fetchPlan(viewBuilder -> viewBuilder
-                                .addAll("dateAct", "numberAct", "state", "country", "customer", "serviceFacility")
+                                .addAll("dateAct", "typeAct", "numberAct", "state", "country", "customer", "serviceFacility")
                                 .add("system", vb ->
                                         vb.addAll("title", "dateInstall", "install", "status", "country", "well")
                                                 .add("systemUnits", systemUnitsVb -> systemUnitsVb
+                                                        .add("condition")
                                                         .add("unit", unitVb -> unitVb
                                                                 .add("status")
                                                         )

@@ -39,9 +39,10 @@ public class ActivityPullChangedListener {
                 ActivityPull activity = dataManager.load(event.getEntityId())
                         .fetchPlan(viewBuilder ->
                                 viewBuilder
-                                        .addAll("dateAct", "state", "pullReason")
+                                        .addAll("dateAct", "typeAct", "state", "pullReason")
                                         .add("system", vb -> vb.addAll("datePull", "pull", "status", "pullReason")
                                                 .add("systemUnits", systemUnitsVb -> systemUnitsVb
+                                                        .add("condition")
                                                         .add("unit", unitVb -> unitVb
                                                                 .add("status")
                                                         )

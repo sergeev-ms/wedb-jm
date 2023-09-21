@@ -36,10 +36,11 @@ public class ActivityCommissioningChangedListener {
         switch (event.getType()) {
             case CREATED, UPDATED -> {
                 ActivityCommissioning activity = dataManager.load(event.getEntityId())
-                        .fetchPlan(fp -> fp.addAll("dateAct", "state")
+                        .fetchPlan(fp -> fp.addAll("dateAct", "typeAct", "state")
                                 .add("system", vb -> vb
                                         .addAll("dateCommissioning", "commissioning", "status")
                                         .add("systemUnits", systemUnitsVb -> systemUnitsVb
+                                                .add("condition")
                                                 .add("unit", unitVb -> unitVb
                                                         .add("status")
                                                 )
