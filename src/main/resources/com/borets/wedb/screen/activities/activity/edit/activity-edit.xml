@@ -123,9 +123,7 @@
                         </groupBox>
                     </vbox>
                     <vbox id="rightContainer" box.expandRatio="1">
-                        <groupBox caption="mainMsg://procGB" spacing="true" width="100%">
-<!--                            <fragment id="procActionsFragment" screen="bpm_ProcActionsFragment" width="AUTO"/>-->
-                        </groupBox>
+                        <groupBox id="procGb" caption="msg://com.borets.wedb.screen/procGB" spacing="true" width="100%"/>
                     </vbox>
                 </hbox>
             </tab>

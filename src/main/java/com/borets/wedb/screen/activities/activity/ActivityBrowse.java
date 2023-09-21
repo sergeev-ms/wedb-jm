@@ -33,6 +33,8 @@ public class ActivityBrowse extends StandardLookup<Activity> {
     private Metadata metadata;
     @Inject
     private ScreenBuilders screenBuilders;
+    @Autowired
+    private DataManager dataManager;
 
     @Inject
     private CollectionLoader<Activity> activitiesDl;
@@ -40,8 +42,6 @@ public class ActivityBrowse extends StandardLookup<Activity> {
     @Inject
     private GroupTable<Activity> activitiesTable;
 
-    @Autowired
-    private DataManager dataManager;
 
     private <T extends Activity> void createActivity(Class<T> activityClass) {
         screenBuilders.editor(activitiesTable)
@@ -120,7 +120,7 @@ public class ActivityBrowse extends StandardLookup<Activity> {
     public void onActivitiesTableCopyInstall(Action.ActionPerformedEvent event) {
         Activity activity = activitiesTable.getSingleSelected();
         if (activity instanceof ActivityInstall) {
-            activity = dataManager.load(Activity.class)
+            activity = dataManager.load(ActivityInstall.class)
                     .id(activity.getId())
                     .fetchPlan("activity-edit-view")
                     .one();

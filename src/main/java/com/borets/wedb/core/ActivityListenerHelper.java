@@ -19,7 +19,6 @@ import io.jmix.emailtemplates.EmailTemplates;
 import io.jmix.emailtemplates.exception.ReportParameterTypeChangedException;
 import io.jmix.emailtemplates.exception.TemplateNotFoundException;
 import io.jmix.ui.navigation.UrlRouting;
-import io.jmix.ui.navigation.WebUrlRouting;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.slf4j.Logger;

@@ -10,6 +10,7 @@ import com.borets.wedb.helper.AccessHelper;
 import com.borets.wedb.screen.activities.activity.ActivityBrowse;
 import com.borets.wedb.screen.activities.activity.crew.CrewSelectorScreen;
 import com.borets.wedb.screen.activities.activity.edit.representative.RepresentativeSelectorScreen;
+import com.borets.wedb.screen.bpm.mixin.HasProcessActions;
 import com.borets.wedb.screen.contract.ContractBrowse;
 import com.borets.wedb.screen.customer.CustomerBrowse;
 import com.borets.wedb.screen.servicefacility.ServiceFacilityBrowse;
@@ -31,6 +32,7 @@ import io.jmix.ui.model.CollectionLoader;
 import io.jmix.ui.model.DataContext;
 import io.jmix.ui.model.InstanceLoader;
 import io.jmix.ui.screen.*;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.inject.Inject;
@@ -38,11 +40,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @UiDescriptor("activity-edit.xml")
 @EditedEntityContainer("activityDc")
-public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T> {
+public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
+        implements HasProcessActions<T> {
     private static final String PROCESS_CODE = "activityApprovalHistoricalData";
 
     @Inject
@@ -326,5 +330,23 @@ public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
         getEditedEntity().setContractType(prevActivity.getContractType());
         getEditedEntity().setContract(prevActivity.getContract());
         getEditedEntity().setServiceFacility(prevActivity.getServiceFacility());
+    }
+
+    @NotNull
+    @Override
+    public String getProcessDefinitionKey() {
+        return "activity-approval-web";
+    }
+
+    @NotNull
+    @Override
+    public Supplier<String> getBusinessKeySupplier() {
+        return () -> getEditedEntity().getNumberAct();
+    }
+
+    @NotNull
+    @Override
+    public String getActionsContainerId() {
+        return "procGb";
     }
 }
