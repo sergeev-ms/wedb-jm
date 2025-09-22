@@ -11,6 +11,7 @@ import com.borets.wedb.screen.activities.activity.ActivityBrowse;
 import com.borets.wedb.screen.activities.activity.crew.CrewSelectorScreen;
 import com.borets.wedb.screen.activities.activity.edit.representative.RepresentativeSelectorScreen;
 import com.borets.wedb.screen.bpm.mixin.HasProcessActions;
+import com.borets.wedb.screen.bpm.mixin.HasProcessDiagram;
 import com.borets.wedb.screen.contract.ContractBrowse;
 import com.borets.wedb.screen.customer.CustomerBrowse;
 import com.borets.wedb.screen.servicefacility.ServiceFacilityBrowse;
@@ -46,8 +47,7 @@ import java.util.stream.Collectors;
 @UiDescriptor("activity-edit.xml")
 @EditedEntityContainer("activityDc")
 public abstract class ActivityEdit<T extends Activity> extends StandardEditor<T>
-        implements HasProcessActions<T> {
-    private static final String PROCESS_CODE = "activityApprovalHistoricalData";
+        implements HasProcessActions<T>, HasProcessDiagram<T> {
 
     @Inject
     protected ScreenBuilders screenBuilders;
